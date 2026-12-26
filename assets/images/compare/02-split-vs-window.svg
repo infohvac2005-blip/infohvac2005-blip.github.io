@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="'Noto Naskh Arabic','DejaVu Sans',sans-serif">
+<defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset="0.55" stop-color="#c9ced6"/><stop offset="1" stop-color="#9aa2ad"/></linearGradient>
+<linearGradient id="head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14171c"/><stop offset="0.5" stop-color="#262c34"/><stop offset="1" stop-color="#14171c"/></linearGradient></defs>
+<rect width="1080" height="1350" fill="#f7f2e7"/>
+<rect width="1080" height="156" fill="url(#head)"/><rect y="156" width="1080" height="7" fill="#c9a227"/>
+<circle cx="72" cy="78" r="46" fill="none" stroke="#c9a227" stroke-width="3"/><text x="72" y="92" font-size="34" text-anchor="middle" fill="#e8c766" font-weight="800">02</text>
+<text x="566" y="76" font-size="50" text-anchor="middle" fill="#fff" font-weight="800">سبليت أم شباك؟</text>
+<text x="566" y="122" font-size="29" text-anchor="middle" fill="#e8c766" font-weight="700">Split AC vs Window AC</text>
+<rect x="550" y="176" width="490" height="712" rx="22" fill="#fffdf7" stroke="#0e6b4f" stroke-width="4"/>
+    <path d="M550 198 a22 22 0 0 1 22 -22 h446 a22 22 0 0 1 22 22 v54 h-490z" fill="#0e6b4f"/>
+    <text x="795" y="218" font-size="34" text-anchor="middle" fill="#fff" font-weight="800">مكيّف سبليت</text>
+    <text x="795" y="246" font-size="21" text-anchor="middle" fill="#e8c766" font-weight="700">Split AC</text><g transform="translate(619,258) scale(0.82)"><g><rect x="25" y="10" width="360" height="112" rx="26" fill="#f4f1ea" stroke="#3a4048" stroke-width="3"/>
+    <rect x="49" y="76" width="312" height="16" rx="8" fill="#3a4048"/>
+    <circle cx="347" cy="44" r="9" fill="#0e6b4f"/>
+    <path d="M105 128 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M171 128 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M237 128 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M303 128 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/></g><g><ellipse cx="215.0" cy="464" rx="166.4" ry="14" fill="#000" opacity="0.14"/>
+    <rect x="55" y="250" width="320" height="200" rx="14" fill="url(#metal)" stroke="#3a4048" stroke-width="3"/>
+    <rect x="55" y="250" width="320" height="26" rx="12" fill="#3a4048"/>
+    <circle cx="163.8" cy="360.0" r="72.0" fill="#22262c"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(0 163.8 360.0)"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(60 163.8 360.0)"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(120 163.8 360.0)"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(180 163.8 360.0)"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(240 163.8 360.0)"/><path d="M163.8 360.0 q 40 -25 58 -4 q -36 22 -58 4" fill="#5a626d" transform="rotate(300 163.8 360.0)"/><circle cx="163.8" cy="360.0" r="25" fill="none" stroke="#8b939e" stroke-width="2"/><circle cx="163.8" cy="360.0" r="43" fill="none" stroke="#8b939e" stroke-width="2"/><circle cx="163.8" cy="360.0" r="61" fill="none" stroke="#8b939e" stroke-width="2"/><circle cx="163.8" cy="360.0" r="72" fill="none" stroke="#8b939e" stroke-width="2"/><circle cx="163.8" cy="360.0" r="12" fill="#c9a227"/>
+    <rect x="266.20000000000005" y="288" width="89.60000000000001" height="138" rx="8" fill="#2b3038"/>
+    <rect x="291.8" y="340.0" width="41.6" height="84.0" rx="19.2" fill="#171a1f" stroke="#b87333" stroke-width="3"/>
+    <path d="M311.0 294 v60.0 M336.6 294 v110.00000000000001" stroke="#b87333" stroke-width="6" fill="none"/>
+    <rect x="71" y="442" width="54" height="16" fill="#3a4048"/><rect x="305" y="442" width="54" height="16" fill="#3a4048"/>
+    </g></g><g><rect x="669" y="700" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="693" cy="724" r="15" fill="#0e6b4f"/><text x="693" y="731" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+        <text x="819" y="722" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">وحدة داخلية جدارية</text>
+        <text x="819" y="742" font-size="16" text-anchor="middle" fill="#6b7280">Wall unit</text></g><g><rect x="669" y="758" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="693" cy="782" r="15" fill="#0e6b4f"/><text x="693" y="789" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <text x="819" y="780" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">هواء بارد موجّه</text>
+        <text x="819" y="800" font-size="16" text-anchor="middle" fill="#6b7280">Cool air</text></g><g><rect x="669" y="816" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="693" cy="840" r="15" fill="#0e6b4f"/><text x="693" y="847" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+        <text x="819" y="838" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">وحدة خارجية</text>
+        <text x="819" y="858" font-size="16" text-anchor="middle" fill="#6b7280">Outdoor unit</text></g><rect x="40" y="176" width="490" height="712" rx="22" fill="#fffdf7" stroke="#7a2233" stroke-width="4"/>
+    <path d="M40 198 a22 22 0 0 1 22 -22 h446 a22 22 0 0 1 22 22 v54 h-490z" fill="#7a2233"/>
+    <text x="285" y="218" font-size="34" text-anchor="middle" fill="#fff" font-weight="800">مكيّف شباك</text>
+    <text x="285" y="246" font-size="21" text-anchor="middle" fill="#e8c766" font-weight="700">Window AC</text><g transform="translate(109,258) scale(0.82)"><g><rect x="35" y="60" width="350" height="200" rx="12" fill="url(#metal)" stroke="#3a4048" stroke-width="3"/>
+    <rect x="57" y="84" width="180" height="90" fill="#e9e4d8" stroke="#3a4048" stroke-width="2"/>
+    <rect x="251" y="84" width="112" height="90" fill="#19a37a" opacity="0.85"/><line x1="257" y1="88" x2="257" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="267" y1="88" x2="267" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="277" y1="88" x2="277" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="287" y1="88" x2="287" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="297" y1="88" x2="297" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="307" y1="88" x2="307" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="317" y1="88" x2="317" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="327" y1="88" x2="327" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="337" y1="88" x2="337" y2="170" stroke="#0a4d38" stroke-width="3"/><line x1="347" y1="88" x2="347" y2="170" stroke="#0a4d38" stroke-width="3"/>
+    <circle cx="101" cy="212" r="17" fill="#c9a227"/><circle cx="161" cy="212" r="17" fill="#3a4048"/>
+    <rect x="251" y="192" width="112" height="40" rx="6" fill="#3a4048"/>
+    <path d="M95 266 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M165 266 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M235 266 v34 m-10 -12 l10 14 l10 -14" stroke="#2e7fb8" stroke-width="7" fill="none" stroke-linecap="round"/></g></g><g><rect x="159" y="700" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="183" cy="724" r="15" fill="#7a2233"/><text x="183" y="731" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+        <text x="309" y="722" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">فلتر هواء</text>
+        <text x="309" y="742" font-size="16" text-anchor="middle" fill="#6b7280">Filter</text></g><g><rect x="159" y="758" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="183" cy="782" r="15" fill="#7a2233"/><text x="183" y="789" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <text x="309" y="780" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">ملف تبريد</text>
+        <text x="309" y="800" font-size="16" text-anchor="middle" fill="#6b7280">Cooling coil</text></g><g><rect x="159" y="816" width="252" height="48" rx="24" fill="#fff" stroke="#c9a227" stroke-width="2.5"/>
+        <circle cx="183" cy="840" r="15" fill="#7a2233"/><text x="183" y="847" font-size="19" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+        <text x="309" y="838" font-size="21" text-anchor="middle" fill="#23272e" font-weight="700">لوحة تحكم</text>
+        <text x="309" y="858" font-size="16" text-anchor="middle" fill="#6b7280">Controls</text></g>
+<circle cx="540" cy="520" r="47" fill="#1d2126" stroke="#c9a227" stroke-width="5"/><text x="540" y="538" font-size="38" text-anchor="middle" fill="#e8c766" font-weight="800">VS</text>
+<text x="795" y="934" font-size="27" text-anchor="middle" fill="#0e6b4f" font-weight="800">مكيّف سبليت</text><text x="795" y="972" font-size="24" text-anchor="middle" fill="#23272e">أهدأ داخل الغرفة</text><text x="795" y="1008" font-size="24" text-anchor="middle" fill="#23272e">توزيع هواء أفضل</text><text x="795" y="1044" font-size="24" text-anchor="middle" fill="#23272e">شكل أنظف على الجدار</text><text x="285" y="934" font-size="27" text-anchor="middle" fill="#7a2233" font-weight="800">مكيّف شباك</text><text x="285" y="972" font-size="24" text-anchor="middle" fill="#23272e">تركيب أبسط وأسرع</text><text x="285" y="1008" font-size="24" text-anchor="middle" fill="#23272e">مناسب للغرف الصغيرة</text><text x="285" y="1044" font-size="24" text-anchor="middle" fill="#23272e">صيانة في مكان واحد</text>
+<rect x="40" y="1086" width="1000" height="72" rx="36" fill="#0e6b4f"/>
+<text x="540" y="1132" font-size="30" text-anchor="middle" fill="#fff" font-weight="800">أيّهما تفضّل لغرفة النوم؟ ولماذا؟</text>
+<rect y="1178" width="1080" height="172" fill="url(#head)"/><rect y="1178" width="1080" height="6" fill="#c9a227"/>
+<text x="540" y="1226" font-size="27" text-anchor="middle" fill="#e8c766">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</text>
+<text x="540" y="1276" font-size="36" text-anchor="middle" fill="#fff" font-weight="800">Horizon — MEP &amp; HVAC</text>
+<text x="540" y="1320" font-size="27" text-anchor="middle" fill="#d7dce3">خدمة جميع مدن المملكة، واتساب 0535579502</text>
+</svg>
