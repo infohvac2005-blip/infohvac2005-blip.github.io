@@ -166,3 +166,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 img{max-width:100%;height:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 @media(max-width:640px){body{font-size:16px}main{padding:16px!important}.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
+
+.hz-social a,.hz-share a,.hz-share button{display:inline-block;margin:4px;padding:10px 14px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;min-height:44px}
+.hz-share a,.hz-share button{background:#0b2a4a}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.eng-card{background:#fff;border:1px solid #e5d9b8;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(7,26,51,.08)}
+.eng-card img{width:100%;height:auto;display:block}
+.eng-card div{padding:14px}
+.calc{background:#fff;border:2px solid #c9a227;border-radius:18px;padding:18px;margin:18px 0}
+.calc label{display:block;margin:10px 0;font-weight:700}
+.calc input{width:100%;padding:12px;border-radius:10px;border:1px solid #bbb;font-size:17px;box-sizing:border-box}
+.calc button{background:#0b2a4a;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-weight:800;cursor:pointer;min-height:48px}
+.result{background:#eef7f1;border:1px solid #1d7a4f;border-radius:14px;padding:14px;margin-top:14px;font-size:18px;line-height:1.9}
+.formula{background:#071a33;color:#f5d97a;border-radius:14px;padding:14px;direction:ltr;text-align:left;overflow:auto}
+.note{background:#fff8e1;border-right:5px solid #c9a227;padding:12px;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #ddd;padding:10px;text-align:right}
+@media(max-width:640px){.eng-grid{grid-template-columns:1fr}table{font-size:14px}}

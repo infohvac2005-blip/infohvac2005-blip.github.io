@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="❄️ التكييف والتهوية">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a33"/><stop offset=".55" stop-color="#0b3b3a"/><stop offset="1" stop-color="#123f2a"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/><circle cx="1020" cy="110" r="190" fill="#c9a227" opacity=".18"/><circle cx="120" cy="590" r="230" fill="#1d7a4f" opacity=".25"/>
+<rect x="60" y="55" width="1080" height="565" rx="36" fill="none" stroke="#c9a227" stroke-width="5"/>
+<text x="600" y="230" font-size="150" text-anchor="middle">❄️</text>
+<text x="600" y="380" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="Arial">❄️ التكييف والتهوية</text>
+<text x="600" y="455" font-size="40" fill="#f5d97a" text-anchor="middle" font-family="Arial">HVAC & Ventilation</text>
+<text x="600" y="555" font-size="34" fill="#d9f2e3" text-anchor="middle" font-family="Arial">هورايزون | Horizon — Engineering</text></svg>
