@@ -186,5 +186,5 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - [عزل وكلادنج مواسير ودكت | Insulation & Cladding](https://infohvac2005-blip.github.io/mep-installation/insulation-cladding.html): عزل حراري للدكت والمواسير مع كلادنج ألمنيوم وحماية من التكثيف.
 - [اختبار وتشغيل و TAB | Testing, Commissioning & TAB](https://infohvac2005-blip.github.io/mep-installation/testing-commissioning-tab.html): اختبار وتوازن هواء وماء وتشغيل تجريبي وتسليم تقارير قياس.
 
-## بطاقات هورايزون | Horizon Cards
-- [بطاقات هورايزون](https://infohvac2005-blip.github.io/cards/): 24 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music.
+## بطاقات الحب | Love Cards
+- [بطاقات الحب](https://infohvac2005-blip.github.io/cards/): 24 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music.

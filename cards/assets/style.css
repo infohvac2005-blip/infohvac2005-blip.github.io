@@ -44,3 +44,5 @@ input,textarea,select{border-radius:14px}input:focus,textarea:focus,select:focus
 footer{background:linear-gradient(180deg,transparent,#00000066)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}header{padding:34px 12px 28px}.emoji{font-size:96px}.tile div{font-size:15px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.scene-img{width:min(92%,560px);border-radius:22px;box-shadow:0 16px 42px #0009;animation:float 3.2s ease-in-out infinite}

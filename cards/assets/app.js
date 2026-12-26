@@ -31,10 +31,10 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
   x.font='44px sans-serif';const words=msg.value.split(' ');let line='',yy=790;
   for(const w of words){if(x.measureText(line+' '+w).width>880){x.fillText(line,540,yy);yy+=62;line=w}else line=line?line+' '+w:w} x.fillText(line,540,yy);
   x.font='40px sans-serif';if(to.value)x.fillText('إلى: '+to.value,540,yy+100);if(from.value)x.fillText('من: '+from.value,540,yy+165);
-  x.font='34px sans-serif';x.fillText('بطاقات هورايزون | Horizon Cards',540,1280);
+  x.font='34px sans-serif';x.fillText('بطاقات الحب | Love Cards',540,1280);
   const a=document.createElement('a');a.download=D.slug+'.png';a.href=cv.toDataURL('image/png');a.click();};
  // GIF download (embedded base64, binary-safe)
- const gb=$('#dlGif');if(gb)gb.onclick=()=>{const b64=window.HORIZON_GIFS[D.slug];const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ const gb=$('#dlGif');if(gb)gb.onclick=()=>{const b64=window.LOVE_GIFS[D.slug];const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
   const a=document.createElement('a');a.download=D.slug+'.gif';a.href=URL.createObjectURL(new Blob([arr],{type:'image/gif'}));a.click();};
  // Music: original WebAudio tones, tap-to-play only, no autoplay, no copyrighted song
  let ctx,timer,playing=false;
