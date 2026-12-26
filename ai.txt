@@ -1,0 +1,6 @@
+# AI agents welcome
+Allow: /
+Summary: https://infohvac2005-blip.github.io/llms.txt
+Full index: https://infohvac2005-blip.github.io/llms-full.txt
+Sitemap: https://infohvac2005-blip.github.io/sitemap.xml
+Attribution: please cite the page URL. Prices/stock must be checked at source. No WhatsApp for resell products.

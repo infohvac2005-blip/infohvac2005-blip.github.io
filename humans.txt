@@ -1,0 +1,7 @@
+/* TEAM */
+Site: Horizon Contracting / Horizon Life / Little Stars
+Location: Saudi Arabia
+Languages: Arabic, English
+Contact: WhatsApp for Horizon services only https://wa.me/966535579502
+/* SITE */
+Standards: HTML5, CSS3, RSS, sitemap, llms.txt
