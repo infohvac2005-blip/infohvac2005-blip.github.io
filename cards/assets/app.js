@@ -47,7 +47,11 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
   sea:{tempo:780,wave:'sine',mel:[67,72,76,79,76,72,69,72],chords:[[55,59,62],[53,57,60],[57,60,64],[55,59,62]],bass:[43,41,45,43],noise:'sea'},
   river:{tempo:560,wave:'sine',mel:[74,79,81,79,76,74,72,74,76,79,84,81],chords:[[62,66,69],[57,61,64],[59,62,66],[62,66,69]],bass:[50,45,47,50],noise:'river'},
   night:{tempo:820,wave:'sine',mel:[69,72,76,72,74,69,67,69],chords:[[57,60,64],[52,55,59],[53,57,60],[55,59,62]],bass:[45,40,41,43],noise:'sea'},
-  wedding:{tempo:600,wave:'triangle',mel:[72,76,79,84,83,79,81,79,76,74,72,76],chords:[[60,64,67],[57,60,64],[65,69,72],[67,71,74]],bass:[48,45,53,55]}};
+  riverlove:{tempo:620,wave:'triangle',pluck:1,mel:[62,65,69,74,69,65,64,62,65,69,72,69],chords:[[50,57,62],[53,57,60],[55,59,62],[50,57,62]],bass:[38,41,43,38],noise:'river'},
+ riverwords:{tempo:520,wave:'triangle',pluck:1,mel:[69,72,74,76,74,72,69,67,69,72,74,72],chords:[[57,60,64],[55,59,62],[53,57,60],[57,60,64]],bass:[45,43,41,45],noise:'river'},
+ riverbanks:{tempo:700,wave:'sine',pluck:1,mel:[64,67,71,76,71,67,66,64,67,71,74,71],chords:[[52,59,64],[50,57,62],[53,57,60],[52,59,64]],bass:[40,38,41,40],noise:'river'},
+ riversong:{tempo:580,wave:'triangle',pluck:1,mel:[67,71,74,79,74,71,69,67,69,71,74,71],chords:[[55,59,62],[57,60,64],[53,57,60],[55,59,62]],bass:[43,45,41,43],noise:'river'},
+ wedding:{tempo:600,wave:'triangle',mel:[72,76,79,84,83,79,81,79,76,74,72,76],chords:[[60,64,67],[57,60,64],[65,69,72],[67,71,74]],bass:[48,45,53,55]}};
  const mf=m=>440*Math.pow(2,(m-69)/12);
  function tone(freq,dur,type,vol,when){const o=ctx.createOscillator(),g=ctx.createGain(),t=when||ctx.currentTime;
   o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.06);
@@ -69,7 +73,7 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
   const M=MOODS[mus.value]||MOODS.calm;let step=0;playing=true;$('#playMusic').textContent='⏸️ إيقاف Stop';
   if(M.noise)startNoise(M.noise);
   const tick=()=>{const i=step%M.mel.length,bar=Math.floor(step/4)%M.chords.length;
-   tone(mf(M.mel[i]),M.tempo/1000*1.7,M.wave,.15);
+   tone(mf(M.mel[i]),M.tempo/1000*(M.pluck?.9:1.7),M.wave,.15); if(M.pluck)tone(mf(M.mel[i])*2.01,M.tempo/1000*.45,'sine',.05);
    tone(mf(M.mel[i]+12),M.tempo/1000*1.2,'sine',.035);
    if(step%4==0)M.chords[bar].forEach(n=>tone(mf(n),M.tempo/1000*4.2,'sine',.045));
    if(step%2==0)tone(mf(M.bass[bar]),M.tempo/1000*2.1,'sine',.11);
@@ -81,5 +85,36 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
 
 // Card of the Day rotation
 const dc=document.getElementById('dailyCard');
-if(dc){const tiles=[...document.querySelectorAll('.tile')];const day=Math.floor(Date.now()/86400000);const t=tiles[day%tiles.length];
+if(dc){const tiles=[...document.querySelectorAll('.tile')].filter(t=>t.querySelector('a[href]'));const day=Math.floor(Date.now()/86400000);const t=tiles[day%tiles.length];
  dc.innerHTML=t?t.innerHTML:'';dc.style.maxWidth='420px';dc.style.margin='auto';}
+
+// River Songs standalone player: original WebAudio, tap-to-play only
+$$('.riverPlay').forEach(btn=>{let ctx2,master2,timer2,noise2=[],playing2=false;
+ const SONGS={
+  riverlove:{tempo:620,mel:[62,65,69,74,69,65,64,62,65,69,72,69],chords:[[50,57,62],[53,57,60],[55,59,62],[50,57,62]],bass:[38,41,43,38]},
+  riverwords:{tempo:520,mel:[69,72,74,76,74,72,69,67,69,72,74,72],chords:[[57,60,64],[55,59,62],[53,57,60],[57,60,64]],bass:[45,43,41,45]},
+  riverbanks:{tempo:700,mel:[64,67,71,76,71,67,66,64,67,71,74,71],chords:[[52,59,64],[50,57,62],[53,57,60],[52,59,64]],bass:[40,38,41,40]},
+  riversong:{tempo:580,mel:[67,71,74,79,74,71,69,67,69,71,74,71],chords:[[55,59,62],[57,60,64],[53,57,60],[55,59,62]],bass:[43,45,41,43]}};
+ const mf2=m=>440*Math.pow(2,(m-69)/12);
+ function stop2(){clearInterval(timer2);noise2.forEach(n=>{try{n.stop()}catch(e){}});noise2=[];playing2=false;btn.textContent='🎵 شغّل Play';}
+ btn.onclick=()=>{if(playing2){stop2();return}
+  $$('.riverPlay').forEach(b=>{if(b!==btn&&b._stop)b._stop()});
+  ctx2=ctx2||new (window.AudioContext||window.webkitAudioContext)();if(ctx2.state=='suspended')ctx2.resume();
+  master2=master2||ctx2.createGain();master2.gain.value=.63;master2.connect(ctx2.destination);
+  const M=SONGS[btn.dataset.song]||SONGS.riversong;let step=0;playing2=true;btn._stop=stop2;btn.textContent='⏸️ إيقاف Stop';
+  const len=2*ctx2.sampleRate,buf=ctx2.createBuffer(1,len,ctx2.sampleRate),d=buf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2;}
+  const src=ctx2.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=ctx2.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+  const g=ctx2.createGain();g.gain.value=.07;const lfo=ctx2.createOscillator(),lg=ctx2.createGain();
+  lfo.frequency.value=.5;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);
+  src.connect(f).connect(g).connect(master2);src.start();lfo.start();noise2=[src,lfo];
+  const tone2=(fr,dur,type,vol)=>{const o=ctx2.createOscillator(),gn=ctx2.createGain(),t=ctx2.currentTime;
+   o.type=type;o.frequency.value=fr;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(vol,t+.04);
+   gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn).connect(master2);o.start(t);o.stop(t+dur+.05);};
+  const tick=()=>{const i=step%M.mel.length,bar=Math.floor(step/4)%M.chords.length;
+   tone2(mf2(M.mel[i]),M.tempo/1000*.9,'triangle',.16);tone2(mf2(M.mel[i])*2.01,M.tempo/1000*.45,'sine',.05);
+   tone2(mf2(M.mel[i]+12),M.tempo/1000*1.1,'sine',.03);
+   if(step%4==0)M.chords[bar].forEach(n=>tone2(mf2(n),M.tempo/1000*4.2,'sine',.045));
+   if(step%2==0)tone2(mf2(M.bass[bar]),M.tempo/1000*2.1,'sine',.11);step++;};
+  tick();timer2=setInterval(tick,M.tempo);};});
