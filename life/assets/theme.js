@@ -1,0 +1,1 @@
+const b=document.getElementById('theme');function set(d){document.body.classList.toggle('dark',d);localStorage.setItem('life_theme',d?'dark':'light');if(b)b.textContent=d?'☀':'☾'}set(localStorage.getItem('life_theme')==='dark');if(b)b.onclick=()=>set(!document.body.classList.contains('dark'));

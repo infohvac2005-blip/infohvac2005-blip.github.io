@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://infohvac2005-blip.github.io/life/sitemap.xml
