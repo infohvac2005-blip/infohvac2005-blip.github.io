@@ -62,3 +62,4 @@ Sitemap: https://infohvac2005-blip.github.io/sitemap.xml
 Sitemap: https://infohvac2005-blip.github.io/sitemap-engineer.xml
 Sitemap: https://infohvac2005-blip.github.io/life/sitemap.xml
 Sitemap: https://infohvac2005-blip.github.io/little-stars/sitemap.xml
+Sitemap: https://infohvac2005-blip.github.io/mep-installation/sitemap.xml

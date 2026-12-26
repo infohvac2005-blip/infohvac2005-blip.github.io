@@ -1,0 +1,7 @@
+const p=document.getElementById('panel');function togglePanel(){p.classList.toggle('open')}
+function dark(){document.body.classList.toggle('dark');localStorage.mepDark=document.body.classList.contains('dark')?'1':''}
+if(localStorage.mepDark)document.body.classList.add('dark');
+function filterCat(c,el){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.querySelectorAll('[data-cat]').forEach(x=>x.style.display=(c=='all'||x.dataset.cat==c)?'':'none')}
+function sharePage(){if(navigator.share)navigator.share({title:document.title,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('تم نسخ الرابط | Link copied')}}
+function sendReq(e){e.preventDefault();const f=e.target;const msg=`طلب تركيب MEP | MEP Installation Request%0Aالاسم: ${encodeURIComponent(f.name.value)}%0Aالمدينة: ${encodeURIComponent(f.city.value)}%0Aالخدمة: ${encodeURIComponent(f.service.value)}%0Aالاحتياج: ${encodeURIComponent(f.need.value)}`;window.open('https://wa.me/966535579502?text='+msg,'_blank')}
+function subscribe(){const t=[...document.querySelectorAll('.subtopic:checked')].map(x=>x.value).join(', ')||'تركيبات MEP';window.open('https://wa.me/966535579502?text='+encodeURIComponent('اشتراك تنبيهات تركيبات MEP: '+t),'_blank')}

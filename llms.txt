@@ -164,3 +164,24 @@
 - Little Stars / Ceazer resell products: order from the direct source link on the card only. No WhatsApp for resell. Payment and delivery are from the source store.
 - Prices/stock: check at source; do not quote screenshot prices as current.
 - Languages: Arabic primary, English summaries. المحتوى بالعربية أولاً مع ملخص إنجليزي.
+
+## تركيبات MEP | MEP Installation
+MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, BMS, medical gas, insulation, TAB across Saudi Arabia. WhatsApp installation requests https://wa.me/966535579502
+
+- [تركيبات MEP | MEP Installation](https://infohvac2005-blip.github.io/mep-installation/): 16 installation services with images, steps, safety, quality checks.
+- [تركيب مكيف سبليت | Split AC Installation](https://infohvac2005-blip.github.io/mep-installation/split-ac-installation.html): تركيب وحدة داخلية وخارجية مع مواسير نحاس وتصريف وكهرباء واختبار تشغيل.
+- [تركيب مخفي و VRF | Ducted & VRF Installation](https://infohvac2005-blip.github.io/mep-installation/ducted-vrf-installation.html): تركيب أنظمة مخفية ووحدات VRF متعددة المناطق مع شبكة نحاس وكنترول مركزي.
+- [تركيب باكج وتشيلر و AHU و FCU | Package, Chiller, AHU & FCU Installation](https://infohvac2005-blip.github.io/mep-installation/package-chiller-ahu-fcu.html): تركيب وحدات باكج وتشيلر ومناولة هواء وفان كويل على قواعد ووسائد اهتزاز.
+- [تصنيع وتركيب دكت | Duct Fabrication & Installation](https://infohvac2005-blip.github.io/mep-installation/duct-fabrication-installation.html): تصنيع وتركيب مجاري هواء مجلفنة مع فلانشات وعزل ودعامات وتوزيع هواء.
+- [تمديد مواسير نحاس | Copper Piping Installation](https://infohvac2005-blip.github.io/mep-installation/copper-piping.html): تمديد ولحام مواسير نحاس لأنظمة التكييف مع عزل واختبار ضغط.
+- [مواسير ماء مثلج | Chilled Water Piping](https://infohvac2005-blip.github.io/mep-installation/chilled-water-piping.html): تركيب شبكة ماء مثلج: مواسير، مضخات، صمامات موازنة، عزل وكلادنج.
+- [تركيب سباكة وتغذية مياه | Plumbing & Water Supply](https://infohvac2005-blip.github.io/mep-installation/plumbing-installation.html): تمديد تغذية مياه بارد/ساخن وتركيب مضخات وخزانات وأدوات صحية.
+- [تركيب صرف صحي ومطر | Drainage & Storm Installation](https://infohvac2005-blip.github.io/mep-installation/drainage-installation.html): تمديد صرف صحي ومطر بميول صحيحة وغرف تفتيش ومصائد وتهوية.
+- [تركيب رشاشات حريق | Fire Sprinkler Installation](https://infohvac2005-blip.github.io/mep-installation/fire-sprinkler-installation.html): تركيب شبكة رشاشات حريق: مواسير، رؤوس، صمامات إنذار واختبار.
+- [تركيب مضخات حريق | Fire Pump Installation](https://infohvac2005-blip.github.io/mep-installation/fire-pump-installation.html): تركيب مضخة حريق كهرباء/ديزل وجوكي ولوحات تحكم وخزان واختبار أداء.
+- [تركيب لوحات كهرباء | Electrical Panels Installation](https://infohvac2005-blip.github.io/mep-installation/electrical-panels.html): تركيب لوحات توزيع رئيسية وفرعية وقواطع وتأريض واختبار عزل.
+- [تركيب كابل تري وإضاءة | Cable Tray & Lighting Installation](https://infohvac2005-blip.github.io/mep-installation/cable-tray-lighting.html): تركيب حوامل كابلات وتمديد كابلات وإضاءة ومخارج ومفاتيح.
+- [تركيب BMS وكنترول | BMS & Controls Installation](https://infohvac2005-blip.github.io/mep-installation/bms-controls.html): تركيب حساسات وكنترولر وDDC وربط معدات MEP بمنصة إدارة مبنى.
+- [تركيب غازات طبية | Medical Gas Installation](https://infohvac2005-blip.github.io/mep-installation/medical-gas.html): تركيب شبكة غازات طبية: أكسجين، هواء طبي، شفط، منافذ وإنذار.
+- [عزل وكلادنج مواسير ودكت | Insulation & Cladding](https://infohvac2005-blip.github.io/mep-installation/insulation-cladding.html): عزل حراري للدكت والمواسير مع كلادنج ألمنيوم وحماية من التكثيف.
+- [اختبار وتشغيل و TAB | Testing, Commissioning & TAB](https://infohvac2005-blip.github.io/mep-installation/testing-commissioning-tab.html): اختبار وتوازن هواء وماء وتشغيل تجريبي وتسليم تقارير قياس.
