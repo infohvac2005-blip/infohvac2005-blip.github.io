@@ -187,4 +187,4 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - [اختبار وتشغيل و TAB | Testing, Commissioning & TAB](https://infohvac2005-blip.github.io/mep-installation/testing-commissioning-tab.html): اختبار وتوازن هواء وماء وتشغيل تجريبي وتسليم تقارير قياس.
 
 ## بطاقات الحب | Love Cards
-- [بطاقات الحب](https://infohvac2005-blip.github.io/cards/): 24 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music.
+- [بطاقات الحب](https://infohvac2005-blip.github.io/cards/): 45 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music in 8 moods with volume/loop.

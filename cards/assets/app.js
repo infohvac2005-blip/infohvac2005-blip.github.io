@@ -36,15 +36,48 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
  // GIF download (embedded base64, binary-safe)
  const gb=$('#dlGif');if(gb)gb.onclick=()=>{const b64=window.LOVE_GIFS[D.slug];const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
   const a=document.createElement('a');a.download=D.slug+'.gif';a.href=URL.createObjectURL(new Blob([arr],{type:'image/gif'}));a.click();};
- // Music: original WebAudio tones, tap-to-play only, no autoplay, no copyrighted song
- let ctx,timer,playing=false;
- const tunes={calm:[261.6,329.6,392,523.3,392,329.6],joy:[523.3,587.3,659.3,784,659.3,587.3],romantic:[349.2,440,523.3,440,392,329.6],celebrate:[523.3,659.3,784,1046.5,784,659.3,784,1046.5]};
- $('#playMusic').onclick=()=>{if(playing){clearInterval(timer);playing=false;$('#playMusic').textContent='🎵 شغّل الموسيقى Play music';return}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();let i=0;playing=true;$('#playMusic').textContent='⏸️ إيقاف Stop';
-  const note=()=>{const notes=tunes[mus.value]||tunes.calm;const o=ctx.createOscillator(),gn=ctx.createGain();o.type=mus.value=='calm'?'sine':'triangle';o.frequency.value=notes[i++%notes.length];
-   gn.gain.setValueAtTime(.0001,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+.05);gn.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.85);
-   o.connect(gn).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.9)};
-  note();timer=setInterval(note,620);};}
+ // Music: original WebAudio compositions, tap-to-play only, no autoplay, no copyrighted song.
+ // 8 moods: melody + chords + bass + optional sea/river noise. Volume + loop controls.
+ let ctx,master,timer,playing=false,noiseNodes=[];
+ const MOODS={
+  calm:{tempo:640,wave:'sine',mel:[72,76,79,84,79,76,74,72],chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],bass:[48,45,41,43]},
+  romantic:{tempo:720,wave:'triangle',mel:[69,72,76,81,79,76,74,72,69,72,74,76],chords:[[57,60,64],[53,57,60],[55,59,62],[57,60,64]],bass:[45,41,43,45]},
+  joy:{tempo:460,wave:'triangle',mel:[72,76,79,84,81,79,76,79,72,76,79,81],chords:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],bass:[48,53,55,48]},
+  celebrate:{tempo:400,wave:'square',mel:[72,76,79,84,79,84,88,84,81,79,76,79],chords:[[60,64,67],[65,69,72],[67,71,74],[72,76,79]],bass:[48,53,55,60]},
+  sea:{tempo:780,wave:'sine',mel:[67,72,76,79,76,72,69,72],chords:[[55,59,62],[53,57,60],[57,60,64],[55,59,62]],bass:[43,41,45,43],noise:'sea'},
+  river:{tempo:560,wave:'sine',mel:[74,79,81,79,76,74,72,74,76,79,84,81],chords:[[62,66,69],[57,61,64],[59,62,66],[62,66,69]],bass:[50,45,47,50],noise:'river'},
+  night:{tempo:820,wave:'sine',mel:[69,72,76,72,74,69,67,69],chords:[[57,60,64],[52,55,59],[53,57,60],[55,59,62]],bass:[45,40,41,43],noise:'sea'},
+  wedding:{tempo:600,wave:'triangle',mel:[72,76,79,84,83,79,81,79,76,74,72,76],chords:[[60,64,67],[57,60,64],[65,69,72],[67,71,74]],bass:[48,45,53,55]}};
+ const mf=m=>440*Math.pow(2,(m-69)/12);
+ function tone(freq,dur,type,vol,when){const o=ctx.createOscillator(),g=ctx.createGain(),t=when||ctx.currentTime;
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.06);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.05);}
+ function startNoise(kind){const len=2*ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2;}
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=kind=='sea'?420:900;
+  const g=ctx.createGain();g.gain.value=kind=='sea'?.16:.07;
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=kind=='sea'?.12:.5;lg.gain.value=kind=='sea'?.09:.03;
+  lfo.connect(lg).connect(g.gain);src.connect(f).connect(g).connect(master);src.start();lfo.start();noiseNodes=[src,lfo];}
+ function stopMusic(){clearInterval(timer);noiseNodes.forEach(n=>{try{n.stop()}catch(e){}});noiseNodes=[];playing=false;
+  $('#playMusic').textContent='🎵 شغّل الموسيقى Play music';}
+ $('#playMusic').onclick=()=>{if(playing){stopMusic();return}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();
+  master=master||ctx.createGain();master.connect(ctx.destination);
+  const volEl=$('#vol');master.gain.value=volEl?(volEl.value/100)*.9:.63;
+  if(volEl)volEl.oninput=()=>{if(master)master.gain.value=(volEl.value/100)*.9};
+  const M=MOODS[mus.value]||MOODS.calm;let step=0;playing=true;$('#playMusic').textContent='⏸️ إيقاف Stop';
+  if(M.noise)startNoise(M.noise);
+  const tick=()=>{const i=step%M.mel.length,bar=Math.floor(step/4)%M.chords.length;
+   tone(mf(M.mel[i]),M.tempo/1000*1.7,M.wave,.15);
+   tone(mf(M.mel[i]+12),M.tempo/1000*1.2,'sine',.035);
+   if(step%4==0)M.chords[bar].forEach(n=>tone(mf(n),M.tempo/1000*4.2,'sine',.045));
+   if(step%2==0)tone(mf(M.bass[bar]),M.tempo/1000*2.1,'sine',.11);
+   step++;const loopEl=$('#loopMusic');
+   if(loopEl&&!loopEl.checked&&step>=M.mel.length*2)stopMusic();};
+  tick();timer=setInterval(tick,M.tempo);};
+ mus.addEventListener('change',()=>{if(playing){stopMusic();$('#playMusic').click();}});
+}
 
 // Card of the Day rotation
 const dc=document.getElementById('dailyCard');
