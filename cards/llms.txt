@@ -1,5 +1,5 @@
 # بطاقات الحب | Love Cards
-> 24 animated Arabic/English greeting cards: personalize name/message, download PNG/GIF, share WhatsApp/Telegram/Facebook/X/Pinterest or send by mail, original tap-to-play music.
+> 27 animated Arabic/English greeting cards: personalize name/message, download PNG/GIF, share WhatsApp/Telegram/Facebook/X/Pinterest or send by mail, original tap-to-play music.
 
 - [أجمل التهاني | Warmest Greetings](https://infohvac2005-blip.github.io/cards/greeting-flowers.html): تهنئة عامة / Greeting. Sending you warmest greetings and best wishes. May your days be full of joy and blessings.
 - [مبارك عليك | Congratulations](https://infohvac2005-blip.github.io/cards/greeting-stars.html): تهنئة عامة / Greeting. Congratulations on this wonderful achievement. Wishing you success after success.
@@ -25,3 +25,7 @@
 - [بالتوفيق في عملك | Good Luck at Work](https://infohvac2005-blip.github.io/cards/new-job.html): عمل وترقية / New Job. Good luck in your new job. A successful start and a bright future.
 - [اشتقت إليك | I Miss You](https://infohvac2005-blip.github.io/cards/miss-you.html): حب ورومانسية / Miss You. I miss you so much and look forward to seeing you with all my heart.
 - [ذكرى سعيدة | Happy Anniversary](https://infohvac2005-blip.github.io/cards/anniversary.html): زواج / Anniversary. Happy anniversary. May your love grow and your days be full of affection and mercy.
+
+- [نهر الحب | River of Love](https://infohvac2005-blip.github.io/cards/river-of-love.html): حب ورومانسية / Love — river scene. My love for you is like a river that never stops, flowing with affection and mercy, reaching your heart however long the road.
+- [كلمات كالنهر | Words Like a River](https://infohvac2005-blip.github.io/cards/words-like-river.html): حب ورومانسية / Love — river scene. My words to you are like a clear river, carrying longing and truth, watering your heart in every season.
+- [ضفاف القلب | Banks of the Heart](https://infohvac2005-blip.github.io/cards/banks-of-heart.html): حب ورومانسية / Love — river scene. On the banks of my heart your place is firm; days cannot change it, for you are safety and peace.
