@@ -67,3 +67,12 @@ dialog#quickView::backdrop{background:rgba(0,0,0,.72)}
 .loadmore{display:block;margin:22px auto}
 @media(max-width:860px){.store-shell{grid-template-columns:1fr}.catrail{display:flex;overflow-x:auto;position:static;padding-bottom:6px}.catbtn{white-space:nowrap}.qgrid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}}
 @media(max-width:560px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}.pbody{padding:10px}.pbody h3{font-size:15px}.pmono{font-size:40px}.pactions .btn{padding:8px 10px;font-size:13px}}
+
+/* professional upgrade: banner, tabs, social, register */
+.hero-banner{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center;margin-top:34px;background:linear-gradient(135deg,#1c1710,#121a16);border:1px solid #c9a24b;border-radius:24px;padding:20px;max-width:980px}
+.hero-banner img{width:220px;height:260px;object-fit:cover;border-radius:18px;border:2px solid #c9a24b}
+.hero-banner b{font-size:30px;color:#fff}.dua{color:#f0d48a;font-weight:700}
+.socialbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.socialbar a{background:#0d0f12;border:1px solid #c9a24b;color:#f0d48a;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#171a20;color:#e8e2d4;border:1px solid #c9a24b;border-radius:999px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700}.tab.on{background:#c9a24b;color:#111}
+.tabpanel{display:none}.tabpanel.on{display:block}.cardimg{width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+@media(max-width:700px){.hero-banner{grid-template-columns:1fr}.hero-banner img{width:100%;height:300px}}

@@ -277,3 +277,19 @@ function renderOwner() {
 renderCats(); renderProducts(); renderFeat(); renderBasketBtn(); renderOwner();
 setInterval(() => { featI++; renderFeat(); }, 7000);
 document.querySelectorAll('[data-wa-service]').forEach(a => a.onclick = () => track('service_whatsapp', { service: a.dataset.waService }));
+
+// field tabs + customer registration (WhatsApp + local browser save only, no server database)
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('on'));
+ const p=document.getElementById('tab-'+t.dataset.tab); if(p)p.classList.add('on');
+}));
+const rf=document.getElementById('registerForm');
+if(rf) rf.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rf);
+ const rec={name:f.get('name'),phone:f.get('phone'),city:f.get('city'),field:f.get('field'),need:f.get('need'),at:new Date().toISOString()};
+ try{const k='horizon_customers';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(rec);localStorage.setItem(k,JSON.stringify(a));}catch(err){}
+ const msg=`تسجيل عميل جديد — هورايزون\nالاسم: ${rec.name}\nالجوال: ${rec.phone}\nالمدينة: ${rec.city}\nالمجال: ${rec.field}\nالطلب: ${rec.need||'-'}`;
+ document.getElementById('registerStatus').textContent='تم الحفظ في جهازك، جارٍ فتح واتساب للإرسال...';
+ track('customer_register',{field:rec.field,city:rec.city});
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+});
