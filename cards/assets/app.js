@@ -45,3 +45,8 @@ if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location
    gn.gain.setValueAtTime(.0001,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+.05);gn.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.85);
    o.connect(gn).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.9)};
   note();timer=setInterval(note,620);};}
+
+// Card of the Day rotation
+const dc=document.getElementById('dailyCard');
+if(dc){const tiles=[...document.querySelectorAll('.tile')];const day=Math.floor(Date.now()/86400000);const t=tiles[day%tiles.length];
+ dc.innerHTML=t?t.innerHTML:'';dc.style.maxWidth='420px';dc.style.margin='auto';}
