@@ -44,3 +44,14 @@ html[data-theme="dark"] .hz-group summary,body.dark .hz-group summary{background
 html[data-theme="dark"] .hz-group li a,body.dark .hz-group li a{color:#e6eefb}
 html[data-theme="dark"] .hz-foot,body.dark .hz-foot{background:#0d2748}
 @media(max-width:640px){.hz-panel-btn{top:auto;bottom:96px;padding:13px 8px;font-size:14px}.hz-pro-banner{padding:0 14px}}
+/* Mobile vertical-list fix 2026-12-26: override global nav{display:flex} */
+.hz-panel{direction:rtl;text-align:right;overflow:hidden;width:min(92vw,372px)}
+.hz-panel .hz-banner,.hz-panel .hz-search,.hz-panel .hz-foot{flex:0 0 auto}
+.hz-panel nav.hz-nav{display:block!important;flex:1 1 auto;width:100%;max-width:100%;overflow-y:auto;overflow-x:hidden;white-space:normal!important;box-sizing:border-box}
+.hz-panel .hz-group{display:block!important;width:100%!important;max-width:100%;box-sizing:border-box}
+.hz-panel .hz-group summary{display:flex!important;width:100%;box-sizing:border-box;white-space:normal}
+.hz-panel .hz-group ul{display:block!important;width:100%;box-sizing:border-box}
+.hz-panel .hz-group li{display:block!important;width:100%;box-sizing:border-box}
+.hz-panel .hz-group li a{display:flex!important;width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.hz-panel .hz-group li a span{flex:1 1 auto;min-width:0}
+@media(max-width:640px){.hz-panel{width:min(92vw,372px)}.hz-banner{padding:18px 16px 14px}.hz-banner h2{font-size:22px}}
