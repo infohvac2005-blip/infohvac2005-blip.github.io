@@ -1,0 +1,5 @@
+AdSense owner steps for Abd:
+1) Search Console: add property https://infohvac2005-blip.github.io/ verify, submit sitemap.xml and life/sitemap.xml
+2) AdSense: apply as owner with live site, identity and payment by Abd himself.
+3) After approval Google gives publisher ID; then create ads.txt with that exact ID (do not invent one).
+4) Never click own ads, no bots/fake traffic.
