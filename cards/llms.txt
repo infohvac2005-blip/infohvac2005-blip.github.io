@@ -1,0 +1,27 @@
+# بطاقات هورايزون | Horizon Cards
+> 24 animated Arabic/English greeting cards: personalize name/message, download PNG/GIF, share WhatsApp/Telegram/Facebook/X/Pinterest or send by mail, original tap-to-play music.
+
+- [أجمل التهاني | Warmest Greetings](https://infohvac2005-blip.github.io/cards/greeting-flowers.html): تهنئة عامة / Greeting. Sending you warmest greetings and best wishes. May your days be full of joy and blessings.
+- [مبارك عليك | Congratulations](https://infohvac2005-blip.github.io/cards/greeting-stars.html): تهنئة عامة / Greeting. Congratulations on this wonderful achievement. Wishing you success after success.
+- [عيد ميلاد سعيد | Happy Birthday](https://infohvac2005-blip.github.io/cards/birthday-cake.html): عيد ميلاد / Birthday. Happy birthday! May your new year be full of health, joy and success.
+- [يومك مميز | Your Special Day](https://infohvac2005-blip.github.io/cards/birthday-balloons.html): عيد ميلاد / Birthday. Today is your special day. Enjoy every moment and make beautiful memories.
+- [من القلب | From My Heart](https://infohvac2005-blip.github.io/cards/love-hearts.html): حب ورومانسية / Love. Your presence makes every day brighter. Thank you for being part of my life.
+- [وردة لك | A Rose for You](https://infohvac2005-blip.github.io/cards/love-roses.html): حب ورومانسية / Love. This rose carries words beyond letters: I cherish you and love being near you.
+- [بارك الله لكما | Blessed Union](https://infohvac2005-blip.github.io/cards/wedding-rings.html): زواج / Wedding. May Allah bless you both and unite you in goodness.
+- [دعوة فرح | Wedding Joy](https://infohvac2005-blip.github.io/cards/wedding-invite.html): زواج / Wedding. We are delighted to share our wedding joy with you. Your presence lights our day.
+- [أهلًا بالمولود | Welcome Baby](https://infohvac2005-blip.github.io/cards/baby-welcome.html): مولود / New Baby. Congratulations on your new baby. May the child be a joy and blessing to the family.
+- [نجمة جديدة | A New Star](https://infohvac2005-blip.github.io/cards/baby-stars.html): مولود / New Baby. A new star has shone in the family sky. Warmest congratulations.
+- [ألف مبارك النجاح | Congratulations](https://infohvac2005-blip.github.io/cards/success-trophy.html): نجاح وتخرج / Success. Your hard work blossomed into success worth celebrating. We are proud of you.
+- [مبارك التخرج | Happy Graduation](https://infohvac2005-blip.github.io/cards/graduation-cap.html): نجاح وتخرج / Graduation. Happy graduation! A new beginning full of opportunity and ambition.
+- [شكرًا من القلب | Thank You](https://infohvac2005-blip.github.io/cards/thank-you.html): شكر / Thank You. Thank you for your kindness and generosity. Your beautiful impact is unforgettable.
+- [أعتذر بصدق | I Am Sorry](https://infohvac2005-blip.github.io/cards/sorry-flowers.html): اعتذار / Sorry. I sincerely apologize and hope you give me a chance to make things right.
+- [صباح الخير | Good Morning](https://infohvac2005-blip.github.io/cards/good-morning.html): صباح الخير / Good Morning. A morning full of light and hope. May your day be happy and blessed.
+- [جمعة مباركة | Blessed Friday](https://infohvac2005-blip.github.io/cards/friday-blessing.html): جمعة مباركة / Blessed Friday. Blessed Friday. May Allah accept your worship and fill your days with light and peace.
+- [رمضان مبارك | Ramadan Mubarak](https://infohvac2005-blip.github.io/cards/ramadan-mubarak.html): رمضان وعيد / Ramadan. Ramadan Mubarak. May it return to you with goodness, blessings and accepted worship.
+- [عيد مبارك | Eid Mubarak](https://infohvac2005-blip.github.io/cards/eid-mubarak.html): رمضان وعيد / Eid. Eid Mubarak. May Allah accept our good deeds. Wishing you well every year.
+- [شفاك الله | Get Well Soon](https://infohvac2005-blip.github.io/cards/get-well.html): شفاء / Get Well. May Allah heal you and restore your health and strength soon.
+- [رحلة سعيدة | Safe Travels](https://infohvac2005-blip.github.io/cards/farewell-travel.html): وداع وسفر / Farewell. Wishing you a happy and safe journey. See you soon, God willing.
+- [مبارك الترقية | Congratulations on Promotion](https://infohvac2005-blip.github.io/cards/promotion-work.html): عمل وترقية / Promotion. Congratulations on your promotion. You truly deserve it; onward to greater heights.
+- [بالتوفيق في عملك | Good Luck at Work](https://infohvac2005-blip.github.io/cards/new-job.html): عمل وترقية / New Job. Good luck in your new job. A successful start and a bright future.
+- [اشتقت إليك | I Miss You](https://infohvac2005-blip.github.io/cards/miss-you.html): حب ورومانسية / Miss You. I miss you so much and look forward to seeing you with all my heart.
+- [ذكرى سعيدة | Happy Anniversary](https://infohvac2005-blip.github.io/cards/anniversary.html): زواج / Anniversary. Happy anniversary. May your love grow and your days be full of affection and mercy.
