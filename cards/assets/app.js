@@ -8,7 +8,7 @@ $$('.spark').forEach(sp=>{for(let i=0;i<26;i++){const d=document.createElement('
 const cardEl=$('#cardData');
 if(cardEl){const D=JSON.parse(cardEl.textContent),q=new URLSearchParams(location.search);
  const to=$('#to'),from=$('#from'),msg=$('#msg'),mus=$('#music');
- to.value=q.get('to')||'';from.value=q.get('from')||'';msg.value=q.get('msg')||D.msgAr;if(q.get('music'))mus.value=q.get('music');
+ to.value=q.get('to')||'';from.value=q.get('from')||'';msg.value=q.get('msg')||(D.msgAr+(D.msgEn?'\n'+D.msgEn:''));if(q.get('music'))mus.value=q.get('music');
  function link(){const p=new URLSearchParams({to:to.value,from:from.value,msg:msg.value,music:mus.value});return location.origin+location.pathname+'?'+p}
  function upd(){$('#pTo').textContent=to.value?('إلى: '+to.value+' | To: '+to.value):'';$('#pMsg').textContent=msg.value;$('#pFrom').textContent=from.value?('من: '+from.value+' | From: '+from.value):'';
   const L=link(),T=D.titleAr+' | '+D.titleEn,body=msg.value+'\n\n'+L;
