@@ -1,0 +1,32 @@
+/* Horizon professional layer 2026-12-27 — charcoal/gold/emerald, no blue dominant */
+:root{--pro-charcoal:#171512;--pro-gold:#c9971c;--pro-gold-2:#e8c766;--pro-emerald:#0e6b4f;--pro-cream:#fffaf0;--pro-shadow:0 10px 30px rgba(23,21,18,.14);--pro-radius:18px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;text-rendering:optimizeLegibility}
+img,video,svg{max-width:100%}
+img{height:auto}
+::selection{background:var(--pro-gold-2);color:var(--pro-charcoal)}
+:focus-visible{outline:3px solid var(--pro-gold);outline-offset:3px;border-radius:6px}
+h1{font-size:clamp(1.9rem,5.2vw,3.4rem);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.35rem,3.4vw,2.1rem);line-height:1.3;text-wrap:balance}
+p,li{line-height:1.85}
+.hero,.hero-banner{border-radius:0 0 var(--pro-radius) var(--pro-radius);box-shadow:var(--pro-shadow)}
+.card,.eng-card{border-radius:var(--pro-radius);transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.card:hover,.eng-card:hover{transform:translateY(-4px);box-shadow:var(--pro-shadow)}}
+.card img,.eng-card img{border-radius:calc(var(--pro-radius) - 6px)}
+a,button,input,select,textarea{min-height:44px}
+button,.btn,[class*="btn"]{cursor:pointer;touch-action:manipulation}
+nav{scrollbar-width:thin}
+@media(max-width:760px){
+  nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:.5rem;padding-bottom:.35rem}
+  nav a{flex:0 0 auto;white-space:nowrap}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  h1{font-size:clamp(1.65rem,8vw,2.3rem)}
+  .card,.eng-card{margin-inline:auto}
+}
+.pro-reveal{opacity:0;transform:translateY(14px)}
+.pro-reveal.pro-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+#pro-top{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9998;width:48px;height:48px;border-radius:50%;border:2px solid var(--pro-gold);background:var(--pro-charcoal);color:var(--pro-gold-2);font-size:20px;box-shadow:var(--pro-shadow);opacity:0;pointer-events:none;transition:opacity .25s ease}
+#pro-top.pro-show{opacity:1;pointer-events:auto}
+#pro-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--pro-emerald),var(--pro-gold));z-index:9999}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pro-reveal{opacity:1;transform:none}.card,.eng-card{transition:none}}
+@media print{#pro-top,#pro-progress,.langbar{display:none!important}body{background:#fff}}
