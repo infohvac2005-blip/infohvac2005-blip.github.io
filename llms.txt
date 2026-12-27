@@ -192,3 +192,6 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 
 ## بطاقات الحب | Love Cards
 - [بطاقات الحب](https://infohvac2005-blip.github.io/cards/): 45 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music in 8 moods with volume/loop.
+- وحدة استرجاع الطاقة ERV: هواء نقي بدون فاتورة مضاعفة | ERV Fresh Air in Saudi Buildings — https://infohvac2005-blip.github.io/blog/erv-fresh-air-saudi.html
+- تكهف المضخة Pump Cavitation: الصوت الذي يدمر الدفاعة | Pump Cavitation Guide — https://infohvac2005-blip.github.io/blog/pump-cavitation-guide.html
+- اختبار التأريض Earthing: لماذا لا يكفي وجود قضيب في الأرض؟ | Earthing Test Guide — https://infohvac2005-blip.github.io/blog/earthing-test-guide.html
