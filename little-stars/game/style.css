@@ -21,3 +21,16 @@ h1{font-size:44px;margin:4px;color:#0b3d2e}body.dark h1{color:#ffd75e}.en{direct
 #feedback{text-align:center;font-size:20px;font-weight:800;min-height:34px}.ghost{background:transparent;color:#0b7a55;border:2px solid #0b7a55;margin-top:14px}
 #result{text-align:center}#result button{margin:6px}footer{text-align:center;padding:24px;background:#0b3d2e;color:#f3ead2;margin-top:30px}
 footer a{color:#ffd75e}.dua{font-size:19px;color:#ffd75e}@media(max-width:520px){h1{font-size:34px}#question{font-size:23px}#board button{font-size:30px;padding:14px 2px}}
+
+#soundBtn{background:transparent;color:#ffd75e;font-size:15px;padding:6px 8px}
+.levelbar{height:14px;background:#e8dcc0;border-radius:99px;overflow:hidden;max-width:520px;margin:12px auto 4px}
+.levelbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a227,#ffd75e);transition:width .4s}
+.hint2{margin:2px;color:#7a6a2f;font-weight:700}
+.levels{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px;font-weight:800}
+.levels .lvl{background:#eef7f1;color:#17352a;border:3px solid #0b7a55;padding:8px 14px}
+.levels .lvl.on{background:#0b7a55;color:#ffd75e}
+body.dark .levels .lvl{background:#0d2a1e;color:#f3ead2}
+.mode .best{color:#c9a227;font-weight:800;min-height:20px}
+.bigstars{font-size:44px;margin:2px;color:#c9a227;letter-spacing:6px}
+.btnlink{display:inline-block;background:#0b7a55;color:#fff;font-weight:700;border-radius:14px;padding:12px 18px;margin:6px;text-decoration:none;min-height:48px}
+#shareMsg{font-weight:800;color:#0b7a55;min-height:26px}
