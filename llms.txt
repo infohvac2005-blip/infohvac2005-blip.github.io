@@ -218,14 +218,5 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - مبروك رخصة القيادة: قيادة آمنة وسعيدة: https://infohvac2005-blip.github.io/cards/driving-license-congratulations.html
 - مبروك المشروع الجديد: رزق واسع ونجاح دائم: https://infohvac2005-blip.github.io/cards/success-new-business.html
 
-## Topics people care about 2026-12-27 (topics-interested-2026-12-27)
-- مكيفك في الشتاء: وضع التدفئة Heat ولماذا يخرج هواء بارد أولًا؟: https://infohvac2005-blip.github.io/blog/ac-heating-mode-winter-saudi.html
-- مجلس دافئ في الشتاء: تصميم يناسب الإيجار دون تعديلات كبيرة: https://infohvac2005-blip.github.io/blog/warm-majlis-winter-design-rent-friendly.html
-- منتجات بيت ذكي للشتاء: ماذا تشتري وماذا تتجنب؟: https://infohvac2005-blip.github.io/blog/smart-home-winter-products-checklist.html
-- ليلة شتوية ودعاء: شكر النعم وطلب العافية: https://infohvac2005-blip.github.io/life/articles/winter-night-dua-gratitude.html
-- استخدم الذكاء الاصطناعي بأمان في التعلم والعمل: https://infohvac2005-blip.github.io/life/articles/use-ai-safely-learning-work.html
-- كيف تجلب عملاء لمشروعك بصدق؟ خطوات عملية: https://infohvac2005-blip.github.io/life/articles/generate-business-leads-honestly.html
-- كرة قدم ورياضيات: ابنِ مرمى من الكرتون واحسب النقاط: https://infohvac2005-blip.github.io/little-stars/guides/football-math-build-goal.html
-- خطة مذاكرة هادئة قبل الاختبار للأطفال: https://infohvac2005-blip.github.io/little-stars/guides/exam-calm-study-plan.html
-- صيانة شتوية: تدفئة وسخانات ومضخات قبل البرد: https://infohvac2005-blip.github.io/mep-installation/winter-maintenance-heating-water-heater.html
-- مبروك النجاح في الاختبار: فخورون بك: https://infohvac2005-blip.github.io/cards/exam-success-congratulations.html
+## Insulation ideas 2026-12-27
+- أفكار جديدة لعزل السطح والغرفة: راحة أكثر في حر السعودية: https://infohvac2005-blip.github.io/blog/roof-room-insulation-ideas-saudi.html
