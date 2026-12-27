@@ -195,3 +195,25 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - وحدة استرجاع الطاقة ERV: هواء نقي بدون فاتورة مضاعفة | ERV Fresh Air in Saudi Buildings — https://infohvac2005-blip.github.io/blog/erv-fresh-air-saudi.html
 - تكهف المضخة Pump Cavitation: الصوت الذي يدمر الدفاعة | Pump Cavitation Guide — https://infohvac2005-blip.github.io/blog/pump-cavitation-guide.html
 - اختبار التأريض Earthing: لماذا لا يكفي وجود قضيب في الأرض؟ | Earthing Test Guide — https://infohvac2005-blip.github.io/blog/earthing-test-guide.html
+
+## New topics 2026-12-27 (topics-large-2026-12-27)
+- برج التبريد: الفرق الحراري Approach في أجواء السعودية: https://infohvac2005-blip.github.io/blog/cooling-tower-approach-saudi.html
+- كشف تسرب غاز التبريد: علامات وأدوات وخطوات آمنة: https://infohvac2005-blip.github.io/blog/refrigerant-leak-detection-hvac.html
+- اختبار تحميل المولد: لماذا وكيف ومتى؟: https://infohvac2005-blip.github.io/blog/generator-load-test-guide.html
+- معالجة الخرسانة في الحر: ماء وظل وتوقيت: https://infohvac2005-blip.github.io/blog/concrete-curing-hot-weather.html
+- عزل الأسطح في السعودية: ماء وحرارة معًا: https://infohvac2005-blip.github.io/blog/waterproofing-roof-saudi.html
+- خطة جمعة عائلية بسيطة: صلاة ووقت وذاكرة: https://infohvac2005-blip.github.io/life/articles/friday-family-plan.html
+- عشر دقائق قرآن يوميًا: عادة صغيرة ثابتة: https://infohvac2005-blip.github.io/life/articles/read-quran-10-minutes.html
+- توفير الماء في البيت: خطوات صغيرة أثرها كبير: https://infohvac2005-blip.github.io/life/articles/save-water-home.html
+- إنجليزية المقابلة الوظيفية: جمل تصنع انطباعًا: https://infohvac2005-blip.github.io/life/articles/english-for-interview.html
+- مشي الصباح: طاقة وصفاء قبل زحمة اليوم: https://infohvac2005-blip.github.io/life/articles/morning-walk-energy.html
+- اغسل يديك كالأبطال: خطوات مرحة للأطفال: https://infohvac2005-blip.github.io/little-stars/guides/wash-hands-song-kids.html
+- الأشكال حولنا في البيت: دائرة ومربع ومثلث: https://infohvac2005-blip.github.io/little-stars/guides/shapes-around-home-kids.html
+- رتّب ألعابك في خمس دقائق: لعبة المؤقّت: https://infohvac2005-blip.github.io/little-stars/guides/tidy-toys-5-minutes-kids.html
+- اعبر الشارع بأمان: قف، انظر، استمع: https://infohvac2005-blip.github.io/little-stars/guides/safe-crossing-street-kids.html
+- تركيب سخان ماء شمسي: سطح وخزان وأنابيب معزولة: https://infohvac2005-blip.github.io/mep-installation/solar-water-heater-installation.html
+- تركيب خزانات ومضخات مياه للمباني: https://infohvac2005-blip.github.io/mep-installation/water-tank-pump-installation.html
+- تبريد مراكز البيانات وغرف السيرفرات: https://infohvac2005-blip.github.io/mep-installation/data-center-cooling-installation.html
+- حج مبرور وسعي مشكور: https://infohvac2005-blip.github.io/cards/hajj-mubarak.html
+- مبروك رخصة القيادة: قيادة آمنة وسعيدة: https://infohvac2005-blip.github.io/cards/driving-license-congratulations.html
+- مبروك المشروع الجديد: رزق واسع ونجاح دائم: https://infohvac2005-blip.github.io/cards/success-new-business.html
