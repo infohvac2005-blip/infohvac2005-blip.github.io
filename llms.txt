@@ -237,3 +237,42 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - أهلًا بعودتك إلى البيت: اشتقنا لك: https://infohvac2005-blip.github.io/cards/welcome-back-home.html
 - شكرًا يا جارنا الطيب: معروفك لا يُنسى: https://infohvac2005-blip.github.io/cards/thank-you-neighbor.html
 - دعاء للوالدين: رب ارحمهما كما ربياني صغيرًا: https://infohvac2005-blip.github.io/cards/dua-for-parents-card.html
+
+## New topics night 2026-12-27 (topics-link-all-night-2026-12-27)
+- المكيف يعمل ولا يبرّد: فحص مرتب قبل طلب الصيانة: https://infohvac2005-blip.github.io/blog/ac-works-but-not-cooling-checklist.html
+- فحص سخان الماء بأمان: صمام أمان وتسرب وصدأ: https://infohvac2005-blip.github.io/blog/water-heater-safety-check.html
+- تخطيط أحمال كهرباء الفيلا قبل التمديد والتشطيب: https://infohvac2005-blip.github.io/blog/villa-electrical-load-planning.html
+- الشكر قبل النوم: ثلاث نعم تختم بها يومك: https://infohvac2005-blip.github.io/life/articles/gratitude-before-sleep.html
+- خطة تنظيف أسبوعية للأسرة: كل يوم ركن واحد: https://infohvac2005-blip.github.io/life/articles/weekly-family-cleaning-plan.html
+- إنجليزية للسفر: السؤال عن الطريق والأماكن: https://infohvac2005-blip.github.io/life/articles/english-asking-directions.html
+- لعب الظل: كيف يصنع الضوء أشكالًا على الجدار: https://infohvac2005-blip.github.io/little-stars/guides/shadow-play-science.html
+- جسر كرتون قوي: ابنِ واختبر بالألعاب: https://infohvac2005-blip.github.io/little-stars/guides/cardboard-bridge-strong.html
+- عدّ العملات: رياضيات نقود حقيقية في البيت: https://infohvac2005-blip.github.io/little-stars/guides/count-coins-math.html
+- تركيب مكيف سبليت: قائمة فحص من التثبيت إلى التشغيل: https://infohvac2005-blip.github.io/mep-installation/split-ac-installation-checklist.html
+- اختبار ميل مواسير الصرف قبل إغلاق الأرضية: https://infohvac2005-blip.github.io/mep-installation/drainage-slope-testing.html
+- تركيب الإضاءة بأمان: دوائر ومفاتيح وحماية: https://infohvac2005-blip.github.io/mep-installation/lighting-installation-safety.html
+- تهنئة وظيفة جديدة: بداية موفقة ونجاح قادم: https://infohvac2005-blip.github.io/cards/congratulations-new-job.html
+- سلامات: ورد ودعاء بالشفاء العاجل: https://infohvac2005-blip.github.io/cards/get-well-soon-flowers.html
+- صباح النور: شمس جديدة ويوم جميل: https://infohvac2005-blip.github.io/cards/good-morning-sunshine.html
+
+## Products & topics pro 2026-12-27
+- اختيار وحدة مناولة الهواء AHU: السعة والفلتر والمروحة: https://infohvac2005-blip.github.io/blog/choose-ahu-product-guide.html
+- وحدة FCU وصمام التحكم وطقم التوصيل: اختيار صحيح: https://infohvac2005-blip.github.io/blog/choose-fcu-valve-hookup.html
+- اختيار المضخة: التدفق والرفع وكفاءة المحرك: https://infohvac2005-blip.github.io/blog/choose-pump-product-guide.html
+- القاطع ولوحة التوزيع: التيار وقدرة القطع والحماية: https://infohvac2005-blip.github.io/blog/choose-breaker-panel-product.html
+- مضخة الحريق والرشاشات: منتجات بمواصفة واعتماد: https://infohvac2005-blip.github.io/blog/fire-pump-sprinkler-products.html
+- كاميرات المراقبة والتحكم بالدخول: اختيار مهني: https://infohvac2005-blip.github.io/blog/cctv-access-products-guide.html
+- منتجات التحكم BMS: حساسات وكنترولر وبروتوكولات: https://infohvac2005-blip.github.io/mep-installation/bms-control-products.html
+- منتجات العزل: سماكة وكثافة وحماية من التكثيف: https://infohvac2005-blip.github.io/mep-installation/insulation-products-guide.html
+- اختيار لعبة آمنة لطفلك: العمر والخامة والقطع الصغيرة: https://infohvac2005-blip.github.io/little-stars/guides/choose-safe-toy-product.html
+- اختيار حذاء وملابس أطفال مريحة: المقاس والخامة: https://infohvac2005-blip.github.io/little-stars/guides/choose-kids-shoes-clothes.html
+- عزل سطح الفيلا من الماء: فحص قبل موسم المطر: https://infohvac2005-blip.github.io/blog/roof-waterproofing-checklist.html
+- تهوية المطبخ: شفاط وقناة هواء وفلتر دهون: https://infohvac2005-blip.github.io/blog/kitchen-ventilation-guide.html
+- مشي الصباح: طاقة وتركيز قبل بداية العمل: https://infohvac2005-blip.github.io/life/articles/morning-walk-benefits.html
+- إنجليزية اجتماع العمل: عبارات قصيرة ومهنية: https://infohvac2005-blip.github.io/life/articles/english-work-meeting.html
+- ابنِ برجًا من الورق: توازن وقاعدة واسعة: https://infohvac2005-blip.github.io/little-stars/guides/build-paper-tower.html
+- يطفو أم يغوص؟ تجربة ماء آمنة للأطفال: https://infohvac2005-blip.github.io/little-stars/guides/water-float-sink.html
+- اختبار ضغط المواسير قبل الإغلاق والتشطيب: https://infohvac2005-blip.github.io/mep-installation/pressure-test-pipes.html
+- تركيب صواني الكابلات: مسار ودعم وتأريض: https://infohvac2005-blip.github.io/mep-installation/cable-tray-installation.html
+- شكرًا معلمي: بطاقة تقدير من القلب: https://infohvac2005-blip.github.io/cards/thank-you-teacher-card.html
+- أهلًا بالمولود: بطاقة تهنئة للأسرة: https://infohvac2005-blip.github.io/cards/welcome-new-baby-card.html
