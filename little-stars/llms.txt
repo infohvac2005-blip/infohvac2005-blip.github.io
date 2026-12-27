@@ -63,3 +63,18 @@
 - القراءة 10 دقائق يوميا: عادة تصنع قارئا صغيرا | 10 Minutes Reading for Kids — https://infohvac2005-blip.github.io/little-stars/guides/reading-10-minutes-kids.html
 - وقت الشاشة المتوازن للأطفال: قواعد واضحة بلا صراع | Balanced Screen Time for Kids — https://infohvac2005-blip.github.io/little-stars/guides/screen-time-balance-kids.html
 - حقيبة المدرسة الخفيفة: ظهر طفلك يستحق الانتباه | Light School Bag for Kids — https://infohvac2005-blip.github.io/little-stars/guides/school-bag-weight-kids.html
+
+## Build & Think ابنِ وفكّر (children think, real tools, maths/physics/chemistry)
+- جسر الورق: كم عملة يحمل؟ | Paper Bridge: How Many Coins?: https://infohvac2005-blip.github.io/little-stars/build-think/paper-bridge.html
+- دولاب الهواء بالدبوس | Pinwheel with a Pin: https://infohvac2005-blip.github.io/little-stars/build-think/pinwheel.html
+- بركان المطبخ: كيمياء آمنة | Kitchen Volcano: Safe Chemistry: https://infohvac2005-blip.github.io/little-stars/build-think/volcano.html
+- البندول: ساعة الخيط | Pendulum: String Clock: https://infohvac2005-blip.github.io/little-stars/build-think/pendulum.html
+- مرشح الماء من الطبيعة | Nature Water Filter: https://infohvac2005-blip.github.io/little-stars/build-think/water-filter.html
+- ازرع بذرة وراقبها | Plant a Seed and Watch: https://infohvac2005-blip.github.io/little-stars/build-think/plant.html
+- المغناطيس: ما الذي يلتصق؟ | Magnet: What Sticks?: https://infohvac2005-blip.github.io/little-stars/build-think/magnet.html
+- ساعة الظل في الحديقة | Shadow Clock in the Garden: https://infohvac2005-blip.github.io/little-stars/build-think/shadow-clock.html
+- ميزان من علّاقة ملابس | Balance Scale from a Hanger: https://infohvac2005-blip.github.io/little-stars/build-think/balance-scale.html
+- سيارة البالون: هواء يدفع | Balloon Car: Air Pushes: https://infohvac2005-blip.github.io/little-stars/build-think/balloon-car.html
+- سباق ذوبان الثلج | Ice Melting Race: https://infohvac2005-blip.github.io/little-stars/build-think/ice-melting.html
+- ارسم بالمسطرة والفرجار | Draw with Ruler & Compass: https://infohvac2005-blip.github.io/little-stars/build-think/geometry.html
+- Hub: https://infohvac2005-blip.github.io/little-stars/build-and-think.html
