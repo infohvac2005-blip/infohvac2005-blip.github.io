@@ -220,3 +220,20 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 
 ## Insulation ideas 2026-12-27
 - أفكار جديدة لعزل السطح والغرفة: راحة أكثر في حر السعودية: https://infohvac2005-blip.github.io/blog/roof-room-insulation-ideas-saudi.html
+
+## New topics evening 2026-12-27 (topics-more-evening-2026-12-27)
+- قبل تغيير المكيف: احسب الحمل الحراري للغرفة أولًا: https://infohvac2005-blip.github.io/blog/heat-load-before-ac-replacement.html
+- عزل مجاري الهواء ومنع تكثيف الماء على الدكت: https://infohvac2005-blip.github.io/blog/duct-insulation-condensation.html
+- فحص لوحة الكهرباء: علامات الحرارة الزائدة والخطر: https://infohvac2005-blip.github.io/blog/electrical-panel-thermal-check.html
+- أذكار الصباح: بداية يوم ثابتة في عشر دقائق: https://infohvac2005-blip.github.io/life/articles/morning-adhkar-start-day.html
+- اجتماع ميزانية الأسرة الأسبوعي في 20 دقيقة: https://infohvac2005-blip.github.io/life/articles/family-weekly-budget-meeting.html
+- عبارات إنجليزية للعمل: اجتماعات وبريد ومتابعة: https://infohvac2005-blip.github.io/life/articles/english-workplace-phrases.html
+- قياس البيت بالمسطرة: رياضيات من غرفتك: https://infohvac2005-blip.github.io/little-stars/guides/measure-home-ruler.html
+- مذكرة زراعة بذرة: شاهد النمو يومًا بعد يوم: https://infohvac2005-blip.github.io/little-stars/guides/plant-seed-diary.html
+- لطف الجار: أعمال صغيرة تصنع حيًا سعيدًا: https://infohvac2005-blip.github.io/little-stars/guides/kindness-neighbor-kids.html
+- صيانة وتنظيف شفاط المطبخ: شفط أقوى وهواء أنقى: https://infohvac2005-blip.github.io/mep-installation/kitchen-hood-cleaning-maintenance.html
+- تركيب مضخة تقوية ضغط الماء للفلل والمباني: https://infohvac2005-blip.github.io/mep-installation/booster-pump-pressure-installation.html
+- اختبار وصيانة إنذار الحريق: كواشف وصفارات وبطاريات: https://infohvac2005-blip.github.io/mep-installation/fire-alarm-testing-maintenance.html
+- أهلًا بعودتك إلى البيت: اشتقنا لك: https://infohvac2005-blip.github.io/cards/welcome-back-home.html
+- شكرًا يا جارنا الطيب: معروفك لا يُنسى: https://infohvac2005-blip.github.io/cards/thank-you-neighbor.html
+- دعاء للوالدين: رب ارحمهما كما ربياني صغيرًا: https://infohvac2005-blip.github.io/cards/dua-for-parents-card.html
