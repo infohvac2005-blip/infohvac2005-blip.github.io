@@ -60,3 +60,6 @@
 - Prices/stock: check at source; do not quote screenshot prices as current.
 - Languages: Arabic primary, English summaries. المحتوى بالعربية أولاً مع ملخص إنجليزي.
 - [نجوم الغابة | Stars of the Forest Kids Film](https://infohvac2005-blip.github.io/little-stars/stars-of-the-forest.html): Original long children's film about kindness, simple Arabic narration with English subtitles, made for kids on YouTube.
+- القراءة 10 دقائق يوميا: عادة تصنع قارئا صغيرا | 10 Minutes Reading for Kids — https://infohvac2005-blip.github.io/little-stars/guides/reading-10-minutes-kids.html
+- وقت الشاشة المتوازن للأطفال: قواعد واضحة بلا صراع | Balanced Screen Time for Kids — https://infohvac2005-blip.github.io/little-stars/guides/screen-time-balance-kids.html
+- حقيبة المدرسة الخفيفة: ظهر طفلك يستحق الانتباه | Light School Bag for Kids — https://infohvac2005-blip.github.io/little-stars/guides/school-bag-weight-kids.html
