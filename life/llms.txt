@@ -73,3 +73,5 @@
 - Languages: Arabic primary, English summaries. المحتوى بالعربية أولاً مع ملخص إنجليزي.
 
 - كنز النهر | Treasure of the River (original treasure adventure series, 12 episodes): https://infohvac2005-blip.github.io/life/treasure-of-the-river.html
+
+- حكمة اليوم | Daily Wisdom (30 posters, Qur'an/Hadith/proverbs, Arabic+English with sources): https://infohvac2005-blip.github.io/life/wisdom.html
