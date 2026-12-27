@@ -159,6 +159,10 @@
 - [طقم STEM وبناء ذكي | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/stem-kit.html): قطع بناء ومحركات وحساسات لبناء سيارات وروبوتات وتجارب علمية بسيطة.
 - [الشروط | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/terms.html): الأسعار والتوفر والتوصيل والضمان كما في صفحة المصدر وقت الطلب. تحقق من العمر والمقاس والسلامة قبل الشراء.
 
+- [صيانة نظام VRF: قائمة فحص عملية قبل الصيف وبعده | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/vrf-maintenance-checklist.html): قائمة فحص صيانة VRF للوحدات الخارجية والداخلية: فلاتر وكويلات وتصريف وكهرباء وتحكم وتسريب فريون، بترتيب عملي آمن بدون أسعار مخترعة.
+- [اختبار تسريب الدكت: لماذا يضيع الهواء وكيف يُختبر صح؟ | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/duct-leakage-test-guide.html): شرح اختبار تسريب مجاري الهواء Duct Leakage Test: تجهيز الشبكة، إغلاق الفتحات، ضغط الاختبار حسب المواصفات، قياس التسريب وإصلاحه وإعادة الاختبار.
+- [تشيلر أم باكج؟ عوامل التكلفة الحقيقية بدون أرقام مخترعة | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/chiller-vs-package-cost-factors.html): مقارنة عوامل تكلفة نظام التشيلر Chiller مقابل وحدات الباكج Package: شراء وتركيب وكهرباء وصيانة ومساحة وعمر تشغيلي، بدون أسعار مخترعة.
+
 ## Contact rules / قواعد التواصل
 - Horizon engineering services: WhatsApp https://wa.me/966535579502 (Saudi Arabia, all regions).
 - Little Stars / Ceazer resell products: order from the direct source link on the card only. No WhatsApp for resell. Payment and delivery are from the source store.
