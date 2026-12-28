@@ -39,4 +39,22 @@
 document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.f=='all'||c.dataset.cat==b.dataset.f)?'':'none')});
 function calc(){let a=+document.getElementById('a').value||0,r=+document.getElementById('r').value||0;document.getElementById('out').textContent=(a*r).toLocaleString()+' SAR'}
 fetch('checkout-links.json').then(r=>r.json()).then(d=>{document.querySelectorAll('.buy').forEach(a=>{let u=d[a.dataset.slug]&&(d[a.dataset.slug].paypal||d[a.dataset.slug].gumroad);if(u){a.href=u;a.hidden=false;document.querySelector('[data-soon="'+a.dataset.slug+'"]').hidden=true}})}).catch(()=>{});
-</script></body></html>
+</script>
+<section id="sample-models" style="max-width:1180px;margin:auto;padding:44px 20px">
+<p style="color:#e8c15a;font-weight:900">3D PRINTER · SAMPLE MODELS · نماذج مصغرة بالطابعة ثلاثية الأبعاد</p>
+<h2 style="font-size:clamp(30px,5vw,52px)">Architecture projects as small printed samples<br>مشروعك المعماري نموذج صغير بين يديك</h2>
+<p>Villa, building, majlis and kitchen models printed from your plan — see massing, facade and layout before execution. STL files for your own printer, or order the printed sample.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px">
+<article style="background:#211a12;border:1px solid #4a3a1c;border-radius:18px;overflow:hidden"><img src="https://i.etsystatic.com/56066369/r/il/163dbf/8078575097/il_800x800.8078575097_67d5.jpg" alt="Villa sample model" style="width:100%;height:220px;object-fit:cover"><div style="padding:18px"><h3>Villa Sample Model · نموذج فيلا</h3><p>STL file $7.99 · Printed sample: price after size</p><a href="stl/villa-sample-model.stl" download style="color:#e8c15a;font-weight:900">Free sample STL download</a></div></article>
+<article style="background:#211a12;border:1px solid #4a3a1c;border-radius:18px;overflow:hidden"><img src="https://shop3d.asia/assets/category-architecture-NquLmGlz.webp" alt="Building sample model" style="width:100%;height:220px;object-fit:cover"><div style="padding:18px"><h3>Building Sample Model · نموذج مبنى</h3><p>STL file $7.99 · Floors / massing study</p></div></article>
+<article style="background:#211a12;border:1px solid #4a3a1c;border-radius:18px;overflow:hidden"><img src="https://kgmlimited.com/assets/img/realestate/majlis.jpg" alt="Majlis model" style="width:100%;height:220px;object-fit:cover"><div style="padding:18px"><h3>Majlis Sample Model · نموذج مجلس</h3><p>STL file $7.99 · Seating layout sample</p></div></article>
+<article style="background:#211a12;border:1px solid #4a3a1c;border-radius:18px;overflow:hidden"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/43bf8764636705.5ad89f66b9960.jpg" alt="Kitchen model" style="width:100%;height:220px;object-fit:cover"><div style="padding:18px"><h3>Kitchen Sample Model · نموذج مطبخ</h3><p>STL file $7.99 · Cabinets / island layout</p></div></article>
+</div>
+<div style="background:#c9a227;color:#171208;border-radius:18px;padding:24px;margin-top:22px">
+<h3>STL Pack — 6 models $19.99 · حزمة ملفات STL</h3>
+<p>Villa + Building + Majlis + Kitchen + Mosque + School, print guide included. Checkout opening soon — order by WhatsApp.</p>
+<p><a href="https://wa.me/966535579502?text=3D%20sample%20model%20STL%20pack" style="background:#25d366;color:#07130b;font-weight:900;padding:12px 20px;border-radius:999px;text-decoration:none">WhatsApp Order</a></p>
+<h3>3D Printing Service · خدمة الطباعة</h3>
+<p>Send plan/photo + city + size in cm + quantity. Price after size/material survey, advance payment before printing.</p>
+</div></section>
+</body></html>

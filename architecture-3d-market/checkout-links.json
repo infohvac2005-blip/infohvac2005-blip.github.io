@@ -1,18 +1,38 @@
 {
-  "villa-plan-pack": {
-    "paypal": "",
-    "gumroad": ""
-  },
-  "interior-moodboard": {
-    "paypal": "",
-    "gumroad": ""
-  },
-  "facade-material": {
-    "paypal": "",
-    "gumroad": ""
-  },
-  "arch-boq": {
-    "paypal": "",
-    "gumroad": ""
-  }
+ "villa-plan-pack": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "interior-moodboard": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "facade-material": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "arch-boq": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "stl-sample-pack": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "villa-stl": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "building-stl": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "majlis-stl": {
+  "paypal": "",
+  "gumroad": ""
+ },
+ "kitchen-stl": {
+  "paypal": "",
+  "gumroad": ""
+ }
 }
