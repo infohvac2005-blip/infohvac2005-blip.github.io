@@ -1,0 +1,43 @@
+{
+ "math-from-scratch": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "physics-from-scratch": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "chemistry-from-scratch": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "build-a-house": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "build-toys": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "space-from-scratch": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "dinosaurs-animals": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "logic-puzzles": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "_note": "Paste real checkout URLs per book (Gumroad product link / Stripe Payment Link / PayPal link). Empty = button hidden, 'opening soon' shown. Never put card/bank details here."
+}
