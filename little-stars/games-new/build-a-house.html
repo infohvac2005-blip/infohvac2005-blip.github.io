@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build-a-House | ابنِ بيتًا</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bfe9ff,#e8fbff 55%,#d9f7df);color:#26324a;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:16px 14px 40px}.top{text-align:center}.top h1{margin:4px;font-size:clamp(28px,6vw,44px)}.top a{color:#c75100;font-weight:900}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}.pill{background:#fff;border-radius:999px;padding:9px 18px;font-weight:1000;box-shadow:0 6px 16px #26324a22}.pill.low{background:#ffe0e0}
+.levels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.levels button{border:0;cursor:pointer;padding:11px 16px;border-radius:999px;font-weight:1000;background:#fff;color:#26324a}.levels button.on{background:#ffcf3f}
+.scene{background:linear-gradient(#8fd8ff 0 68%,#7ed37e 68%);border-radius:24px;margin:14px 0;box-shadow:0 16px 36px #26324a33;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}.part{opacity:0;transform:translateY(-14px);transition:.45s}.part.show{opacity:1;transform:none}
+.bar{height:16px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 2px #26324a22}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#35b558,#ffcf3f);transition:width .4s}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-top:14px}
+.item{background:#fff;border:3px solid transparent;border-radius:20px;padding:14px 8px;text-align:center;cursor:pointer;box-shadow:0 8px 20px #26324a1c;font-family:inherit;color:#26324a}
+.item .ic{font-size:42px;line-height:1.1}.item b{display:block;font-size:16px;margin:4px}.item small{color:#68758f;font-weight:700}.cost{font-weight:1000;color:#b77900}
+.item.owned{border-color:#35b558;background:#eaffef}.item:disabled{opacity:.45;cursor:not-allowed}.item:active{transform:scale(.97)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.actions button{border:0;cursor:pointer;padding:14px 26px;border-radius:999px;font-weight:1000;font-size:18px}
+#finish{background:#35b558;color:#fff}#reset{background:#fff;color:#26324a}
+#msg{text-align:center;font-size:21px;font-weight:1000;min-height:34px;margin-top:12px;line-height:1.6}
+.note{background:#ffffffdd;border-radius:16px;padding:14px;margin-top:16px;line-height:1.8}
+</style></head><body><main class="wrap">
+<header class="top"><a href="index.html">← All Games • كل الألعاب</a><h1>🏠 Build-a-House Builder<br>ابنِ بيتًا</h1>
+<p>Tap parts to build. Watch your budget! • اضغط القطع للبناء وراقب ميزانيتك!</p></header>
+<div class="levels">
+<button data-l="1" class="on">🌱 Level 1 • ١<br><small>Budget 100 • ميزانية ١٠٠</small></button>
+<button data-l="2">⭐ Level 2 • ٢<br><small>Budget 85 • ميزانية ٨٥</small></button>
+<button data-l="3">🏆 Level 3 • ٣<br><small>Budget 80 + garden</small></button></div>
+<div class="hud"><span class="pill" id="coinPill">🪙 Coins left • العملات: <b id="coins">100</b></span>
+<span class="pill">⭐ Score • النقاط: <b id="score">0</b></span>
+<span class="pill">🧱 Parts • القطع: <b id="pcount">0</b>/10</span></div>
+<div class="bar"><i id="prog"></i></div>
+<section class="scene"><svg viewBox="0 0 600 360" role="img" aria-label="House being built">
+<circle cx="530" cy="55" r="34" fill="#ffe66d"/><ellipse cx="100" cy="55" rx="52" ry="20" fill="#fff"/><ellipse cx="430" cy="42" rx="42" ry="16" fill="#fff"/>
+<g id="svg-garden" class="part"><circle cx="92" cy="292" r="12" fill="#ff5d8f"/><circle cx="128" cy="300" r="10" fill="#ffcf3f"/><circle cx="486" cy="296" r="12" fill="#ff8a5c"/><path d="M92 304v24M128 310v18M486 308v20" stroke="#2e9e4f" stroke-width="5"/></g>
+<g id="svg-tree" class="part"><rect x="492" y="238" width="16" height="72" fill="#8a5a2b"/><circle cx="500" cy="205" r="46" fill="#35b558"/><circle cx="468" cy="228" r="30" fill="#4cc96f"/><circle cx="532" cy="228" r="30" fill="#4cc96f"/></g>
+<g id="svg-foundation" class="part"><rect x="170" y="308" width="260" height="24" rx="6" fill="#9aa7bd"/><path d="M205 308v24M260 308v24M315 308v24M370 308v24" stroke="#7c8aa5" stroke-width="4"/></g>
+<g id="svg-walls" class="part"><rect x="190" y="190" width="220" height="120" rx="6" fill="#fff3d6" stroke="#e8cf9f" stroke-width="4"/></g>
+<g id="svg-roof" class="part"><path d="M168 196 L300 104 L432 196Z" fill="#d94f4f"/><path d="M168 196 L300 104 L432 196" fill="none" stroke="#b53a3a" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="svg-chimney" class="part"><rect x="356" y="104" width="30" height="52" fill="#b5654d"/><circle cx="371" cy="88" r="11" fill="#ffffffcc"/><circle cx="382" cy="70" r="14" fill="#ffffffaa"/></g>
+<g id="svg-door" class="part"><rect x="278" y="238" width="46" height="72" rx="20" fill="#8a5a2b"/><circle cx="314" cy="276" r="5" fill="#ffcf3f"/></g>
+<g id="svg-windows" class="part"><rect x="214" y="222" width="42" height="42" rx="6" fill="#7ed6ff" stroke="#fff" stroke-width="5"/><rect x="346" y="222" width="42" height="42" rx="6" fill="#7ed6ff" stroke="#fff" stroke-width="5"/><path d="M235 222v42M214 243h42M367 222v42M346 243h42" stroke="#fff" stroke-width="4"/></g>
+<g id="svg-solar" class="part"><path d="M222 158 L292 116 L314 132 L244 174Z" fill="#2b4a8f"/><path d="M240 166 L306 126M258 150 L280 164" stroke="#7ed6ff" stroke-width="3"/></g>
+<g id="svg-fence" class="part"><path d="M40 316v-34M76 316v-34M112 316v-34M452 316v-34M488 316v-34M524 316v-34" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M28 298h96M440 298h96" stroke="#fff" stroke-width="7"/></g>
+</svg></section>
+<div class="shop" id="shop"></div>
+<div class="actions"><button id="finish">✅ Finish House • إنهاء البيت</button><button id="reset">🔄 Start Again • ابدأ من جديد</button></div>
+<div id="msg" aria-live="polite">🧱 Start with the foundation! • ابدأ بالأساس!</div>
+<aside class="note"><strong>👨‍👩‍👧 Parent note • للأهل:</strong> Teaches planning, needs vs wants, and simple budgeting. Essential parts (foundation, walls, roof, door, windows) must be bought; extras earn bonus points only if coins remain. Sound-free, no data collected.
+<br>يعلّم التخطيط والفرق بين الحاجة والرغبة والميزانية البسيطة. القطع الأساسية (الأساس والجدران والسقف والباب والنوافذ) ضرورية، والإضافات نقاط إضافية إذا بقيت عملات. بدون صوت وبدون جمع بيانات.</aside>
+</main>
+<script>
+const PARTS=[
+{id:'foundation',ic:'🧱',en:'Foundation',ar:'الأساس',cost:15,need:1,pts:20},
+{id:'walls',ic:'🏠',en:'Walls',ar:'الجدران',cost:20,need:1,pts:20},
+{id:'roof',ic:'🔺',en:'Roof',ar:'السقف',cost:18,need:1,pts:20},
+{id:'door',ic:'🚪',en:'Door',ar:'الباب',cost:8,need:1,pts:10},
+{id:'windows',ic:'🪟',en:'Windows',ar:'النوافذ',cost:10,need:1,pts:10},
+{id:'garden',ic:'🌸',en:'Garden',ar:'الحديقة',cost:6,pts:8},
+{id:'tree',ic:'🌳',en:'Tree',ar:'الشجرة',cost:5,pts:8},
+{id:'chimney',ic:'🏭',en:'Chimney',ar:'المدخنة',cost:7,pts:6},
+{id:'solar',ic:'☀️',en:'Solar Panel',ar:'لوح شمسي',cost:12,pts:12},
+{id:'fence',ic:'🚧',en:'Fence',ar:'السور',cost:6,pts:6}];
+let budget=100,coins=100,level=1,owned=new Set(),done=false;
+const $=id=>document.getElementById(id);
+function render(){
+ $('coins').textContent=coins;$('coinPill').classList.toggle('low',coins<15);
+ let pts=[...owned].reduce((s,id)=>s+PARTS.find(p=>p.id===id).pts,0);
+ $('score').textContent=pts;$('pcount').textContent=owned.size;
+ $('prog').style.width=(owned.size*10)+'%';
+ document.querySelectorAll('.item').forEach(el=>{
+  const p=PARTS.find(x=>x.id===el.dataset.id);
+  el.classList.toggle('owned',owned.has(p.id));
+  el.querySelector('.state').textContent=owned.has(p.id)?'✅ Built • تم البناء':(p.need?'★ Needed • ضروري':'Extra • إضافة');
+  el.disabled=done||(!owned.has(p.id)&&p.cost>coins);
+ });
+ PARTS.forEach(p=>$('svg-'+p.id).classList.toggle('show',owned.has(p.id)));
+}
+PARTS.forEach(p=>{
+ let b=document.createElement('button');b.className='item';b.dataset.id=p.id;
+ b.innerHTML='<span class="ic">'+p.ic+'</span><b>'+p.en+'<br>'+p.ar+'</b><span class="cost">🪙 '+p.cost+'</span><br><small class="state"></small>';
+ b.onclick=()=>{
+  if(done)return;
+  if(owned.has(p.id)){owned.delete(p.id);coins+=p.cost;$('msg').textContent='↩️ Removed '+p.en+' — coins back! • أزلت '+p.ar+' — عادت العملات!';}
+  else if(p.cost<=coins){owned.add(p.id);coins-=p.cost;$('msg').textContent='🎉 '+p.en+' built! • تم بناء '+p.ar+'!';}
+  render();
+ };
+ $('shop').appendChild(b);
+});
+$('finish').onclick=()=>{
+ const missing=PARTS.filter(p=>p.need&&!owned.has(p.id));
+ if(missing.length){$('msg').textContent='⚠️ Still needed: '+missing.map(p=>p.en+' '+p.ar).join('، ');return;}
+ if(level===3&&!owned.has('garden')){$('msg').textContent='🌸 Level 3 needs a garden too! • المستوى ٣ يحتاج حديقة أيضًا!';return;}
+ done=true;let pts=[...owned].reduce((s,id)=>s+PARTS.find(p=>p.id===id).pts,0)+coins;
+ $('score').textContent=pts;
+ $('msg').innerHTML='🏆 House complete! Score '+pts+' (includes '+coins+' saved coins bonus)<br>اكتمل البيت! النقاط '+pts+' (تشمل مكافأة العملات الموفّرة)';
+ render();
+};
+function reset(){coins=budget;owned.clear();done=false;$('msg').textContent='🧱 Start with the foundation! • ابدأ بالأساس!';render();}
+$('reset').onclick=reset;
+document.querySelectorAll('.levels button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.levels button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ level=+b.dataset.l;budget=[0,100,85,80][level];reset();
+});
+render();
+</script></body></html>

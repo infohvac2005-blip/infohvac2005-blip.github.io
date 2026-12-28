@@ -114,5 +114,55 @@
   "gumroad": "",
   "stripe": "",
   "paypal": ""
+ },
+ "bundle-stem-3": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "bundle-build-2": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "bundle-adventure-3": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "bundle-coloring-starter-4": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "bundle-books-coloring-games": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "bundle-mega-everything": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "custom-book-mini": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "custom-book-standard": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "custom-book-premium": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "games-pack-new": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
  }
 }

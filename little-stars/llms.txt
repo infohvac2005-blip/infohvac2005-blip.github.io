@@ -82,3 +82,5 @@
 - [Little Stars Books | كتب النجوم الصغار](https://infohvac2005-blip.github.io/little-stars/books.html): Illustrated children books ages 6-12+, Arabic + English: Math, Physics, Chemistry, Build a House, Build Toys, Space, Dinosaurs and Animals, Logic Puzzles.
 - [Little Stars Coloring Books | كتب تلوين النجوم الصغار](https://infohvac2005-blip.github.io/little-stars/coloring-books.html): 12 coloring books ages 6-12+, 30 pages each, Arabic + English, side panel with color ideas/patterns/challenge on every page, free sample page. Animals, Dinosaurs, Space, Build a House, Toys and Machines, Math Shapes, Ocean, Islamic Geometric Patterns, Fantasy Castle and Dragon, Seasons and Nature, Farm Friends, My Future Job. Coming to KDP / Gumroad.
 - Platform (books+coloring+games, parent checkout): https://infohvac2005-blip.github.io/little-stars/platform.html
+
+- Platform offers, new games, custom AI book: https://infohvac2005-blip.github.io/little-stars/platform.html , https://infohvac2005-blip.github.io/little-stars/games-new/ , https://infohvac2005-blip.github.io/little-stars/custom-book.html (ages 6-12+, Arabic+English, parent checkout)

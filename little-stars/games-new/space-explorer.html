@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Explorer | مستكشف الفضاء</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#0d1033,#2a1a6e 60%,#5b2a9e);color:#26324a;min-height:100vh}
+.wrap{max-width:880px;margin:auto;padding:16px 14px 40px}.top{text-align:center;color:#fff}.top h1{margin:4px;font-size:clamp(28px,6vw,46px)}.top a{color:#ffe66d;font-weight:900}
+.sky{position:relative;height:150px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 15% 30%,#fff 2px,transparent 3px),radial-gradient(circle at 70% 20%,#ffe66d 2px,transparent 3px),radial-gradient(circle at 88% 65%,#fff 2px,transparent 3px),radial-gradient(circle at 40% 75%,#7ed6ff 2px,transparent 3px),linear-gradient(#171c4d,#3b2a8f);margin:14px 0}
+#ship{position:absolute;bottom:14px;right:6%;width:76px;transition:right .8s cubic-bezier(.2,1.3,.4,1)}
+.planet{position:absolute;border-radius:50%;box-shadow:inset -8px -6px 0 #0003}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.pill{background:#fff;border-radius:999px;padding:9px 18px;font-weight:1000}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 16px 36px #0006;margin-top:14px;text-align:center}
+.levels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.levels button{border:0;cursor:pointer;padding:11px 16px;border-radius:999px;font-weight:1000;background:#eef1ff;color:#26324a}.levels button.on{background:#ffcf3f}
+#tag{font-weight:1000;color:#7b2ff7;margin-top:16px}
+#q{font-size:clamp(21px,4.6vw,30px);font-weight:1000;line-height:1.6;margin:8px 0}
+#qar{font-size:clamp(19px,4.2vw,26px);font-weight:800;color:#52607a;line-height:1.7}
+.seq{direction:ltr;font-size:clamp(26px,6vw,40px);font-weight:1000;letter-spacing:2px;background:#f4f7ff;border-radius:16px;padding:12px;margin:12px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.answers button{border:3px solid #e3e8ff;background:linear-gradient(180deg,#fff,#f4f7ff);border-radius:18px;padding:16px 10px;font-size:19px;font-weight:900;cursor:pointer;color:#26324a;line-height:1.5}
+.answers button:active{transform:scale(.97)}.answers button.good{background:#d9f7df;border-color:#35b558}.answers button.bad{background:#ffe0e0;border-color:#ef5350}
+#msg{font-size:19px;font-weight:900;min-height:58px;margin-top:14px;line-height:1.7}
+#next,#again{border:0;cursor:pointer;background:#26324a;color:#fff;padding:14px 30px;border-radius:999px;font-weight:1000;font-size:18px;display:none;margin:6px auto}
+.note{background:#ffffffdd;border-radius:16px;padding:14px;margin-top:16px;line-height:1.8}
+@media(max-width:520px){.answers{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<header class="top"><a href="index.html">← All Games • كل الألعاب</a><h1>🪐 Space Explorer<br>مستكشف الفضاء</h1>
+<p>Planet quiz + logic puzzles. Fly planet to planet!<br>أسئلة الكواكب + ألغاز المنطق. طر من كوكب إلى كوكب!</p></header>
+<section class="sky" aria-hidden="true">
+<span class="planet" style="right:4%;top:16px;width:44px;height:44px;background:radial-gradient(circle at 35% 35%,#ffd29d,#ff8a5c)"></span>
+<span class="planet" style="right:34%;top:56px;width:34px;height:34px;background:radial-gradient(circle at 35% 35%,#bfe9ff,#38b6ff)"></span>
+<span class="planet" style="right:62%;top:22px;width:52px;height:52px;background:radial-gradient(circle at 35% 35%,#ffc2d9,#ff5d8f)"></span>
+<span class="planet" style="right:88%;top:64px;width:30px;height:30px;background:radial-gradient(circle at 35% 35%,#d9f7df,#35b558)"></span>
+<svg id="ship" viewBox="0 0 100 80"><ellipse cx="50" cy="52" rx="46" ry="16" fill="#c9d4e8"/><path d="M28 48 a22 20 0 0 1 44 0Z" fill="#7ed6ff"/><circle cx="50" cy="34" r="7" fill="#fff"/><circle cx="28" cy="54" r="5" fill="#ffe66d"/><circle cx="50" cy="58" r="5" fill="#ff5d8f"/><circle cx="72" cy="54" r="5" fill="#35b558"/></svg>
+</section>
+<div class="hud"><span class="pill">⭐ Score • النقاط: <b id="score">0</b></span><span class="pill">🪐 Planet • الكوكب: <b id="count">1</b>/8</span><span class="pill">🏆 Best • الأفضل: <b id="best">0</b></span></div>
+<section class="card">
+<div class="levels">
+<button data-l="1" class="on">🌱 Level 1 • ١<br><small>Ages 6–8 • عمر ٦–٨</small></button>
+<button data-l="2">⭐ Level 2 • ٢<br><small>Ages 8–10 • عمر ٨–١٠</small></button>
+<button data-l="3">🏆 Level 3 • ٣<br><small>Ages 10–12+ • عمر ١٠–١٢+</small></button></div>
+<div id="tag"></div><div id="q"></div><div id="qar"></div><div id="seq"></div>
+<div class="answers" id="answers"></div><div id="msg" aria-live="polite"></div>
+<button id="next">Next Planet ▶ الكوكب التالي</button>
+<button id="again">🔄 Play Again • العب مرة أخرى</button>
+</section>
+<aside class="note"><strong>👨‍👩‍👧 Parent note • للأهل:</strong> Mixes space facts with pattern/logic thinking. Every answer explains why — read the explanation together. Sound-free, no data collected.
+<br>يمزج حقائق الفضاء مع التفكير المنطقي والأنماط. كل إجابة تشرح السبب — اقرأوا الشرح معًا. بدون صوت وبدون جمع بيانات.</aside>
+</main>
+<script>
+const BANK={
+1:[
+{q:'Which planet do we live on?',ar:'على أي كوكب نعيش؟',o:['Earth 🌍 الأرض','Mars 🔴 المريخ','Venus 🟡 الزهرة','Jupiter 🟠 المشتري'],a:0,why:'Earth is our home planet. الأرض هي كوكبنا وبيتنا.'},
+{q:'What gives us light in the daytime?',ar:'ما الذي يعطينا الضوء في النهار؟',o:['The Moon 🌙 القمر','The Sun ☀️ الشمس','A star far away ⭐ نجم بعيد','Clouds ☁️ الغيوم'],a:1,why:'The Sun is our closest star. الشمس هي أقرب نجم إلينا.'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'2 → 4 → 6 → 8 → ?',o:['9','10','12','7'],a:1,why:'Counting by 2s: 8+2=10. نعدّ باثنين: ٨+٢=١٠.'},
+{q:'What shape is the Moon in the sky?',ar:'ما شكل القمر في السماء؟',o:['Square ⬛ مربع','Triangle 🔺 مثلث','Round ⭕ دائري','Star ⭐ نجمة'],a:2,why:'The Moon is a round ball, like Earth. القمر كرة دائرية مثل الأرض.'},
+{q:'What comes next?',ar:'ما التالي في النمط؟',seq:'⭐ 🌙 ⭐ 🌙 ⭐ ?',o:['⭐','🌙','☀️','🪐'],a:1,why:'Star, moon, star, moon… next is moon. نجمة، قمر، نجمة، قمر… التالي قمر.'},
+{q:'Astronauts travel in a…',ar:'رواد الفضاء يسافرون في…',o:['Boat ⛵ قارب','Rocket 🚀 صاروخ','Bus 🚌 حافلة','Train 🚆 قطار'],a:1,why:'Rockets are strong enough to leave Earth. الصواريخ قوية بما يكفي لمغادرة الأرض.'},
+{q:'Which is bigger?',ar:'أيهما أكبر؟',o:['The Sun ☀️ الشمس','The Moon 🌙 القمر','They are equal متساويان','A cloud ☁️ غيمة'],a:0,why:'The Sun is huge — about 1.3 million Earths could fit inside! الشمس ضخمة — تتسع لحوالي ١٫٣ مليون أرض!'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'10 → 9 → 8 → 7 → ?',o:['5','8','6','10'],a:2,why:'Counting down by 1: 7−1=6. نعدّ تنازليًا بواحد: ٧−١=٦.'}],
+2:[
+{q:'Which planet is called the Red Planet?',ar:'أي كوكب يُسمى الكوكب الأحمر؟',o:['Venus الزهرة','Mars المريخ','Saturn زحل','Mercury عطارد'],a:1,why:'Mars looks red because of rusty iron dust. يبدو المريخ أحمر بسبب غبار الحديد الصدئ.'},
+{q:'Which planet has beautiful rings?',ar:'أي كوكب له حلقات جميلة؟',o:['Earth الأرض','Mars المريخ','Saturn زحل','Mercury عطارد'],a:2,why:'Saturn’s rings are made of ice and rock pieces. حلقات زحل مصنوعة من قطع الثلج والصخور.'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'3 → 6 → 12 → 24 → ?',o:['30','36','48','27'],a:2,why:'Each number doubles: 24×2=48. كل رقم يتضاعف: ٢٤×٢=٤٨.'},
+{q:'How long does Earth take to go around the Sun?',ar:'كم تستغرق الأرض للدوران حول الشمس؟',o:['1 day يوم','1 month شهر','1 year سنة','10 years ١٠ سنوات'],a:2,why:'One full trip = one year, about 365 days. دورة كاملة = سنة واحدة، حوالي ٣٦٥ يومًا.'},
+{q:'A robot has 4 arms. 3 robots have how many arms?',ar:'روبوت له ٤ أذرع. كم ذراعًا لثلاثة روبوتات؟',o:['7','12','9','14'],a:1,why:'4×3=12 arms. ٤×٣=١٢ ذراعًا.'},
+{q:'Which planet is closest to the Sun?',ar:'أي كوكب هو الأقرب إلى الشمس؟',o:['Venus الزهرة','Earth الأرض','Mercury عطارد','Mars المريخ'],a:2,why:'Mercury is first from the Sun. عطارد هو الأول من الشمس.'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'1 → 4 → 9 → 16 → ?',o:['20','25','24','32'],a:1,why:'Square numbers: 1²,2²,3²,4²,5²=25. أعداد مربعة: ٥²=٢٥.'},
+{q:'Why do we see the Moon shine?',ar:'لماذا نرى القمر يلمع؟',o:['It makes its own light يصنع ضوءه','It reflects sunlight يعكس ضوء الشمس','It is on fire مشتعل','City lights أضواء المدن'],a:1,why:'Moonlight is reflected sunlight. ضوء القمر هو ضوء شمس منعكس.'}],
+3:[
+{q:'Which is the largest planet in our solar system?',ar:'ما أكبر كوكب في مجموعتنا الشمسية؟',o:['Saturn زحل','Neptune نبتون','Jupiter المشتري','Earth الأرض'],a:2,why:'Jupiter is more than 11 times wider than Earth. المشتري أعرض من الأرض بأكثر من ١١ مرة.'},
+{q:'Light from the Sun takes about how long to reach Earth?',ar:'كم يستغرق ضوء الشمس ليصل إلى الأرض تقريبًا؟',o:['Instantly فورًا','8 minutes ٨ دقائق','1 hour ساعة','1 day يوم'],a:1,why:'About 8 minutes — so we see the Sun as it was 8 minutes ago! حوالي ٨ دقائق — فنرى الشمس كما كانت قبل ٨ دقائق!'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'2 → 3 → 5 → 8 → 13 → ?',o:['18','20','21','16'],a:2,why:'Each number = sum of the two before: 8+13=21 (Fibonacci). كل رقم = مجموع الرقمين قبله: ٨+١٣=٢١.'},
+{q:'If a spaceship travels 60 km every minute, how far in 1 hour?',ar:'إذا سافرت مركبة ٦٠ كم كل دقيقة، كم تقطع في ساعة؟',o:['600 km','3,600 km','360 km','6,000 km'],a:1,why:'60×60=3,600 km. ٦٠×٦٠=٣٦٠٠ كم.'},
+{q:'Which planet spins on its side like a rolling ball?',ar:'أي كوكب يدور على جانبه ككرة متدحرجة؟',o:['Uranus أورانوس','Venus الزهرة','Mars المريخ','Mercury عطارد'],a:0,why:'Uranus is tilted about 98 degrees. أورانوس مائل حوالي ٩٨ درجة.'},
+{q:'What comes next?',ar:'ما الرقم التالي؟',seq:'100 → 50 → 25 → ?',o:['20','15','12.5','10'],a:2,why:'Halving each time: 25÷2=12.5. النصف كل مرة: ٢٥÷٢=١٢٫٥.'},
+{q:'What force keeps planets orbiting the Sun?',ar:'ما القوة التي تُبقي الكواكب في مدارها حول الشمس؟',o:['Magnetism المغناطيسية','Gravity الجاذبية','Wind الرياح','Electricity الكهرباء'],a:1,why:'The Sun’s gravity pulls planets into orbit. جاذبية الشمس تشد الكواكب إلى مدارها.'},
+{q:'A crew of 5 shares 35 space meals equally. Each gets…',ar:'طاقم من ٥ يتقاسم ٣٥ وجبة بالتساوي. كل واحد يحصل على…',o:['5','6','7','8'],a:2,why:'35÷5=7 meals each. ٣٥÷٥=٧ وجبات لكل واحد.'}]};
+let level=1,idx=0,score=0,locked=false,order=[],best=+(localStorage.getItem('se-best')||0);
+const $=id=>document.getElementById(id);$('best').textContent=best;
+function start(){idx=0;score=0;$('score').textContent=0;$('again').style.display='none';
+ order=[...BANK[level]].sort(()=>Math.random()-.5);show();}
+function show(){
+ locked=false;const item=order[idx];
+ $('count').textContent=idx+1;
+ $('tag').textContent=item.seq?'🧠 LOGIC PUZZLE • لغز منطق':'🪐 SPACE QUIZ • سؤال فضاء';
+ $('q').textContent=item.q;$('qar').textContent=item.ar;
+ $('seq').innerHTML=item.seq?'<div class="seq">'+item.seq+'</div>':'';
+ $('msg').textContent='';$('next').style.display='none';
+ $('ship').style.right=(6+idx*11)+'%';
+ // shuffle options, remember correct text
+ const correct=item.o[item.a];
+ const opts=[...item.o].sort(()=>Math.random()-.5);
+ $('answers').innerHTML='';
+ opts.forEach(t=>{let b=document.createElement('button');b.textContent=t;
+  b.onclick=()=>pick(b,t===correct,item,correct);$('answers').appendChild(b);});
+}
+function pick(btn,ok,item,correct){
+ if(locked)return;locked=true;
+ [...$('answers').children].forEach(b=>{if(b.textContent===correct)b.classList.add('good')});
+ if(ok){score+=15;$('msg').innerHTML='🎉 Correct! +15 ⭐ • إجابة صحيحة!<br>'+item.why;}
+ else{btn.classList.add('bad');score+=3;$('msg').innerHTML='💡 Not quite (+3 for trying) • ليست الإجابة (+٣ للمحاولة)<br>'+item.why;}
+ $('score').textContent=score;
+ if(idx<order.length-1)$('next').style.display='block';
+ else setTimeout(finish,400);
+}
+function finish(){
+ if(score>best){best=score;localStorage.setItem('se-best',best);$('best').textContent=best;}
+ $('tag').textContent='🏁 MISSION COMPLETE • اكتملت المهمة';
+ $('q').textContent='🏆 '+score+' / 120';$('qar').textContent=score>=100?'🌟 Master Explorer! • مستكشف محترف!':score>=60?'⭐ Great exploring! • استكشاف رائع!':'🌱 Good start — explore again! • بداية جيدة — استكشف مرة أخرى!';
+ $('seq').innerHTML='';$('answers').innerHTML='';$('next').style.display='none';$('again').style.display='block';
+}
+$('next').onclick=()=>{idx++;show();};
+$('again').onclick=start;
+document.querySelectorAll('.levels button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.levels button').forEach(x=>x.classList.remove('on'));b.classList.add('on');level=+b.dataset.l;start();});
+start();
+</script></body></html>

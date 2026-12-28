@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Rocket | صاروخ الرياضيات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#171c4d,#3b2a8f 60%,#7b5cff);color:#26324a;min-height:100vh}
+.wrap{max-width:880px;margin:auto;padding:16px 14px 40px}.top{text-align:center;color:#fff;padding:14px}.top h1{margin:4px;font-size:clamp(28px,6vw,46px)}.top a{color:#ffe66d;font-weight:800}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.pill{background:#fff;border-radius:999px;padding:9px 18px;font-weight:1000;box-shadow:0 6px 16px #0004}
+.stage{position:relative;height:210px;background:radial-gradient(circle at 20% 20%,#ffffff33 2px,transparent 3px),radial-gradient(circle at 80% 30%,#ffe66d88 2px,transparent 3px),linear-gradient(#232a6e,#4a3aa8);border-radius:24px;overflow:hidden;margin:14px 0}
+.star{position:absolute;color:#ffe66d;font-size:20px}.planet{position:absolute;left:18px;top:18px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd29d,#ff8a5c);box-shadow:inset -10px -8px 0 #0002}
+#rocket{position:absolute;right:50%;bottom:8px;transform:translateX(50%);width:82px;transition:bottom .7s cubic-bezier(.2,1.4,.4,1)}
+.track{position:absolute;right:14px;top:14px;bottom:14px;width:10px;background:#ffffff33;border-radius:99px}.fill{position:absolute;bottom:0;width:100%;background:#ffcf3f;border-radius:99px;transition:height .7s}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 16px 36px #0005;text-align:center}
+.levels{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.levels button,.again{border:0;cursor:pointer;padding:11px 18px;border-radius:999px;font-weight:1000;font-size:16px;background:#eef1ff;color:#26324a}.levels button.on{background:#ffcf3f}
+#q{font-size:clamp(38px,9vw,64px);font-weight:1000;direction:ltr;margin:18px 0 6px}#hint{color:#68758f;font-weight:700;min-height:24px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.answers button{border:3px solid #e3e8ff;background:linear-gradient(180deg,#fff,#f4f7ff);border-radius:18px;padding:18px;font-size:30px;font-weight:1000;cursor:pointer;color:#26324a}.answers button:active{transform:scale(.97)}
+.answers button.good{background:#d9f7df;border-color:#35b558}.answers button.bad{background:#ffe0e0;border-color:#ef5350}
+#msg{font-size:21px;font-weight:1000;min-height:32px;margin-top:14px}.again{background:#26324a;color:#fff;display:none;margin:8px auto}
+.note{background:#ffffffdd;border-radius:16px;padding:14px;margin-top:16px;line-height:1.8}
+@media(max-width:480px){.answers button{font-size:25px;padding:15px}}
+</style></head><body><main class="wrap">
+<header class="top"><a href="index.html">← All Games • كل الألعاب</a><h1>🚀 Math Rocket<br>صاروخ الرياضيات</h1><p>Answer correctly to fly to the stars! • أجب صح لتطير إلى النجوم!</p></header>
+<div class="hud"><span class="pill">⭐ Score • النقاط: <b id="score">0</b></span><span class="pill">🔥 Streak • سلسلة: <b id="streak">0</b></span><span class="pill">❓ <b id="count">1</b>/10</span><span class="pill">🏆 Best • الأفضل: <b id="best">0</b></span></div>
+<section class="stage" aria-hidden="true"><span class="planet"></span><span class="star" style="left:12%;top:62%">★</span><span class="star" style="left:72%;top:16%">★</span><span class="star" style="left:84%;top:58%">★</span><span class="star" style="left:30%;top:14%">★</span>
+<svg id="rocket" viewBox="0 0 100 130"><path d="M50 4 C68 26 72 52 64 76 L36 76 C28 52 32 26 50 4Z" fill="#fff"/><circle cx="50" cy="38" r="12" fill="#38b6ff" stroke="#26324a" stroke-width="4"/><path d="M37 62 L16 88 L37 82Z M63 62 L84 88 L63 82Z" fill="#ff5d5d"/><path d="M40 78 Q50 124 60 78Z" fill="#ffcf3f"/><path d="M45 78 Q50 104 55 78Z" fill="#ff8a3d"/></svg>
+<div class="track"><div class="fill" id="fill" style="height:4%"></div></div></section>
+<section class="card">
+<div class="levels" role="group" aria-label="Level">
+<button data-l="1" class="on">🌱 Level 1 • المستوى ١<br><small>+ − to 20</small></button>
+<button data-l="2">⭐ Level 2 • المستوى ٢<br><small>+ − × to 100</small></button>
+<button data-l="3">🏆 Level 3 • المستوى ٣<br><small>× ÷ challenge</small></button></div>
+<div id="q">? + ?</div><div id="hint"></div>
+<div class="answers" id="answers"></div><div id="msg" aria-live="polite"></div>
+<button class="again" id="again">🔄 Play Again • العب مرة أخرى</button>
+</section>
+<aside class="note"><strong>👨‍👩‍👧 Parent note • للأهل:</strong> Level 1 suits ages 6–8, Level 2 ages 8–10, Level 3 ages 10–12+. No timer pressure, no sound, no data collected. Ask your child how they worked it out.
+<br>المستوى ١ لعمر ٦–٨، والمستوى ٢ لعمر ٨–١٠، والمستوى ٣ لعمر ١٠–١٢+. بدون ضغط وقت وبدون صوت وبدون جمع بيانات. اسألوا طفلكم كيف وصل إلى الإجابة.</aside>
+</main>
+<script>
+let level=1,score=0,streak=0,n=0,answer=0,locked=false,best=+(localStorage.getItem('mr-best')||0);
+const $=id=>document.getElementById(id);$('best').textContent=best;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function makeQ(){
+ let a,b,op,sym;
+ if(level===1){op=R(0,1);a=R(2,20);b=R(1,20);if(op&&b>a)[a,b]=[b,a];sym=op?'−':'+';answer=op?a-b:a+b;$('hint').textContent=op?'Take away • اطرح':'Add together • اجمع';}
+ else if(level===2){op=R(0,2);if(op===2){a=R(2,9);b=R(2,9);sym='×';answer=a*b;$('hint').textContent='Groups of • مجموعات من '+b;}else{a=R(11,99);b=R(5,89);if(op&&b>a)[a,b]=[b,a];sym=op?'−':'+';answer=op?a-b:a+b;$('hint').textContent=op?'Take away • اطرح':'Add together • اجمع';}}
+ else{op=R(0,1);if(op){b=R(2,12);answer=R(2,12);a=b*answer;sym='÷';$('hint').textContent='Share equally • اقسم بالتساوي';}else{a=R(3,15);b=R(3,12);sym='×';answer=a*b;$('hint').textContent='Groups of • مجموعات من '+b;}}
+ $('q').textContent=a+' '+sym+' '+b+' = ?';$('count').textContent=n+1;
+ let opts=new Set([answer]);while(opts.size<4){let d=answer+R(-10,10);if(d>=0&&d!==answer)opts.add(d);}
+ $('answers').innerHTML='';[...opts].sort(()=>Math.random()-.5).forEach(v=>{
+  let btn=document.createElement('button');btn.textContent=v;btn.onclick=()=>pick(btn,v);$('answers').appendChild(btn);});
+ locked=false;
+}
+function pick(btn,v){
+ if(locked)return;locked=true;n++;
+ if(v===answer){streak++;let pts=10+Math.min(streak-1,5)*2;score+=pts;btn.classList.add('good');
+  $('msg').textContent=['🎉 Great! • أحسنت!','⭐ Super! • رائع!','🚀 Blast off! • انطلاق!'][R(0,2)]+' +'+pts;}
+ else{streak=0;btn.classList.add('bad');[...$('answers').children].forEach(b=>{if(+b.textContent===answer)b.classList.add('good')});
+  $('msg').textContent='💡 The answer is '+answer+' • الإجابة هي '+answer;}
+ $('score').textContent=score;$('streak').textContent=streak;
+ $('rocket').style.bottom=(8+n*13)+'px';$('fill').style.height=(4+n*9.6)+'%';
+ setTimeout(()=>{if(n>=10)finish();else makeQ();},1300);
+}
+function finish(){
+ if(score>best){best=score;localStorage.setItem('mr-best',best);$('best').textContent=best;}
+ $('q').textContent='🏆 '+score+' / 170';$('hint').textContent='Mission complete! • اكتملت المهمة!';
+ $('answers').innerHTML='';$('msg').textContent=score>=130?'🌟 Space Math Star! • نجم رياضيات الفضاء!':score>=80?'⭐ Great flying! • طيران رائع!':'🌱 Good try — fly again! • محاولة جيدة — طر مرة أخرى!';
+ $('again').style.display='block';
+}
+function reset(){score=0;streak=0;n=0;$('score').textContent=0;$('streak').textContent=0;$('msg').textContent='';$('again').style.display='none';$('rocket').style.bottom='8px';$('fill').style.height='4%';makeQ();}
+document.querySelectorAll('.levels button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.levels button').forEach(x=>x.classList.remove('on'));b.classList.add('on');level=+b.dataset.l;reset();});
+$('again').onclick=reset;makeQ();
+</script></body></html>
