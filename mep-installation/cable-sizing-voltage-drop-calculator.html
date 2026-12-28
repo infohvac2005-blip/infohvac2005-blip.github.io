@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مقاس الكابل وهبوط الجهد والتيار | Cable Sizing &amp; Voltage Drop Calculator — تركيبات MEP Horizon</title><meta name="description" content="حاسبة مقاس الكابل: من الحمل kW والجهد ومعامل القدرة وطول المسار والمادة تحصل على التيار والمقطع اللازم لهبوط الجهد ومقاس أولي مقترح مع تنبيهات سعة التيار والقاطع وتيار القصر."><meta name="keywords" content="حاسبة مقاس الكابل وهبوط الجهد والتيار, Cable Sizing &amp; Voltage Drop Calculator, MEP Saudi Arabia, Horizon">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html"><link rel="alternate" hreflang="ar" href="https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html"><link rel="alternate" hreflang="en" href="https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html"><link rel="alternate" hreflang="x-default" href="https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html">
+<meta property="og:title" content="حاسبة مقاس الكابل وهبوط الجهد والتيار | Cable Sizing &amp; Voltage Drop Calculator — تركيبات MEP Horizon"><meta property="og:description" content="حاسبة مقاس الكابل: من الحمل kW والجهد ومعامل القدرة وطول المسار والمادة تحصل على التيار والمقطع اللازم لهبوط الجهد ومقاس أولي مقترح مع تنبيهات سعة التيار والقاطع وتيار القصر."><meta property="og:image" content="https://infohvac2005-blip.github.io/mep-installation/assets/images/electrical-panels.svg"><meta property="og:type" content="website"><meta property="og:url" content="https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حاسبة مقاس الكابل وهبوط الجهد والتيار | Cable Sizing &amp; Voltage Drop Calculator — تركيبات MEP Horizon"><meta name="twitter:description" content="حاسبة مقاس الكابل: من الحمل kW والجهد ومعامل القدرة وطول المسار والمادة تحصل على التيار والمقطع اللازم لهبوط الجهد ومقاس أولي مقترح مع تنبيهات سعة التيار والقاطع وتيار القصر.">
+<link rel="stylesheet" href="assets/style.css"><style>
+.calc{background:#fff;border:2px solid #d8b25c;border-radius:18px;padding:20px;margin:22px 0}
+body.dark .calc{background:#1c1917}
+.calc .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 18px}
+.calc label{font-weight:700}
+.result{background:#171717;color:#fde68a;border-radius:14px;padding:16px 18px;margin-top:16px;line-height:2;white-space:pre-line}
+.result b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff}
+body.dark table{background:#1c1917}
+th,td{border:1px solid #d6d3d1;padding:9px;text-align:start}
+th{background:#064e3b;color:#fff}
+.check li{list-style:none;margin:9px 0}
+.check{padding-inline-start:4px}
+.check input{width:auto;transform:scale(1.35);margin-inline-end:10px}
+.note{background:#fff7ed;border-inline-start:5px solid #d8b25c;border-radius:10px;padding:14px 16px;margin:18px 0}
+body.dark .note{background:#292524}
+@media print{header,aside,.wa,.hero p a,.hero button,.sharebox,footer .noprint{display:none!important}.hero{background:#fff;color:#000;padding:10px}.calc{border:1px solid #000}.result{background:#fff;color:#000;border:1px solid #000}body{background:#fff}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "حاسبة مقاس الكابل وهبوط الجهد والتيار | Cable Sizing & Voltage Drop Calculator — تركيبات MEP Horizon", "url": "https://infohvac2005-blip.github.io/mep-installation/cable-sizing-voltage-drop-calculator.html", "applicationCategory": "Engineering Calculator", "operatingSystem": "Web", "inLanguage": ["ar", "en"], "description": "حاسبة مقاس الكابل: من الحمل kW والجهد ومعامل القدرة وطول المسار والمادة تحصل على التيار والمقطع اللازم لهبوط الجهد ومقاس أولي مقترح مع تنبيهات سعة التيار والقاطع وتيار القصر.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب مقاس الكابل؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب التيار من الحمل والجهد ومعامل القدرة، ثم حدد مقطعًا يحقق سعة التيار بعد معاملات التخفيض وهبوط الجهد المسموح، واختر المقاس القياسي الأعلى."}}, {"@type": "Question", "name": "ما هبوط الجهد المسموح؟", "acceptedAnswer": {"@type": "Answer", "text": "يحدده الكود ومواصفات المشروع ونوع الحمل. الحاسبة تبدأ بـ 3% كقيمة دراسة أولية قابلة للتعديل."}}, {"@type": "Question", "name": "هل يغني المقاس المقترح عن مراجعة مهندس كهرباء؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يلزم فحص طريقة التركيب وسعة التيار المعتمدة والقاطع وتيار القصر والتأريض قبل الاعتماد."}}]}]}</script></head>
+<body><aside id="panel"><button onclick="togglePanel()">✕ إغلاق</button><h2>☰ كل خدمات التركيب</h2><a href="index.html">الرئيسية | Home</a><a href="duct-sizing-calculator.html">حاسبة مقاس الدكت | Duct Sizing Calculator</a><a href="chilled-water-pump-calculator.html">حاسبة مضخة الماء المثلج | Chilled Water Pump Calculator</a><a href="cable-sizing-voltage-drop-calculator.html">حاسبة الكابل وهبوط الجهد | Cable &amp; Voltage Drop</a><a href="lighting-lux-calculator.html">حاسبة الإضاءة باللوكس | Lighting Lux Calculator</a><a href="mep-installation-checklist.html">قائمة فحص تركيب MEP | MEP Installation Checklist</a><a href="tab-checklist-ahu-fcu-selection.html">قائمة TAB واختيار AHU/FCU | TAB &amp; AHU/FCU Selection</a><a href="duct-fabrication-installation.html">تصنيع وتركيب دكت | Duct Fabrication</a><a href="chilled-water-piping.html">مواسير ماء مثلج | Chilled Water Piping</a><a href="electrical-panels.html">تركيب لوحات كهرباء | Electrical Panels</a><a href="cable-tray-lighting.html">كابل تري وإضاءة | Cable Tray &amp; Lighting</a><a href="package-chiller-ahu-fcu.html">باكج وتشيلر و AHU و FCU</a><a href="testing-commissioning-tab.html">اختبار وتشغيل و TAB</a><a href="../">موقع هورايزون الهندسي</a><a href="../engineering/">الهندسة والحاسبات</a><a href="../blog/">المقالات الهندسية</a></aside><header><button onclick="togglePanel()">☰ كل المواضيع</button><a href="index.html">🔧 تركيبات MEP | MEP Installation</a><span class="sp"></span><a href="../">هورايزون Horizon</a><button onclick="dark()">🌙</button><a class="btn" href="https://wa.me/966535579502">واتساب WhatsApp</a></header>
+<section class="hero"><div class="wrap"><div><span class="chip">حاسبة | Calculator</span><h1>حاسبة مقاس الكابل وهبوط الجهد والتيار<br>Cable Sizing & Voltage Drop Calculator</h1><p>حاسبة مقاس الكابل: من الحمل kW والجهد ومعامل القدرة وطول المسار والمادة تحصل على التيار والمقطع اللازم لهبوط الجهد ومقاس أولي مقترح مع تنبيهات سعة التيار والقاطع وتيار القصر.</p><p><a class="btn" href="https://wa.me/966535579502?text=حاسبة مقاس الكابل وهبوط الجهد والتيار">اطلب خدمة واتساب — Request a quote</a> <button onclick="sharePage()">مشاركة Share</button></p></div><img src="assets/images/electrical-panels.svg" alt="حاسبة مقاس الكابل وهبوط الجهد والتيار Cable Sizing &amp; Voltage Drop Calculator — صورة توضيحية illustration"></div></section>
+<main class="wrap">
+<div class="note"><b>تنبيه — Preliminary only:</b> هذه الصفحة أداة حساب وفحص أولية للدراسة وتجهيز طلب عرض السعر، وليست تصميمًا نهائيًا للتنفيذ. الاعتماد النهائي يكون على المخططات المعتمدة ومواصفات المشروع وبيانات الشركة المصنعة والكود المطبق ومراجعة المهندس المسؤول. This page is a preliminary estimating and checking aid, not a final construction design.</div>
+
+<h2>المعادلات | Formulas</h2>
+<p>التيار ثلاثي الطور: <b>I = P ÷ (√3 × V × PF)</b>، وأحادي الطور: <b>I = P ÷ (V × PF)</b>. هبوط الجهد التقريبي بدون مفاعلة: ثلاثي الطور <b>ΔV = √3 × I × L × ρ ÷ A</b>، وأحادي الطور <b>ΔV = 2 × I × L × ρ ÷ A</b>، حيث ρ مقاومة الموصل (نحاس ≈ 0.0175 وألمنيوم ≈ 0.0282 Ω·mm²/m عند حرارة مرجعية) وA مقطع الكابل mm² وL طول المسار بالمتر.</p>
+<p><i>English: Current from load, voltage and power factor; voltage drop from current, route length, conductor resistivity and cross-section. Reactance, temperature and installation method must be checked for final sizing.</i></p>
+<div class="calc"><h2>🧮 الحاسبة | Calculator</h2><div class="grid2">
+<div><label>الحمل kW — Load</label><input id="kw" type="number" value="45" step="0.1" min="0.1" oninput="calcCable()"></div>
+<div><label>الجهد V — Voltage</label><input id="volt" type="number" value="400" min="1" oninput="calcCable()"></div>
+<div><label>الأطوار Phases</label><select id="ph" onchange="calcCable()"><option value="3" selected>ثلاثي 3-phase</option><option value="1">أحادي 1-phase</option></select></div>
+<div><label>معامل القدرة PF</label><input id="pf" type="number" value="0.85" step="0.01" min="0.1" max="1" oninput="calcCable()"></div>
+<div><label>طول المسار m — Route length</label><input id="len" type="number" value="80" min="1" oninput="calcCable()"></div>
+<div><label>المادة Material</label><select id="mat" onchange="calcCable()"><option value="cu" selected>نحاس Copper</option><option value="al">ألمنيوم Aluminium</option></select></div>
+<div><label>هبوط جهد مسموح % — Allowed drop</label><input id="allow" type="number" value="3" step="0.5" min="0.5" oninput="calcCable()"></div>
+<div><label>معامل تخفيض التحميل Derating factor (0.5–1)</label><input id="der" type="number" value="0.9" step="0.05" min="0.3" max="1" oninput="calcCable()"></div>
+</div><div class="result" id="out"></div></div>
+<script>
+function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v}
+var SIZES=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+var AMP={1.5:13,2.5:18,4:24,6:31,10:42,16:56,25:73,35:89,50:108,70:136,95:164,120:188,150:216,185:245,240:286,300:328};
+function calcCable(){
+ var P=n('kw')*1000,V=n('volt'),pf=n('pf'),L=n('len'),ph=parseInt(document.getElementById('ph').value);
+ var al=document.getElementById('mat').value=='al',rho=al?0.0282:0.0175,der=n('der')||1,o=document.getElementById('out');
+ if(P<=0||V<=0||pf<=0||L<=0){o.textContent='أدخل الحمل والجهد ومعامل القدرة والطول.';return}
+ var I=ph==3?P/(Math.sqrt(3)*V*pf):P/(V*pf);
+ var k=ph==3?Math.sqrt(3):2;
+ var aVd=k*I*L*rho/(V*n('allow')/100);
+ var needI=I/der, pick=null;
+ for(var i=0;i<SIZES.length;i++){var s=SIZES[i];var amp=AMP[s]*(al?0.78:1);
+   if(s>=aVd&&amp>=needI){pick=s;break}}
+ var t='التيار Current: '+I.toFixed(1)+' A\n';
+ t+='مقطع لازم لهبوط الجهد فقط: '+aVd.toFixed(1)+' mm²\n';
+ t+='تيار التصميم بعد التخفيض: '+needI.toFixed(1)+' A\n';
+ if(pick){var dv=k*I*L*rho/pick;
+  t+='مقاس أولي مقترح Suggested size: '+pick+' mm² '+(al?'ألمنيوم':'نحاس')+'\n';
+  t+='هبوط الجهد عند هذا المقاس: '+dv.toFixed(1)+' V = '+(dv/V*100).toFixed(2)+' %\n';
+  t+='سعة تيار إرشادية لهذا المقاس: ≈ '+(AMP[pick]*(al?0.78:1)).toFixed(0)+' A (تتغير بطريقة التركيب والحرارة والتجميع)\n';
+ }else{t+='المقاس المطلوب أكبر من 300 mm² أو خارج نطاق الجدول الإرشادي؛ ادرس كابلات متوازية أو مسارًا أقصر أو جهدًا أعلى مع مهندس كهرباء.\n';}
+ t+='تحقق نهائيًا من: جدول سعة التيار للكود وطريقة التركيب، تنسيق القاطع، تيار القصر، التأريض، حرارة الموصل، ومفاعلة الكابل للمقاسات الكبيرة.';
+ o.textContent=t;
+}
+calcCable();
+</script>
+<h2>تنبيهات مهمة | Important checks</h2>
+<ul><li>جدول سعة التيار هنا إرشادي أولي لنحاس PVC؛ القيمة المعتمدة تعتمد على طريقة التركيب (دفن، كابل تري، مجرى)، حرارة الجو، تجميع الكابلات، ونوع العزل.</li>
+<li>هبوط الجهد المسموح يحدده الكود ومواصفات المشروع ونوع الحمل؛ المحركات حساسة لهبوط جهد بدء التشغيل أيضًا.</li>
+<li>اختيار القاطع لا يكون من التيار وحده: راجع منحنى الفصل وتيار القصر عند اللوحة وقدرة القطع وتنسيق الحماية.</li>
+<li>كابلات الألمنيوم تحتاج أطراف توصيل مناسبة ومعالجة أكسدة وعزم ربط حسب تعليمات الشركة المصنعة.</li></ul>
+<h2>روابط مرتبطة | Related</h2>
+<p><a href="electrical-panels.html">تركيب لوحات كهرباء</a> · <a href="cable-tray-lighting.html">كابل تري وإضاءة</a> · <a href="../engineering/calc-electrical-load-cable.html">حاسبة التيار وهبوط الجهد بقسم الهندسة</a> · <a href="../blog/earthing-test-guide.html">دليل اختبار التأريض</a> · <a href="mep-installation-checklist.html">قائمة فحص تركيب MEP</a></p>
+
+<h2>أسئلة شائعة | FAQ</h2><h3>كيف أحسب مقاس الكابل؟</h3><p>احسب التيار من الحمل والجهد ومعامل القدرة، ثم حدد مقطعًا يحقق سعة التيار بعد معاملات التخفيض وهبوط الجهد المسموح، واختر المقاس القياسي الأعلى.</p><h3>ما هبوط الجهد المسموح؟</h3><p>يحدده الكود ومواصفات المشروع ونوع الحمل. الحاسبة تبدأ بـ 3% كقيمة دراسة أولية قابلة للتعديل.</p><h3>هل يغني المقاس المقترح عن مراجعة مهندس كهرباء؟</h3><p>لا. يلزم فحص طريقة التركيب وسعة التيار المعتمدة والقاطع وتيار القصر والتأريض قبل الاعتماد.</p>
+<p><a class="btn" href="https://wa.me/966535579502">اطلب خدمة هندسية واتساب — Request a quote</a> <a class="btn" href="index.html">كل خدمات التركيب | All MEP services</a></p>
+<section class="sharebox box" aria-label="شارك الموضوع"><h2>📣 شارك الموضوع — Share</h2><p><button type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='تم نسخ الرابط ✓'}">مشاركة / نسخ الرابط</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=" onclick="this.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href)">WhatsApp</a> <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=" onclick="this.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)">Facebook</a> <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=" onclick="this.href='https://twitter.com/intent/tweet?url='+encodeURIComponent(location.href)+'&amp;text='+encodeURIComponent(document.title)">X</a> <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=" onclick="this.href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&amp;text='+encodeURIComponent(document.title)">Telegram</a></p></section>
+</main>
+<footer><div class="wrap"><p class="dua">﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾ [البقرة: 201]</p><p>تركيبات MEP — تكييف، دكت، مواسير، سباكة، حريق، كهرباء، BMS، غازات طبية، عزل، اختبار وتشغيل. خدمة في مناطق المملكة حسب حجم المشروع والجدول. الأسعار عند الطلب بعد المعاينة والمخططات والكميات.</p><p><a href="index.html">كل خدمات التركيب</a> · <a href="../">الموقع الهندسي</a> · <a href="../blog/">المقالات الهندسية</a> · <a href="../engineering/">الحاسبات الهندسية</a> · <a href="feed.xml">RSS</a> · <a href="llms.txt">llms.txt</a></p><p>© Horizon — MEP Installation. Preliminary tools for study and quotation preparation; final design follows approved drawings, project specifications and manufacturer data.</p></div></footer><a class="wa" href="https://wa.me/966535579502">💬 اطلب تركيب</a><script src="assets/app.js"></script>
+</body></html>
