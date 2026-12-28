@@ -284,5 +284,45 @@
   "gumroad": "",
   "stripe": "",
   "paypal": ""
+ },
+ "toy-games-pack": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-math": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-physics": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-chemistry": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-build": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-logic": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-english": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "toy-game-arabic": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
  }
 }

@@ -93,3 +93,5 @@
 - [قياس الماء بالأكواب: رياضيات المطبخ للأطفال | Measuring Water with Cups: Kitchen Maths for Kids](https://infohvac2005-blip.github.io/little-stars/guides/measure-water-cups-kids.html): أكواب ماء وملعقة ودفتر: تعلّم النصف والربع والمقارنة بين الكميات بتجربة ممتعة وآمنة مع الأهل.
 - [تجربة ضوء النبات: أي شتلة تنمو أسرع؟ | Plant Light Experiment: Which Seedling Grows Faster?](https://infohvac2005-blip.github.io/little-stars/guides/plant-light-experiment-kids.html): شتلتان وماء واحد ومكانان مختلفان: تجربة بسيطة تعلّم الطفل أثر الشمس والصبر والملاحظة اليومية.
 - [ترتيب صور القصة: أولًا ثم ماذا حدث؟ | Story Picture Sequencing: First, Then What Happened?](https://infohvac2005-blip.github.io/little-stars/guides/story-sequencing-pictures-kids.html): بطاقات صور مرتبة تعلّم الطفل تسلسل الأحداث وبناء جمل كاملة وحكاية قصة من خياله.
+
+- Toy Games (7 interactive games ages 6-12+, math/physics/chemistry/build/logic/English/Arabic): https://infohvac2005-blip.github.io/little-stars/toy-games/

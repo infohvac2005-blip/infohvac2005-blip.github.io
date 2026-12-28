@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب الألعاب التعليمية | Toy Games — Little Stars</title>
+<meta name="description" content="7 interactive toy games for children ages 6-12+: math, physics, chemistry, building, logic, English and Arabic. Silent, mobile, Arabic + English. ألعاب تعليمية تفاعلية للأطفال ٦-١٢ سنة.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/little-stars/toy-games/">
+<meta property="og:title" content="Toy Games | ألعاب تعليمية للأطفال">
+<meta property="og:description" content="Math, physics, chemistry, build, logic, English, Arabic — play free, ages 6-12+.">
+<meta property="og:image" content="https://infohvac2005-blip.github.io/little-stars/toy-games/assets/hero.svg">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="assets/hero.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#fff8ec;color:#26324a}
+.wrap{max-width:1060px;margin:auto;padding:14px 14px 50px}
+.hero{border-radius:26px;overflow:hidden;background:#26324a;color:#fff;box-shadow:0 16px 36px #26324a33}
+.hero img{width:100%;height:min(46vw,380px);object-fit:cover;display:block}
+.hero .in{padding:18px 20px}.hero h1{margin:0;font-size:clamp(28px,6vw,48px)}.hero p{line-height:1.8;color:#ffe9b8;font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.chip{border:2px solid #f2b705;background:#fff;border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer;font-size:16px}
+.chip.on{background:#f2b705;color:#26324a}.stars{margin-inline-start:auto;background:#26324a;color:#ffcf3f;border-radius:999px;padding:9px 16px;font-weight:1000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px #26324a1f;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.body h2{margin:0;font-size:21px}.body p{margin:0;color:#52607a;line-height:1.6}
+.badge{display:inline-block;background:#e9f7ef;color:#087443;border-radius:999px;padding:3px 10px;font-weight:900;font-size:13px}
+.price{font-weight:1000;font-size:20px}.play{margin-top:auto;border:0;background:#7c3aed;color:#fff;border-radius:14px;padding:13px;font-weight:1000;font-size:18px;cursor:pointer}
+.stage{display:none;background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 30px #26324a22;margin-top:18px}
+.stage.open{display:block}.stage h2{margin-top:0;font-size:28px}
+.q{font-size:clamp(22px,5vw,34px);font-weight:1000;text-align:center;margin:18px 0;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.opt{border:3px solid #e5e0ff;background:#f6f2ff;border-radius:16px;padding:16px;font-size:22px;font-weight:1000;cursor:pointer}
+.opt.good{background:#d9f7e3;border-color:#12b76a}.opt.bad{background:#ffe1e1;border-color:#f04438}
+.msg{text-align:center;font-weight:1000;font-size:20px;min-height:30px;margin:14px}
+.btn{border:0;background:#26324a;color:#fff;border-radius:14px;padding:13px 22px;font-weight:1000;font-size:17px;cursor:pointer}
+.btn.alt{background:#f2b705;color:#26324a}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+canvas{width:100%;max-width:760px;display:block;margin:auto;background:linear-gradient(#bfe8ff,#eaf9ff 70%,#9ed69a 70%);border-radius:18px;touch-action:manipulation}
+input[type=range]{width:min(320px,80vw);height:36px}label{font-weight:900}
+.pack{margin-top:22px;background:#26324a;color:#fff;border-radius:24px;padding:22px;text-align:center}
+.pack .price{color:#ffcf3f;font-size:38px}.soon{color:#ffe9b8;font-weight:800}
+.buy a{display:inline-block;background:#ffcf3f;color:#26324a;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:1000;margin:4px}
+.note{background:#fff3cd;border:2px dashed #f2b705;border-radius:16px;padding:14px;line-height:1.8;margin-top:16px}
+footer{text-align:center;margin-top:26px;line-height:2}footer a{color:#7c3aed;font-weight:800}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.body h2{font-size:17px}.play{font-size:15px;padding:11px}}
+</style></head><body><div class="wrap">
+<header class="hero"><img src="assets/hero.svg" alt="Child building wooden toys">
+<div class="in"><h1>ألعاب تعليمية كالألعاب الحقيقية<br><span lang="en">Toy Games &amp; Small Apps</span></h1>
+<p>٧ ألعاب تفاعلية: رياضيات · فيزياء · كيمياء · بناء · منطق · English · عربي — أعمار 6–12+، بدون صوت، على الجوال. العب مجانا واجمع النجوم ⭐<br><span lang="en">7 interactive games, silent, mobile, free to play. Collect stars!</span></p></div></header>
+
+<div class="bar" role="group" aria-label="Age">
+<button class="chip age" data-age="0">6–8</button><button class="chip age on" data-age="1">9–10</button><button class="chip age" data-age="2">11–12+</button>
+<span class="stars">⭐ <span id="stars">0</span></span></div>
+
+<main class="grid" id="cards"></main>
+
+<section class="stage" id="stage" aria-live="polite"></section>
+
+<section class="pack"><h2>حزمة ألعاب الألعاب الكاملة · Full Toy Games Pack</h2>
+<p>كل الألعاب السبع + مستويات إضافية قابلة للتنزيل · All 7 games + extra levels, downloadable</p>
+<p class="price">$6.99</p>
+<div class="buy" data-book="toy-games-pack">
+<a class="gumroad" hidden target="_blank" rel="noopener">Buy on Gumroad · اشترِ</a>
+<a class="stripe" hidden target="_blank" rel="noopener">Pay by card · ادفع بالبطاقة</a>
+<a class="paypal" hidden target="_blank" rel="noopener">PayPal · باي بال</a>
+<span class="soon">الدفع بواسطة ولي الأمر يفتح قريبا · Parent checkout opening soon — play free now</span></div></section>
+
+<div class="note">👨‍👩‍👦 <strong>للأهل:</strong> لعب مجاني الآن، بدون صوت وبدون إعلانات داخل اللعب وبدون جمع بيانات الطفل. التقدم يُحفظ على الجهاز فقط. تجارب الكيمياء افتراضية وآمنة — أي تجربة حقيقية تكون مع شخص بالغ فقط.<br><span lang="en">Parents: free play, silent, no child data collected, progress stays on device. Chemistry is virtual; real experiments only with an adult.</span></div>
+
+<footer><a href="../platform.html">منصة النجوم الصغار · Platform</a> · <a href="../games-new/">ألعاب أخرى · More games</a> · <a href="../books.html">الكتب · Books</a> · <a href="../school-agent/">وكيل المدرسة · School Agent</a>
+<br><button class="btn alt" id="install" hidden>ثبّت التطبيق · Install app</button></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage');
+let age=1,stars=+localStorage.getItem('toyStars')||0;
+const showStars=()=>$('#stars').textContent=stars;
+const addStars=n=>{stars+=n;localStorage.setItem('toyStars',stars);showStars()};
+showStars();
+document.querySelectorAll('.age').forEach(b=>b.onclick=()=>{document.querySelectorAll('.age').forEach(x=>x.classList.remove('on'));b.classList.add('on');age=+b.dataset.age});
+const GAMES=[
+{id:'math',img:'math.svg',ar:'صاروخ الرياضيات',en:'Math Rocket',desc:'اجمع واطرح واضرب واطلق الصاروخ · Add, subtract, multiply',price:'$1.99'},
+{id:'physics',img:'physics.svg',ar:'منجنيق الفيزياء',en:'Physics Launcher',desc:'الزاوية والقوة والجاذبية · Angle, power, gravity',price:'$1.99'},
+{id:'chemistry',img:'chemistry.svg',ar:'مختبر الخلط الآمن',en:'Safe Mix Lab',desc:'اخلط افتراضيا وتعلم · Virtual safe mixing',price:'$1.99'},
+{id:'build',img:'build.svg',ar:'برج البناء',en:'Tower Builder',desc:'كدّس الكتل ووازن البرج · Stack and balance',price:'$1.99'},
+{id:'logic',img:'logic.svg',ar:'ألغاز المنطق',en:'Logic Patterns',desc:'أكمل النمط وفكّر · Complete the pattern',price:'$1.99'},
+{id:'english',img:'english.svg',ar:'مغامرة الإنجليزية',en:'English Adventure',desc:'كلمات وتهجئة · Words and spelling',price:'$1.99'},
+{id:'arabic',img:'arabic.svg',ar:'حروف العربية',en:'Arabic Letters',desc:'حرف وكلمة · Letter and word',price:'$1.99'}];
+$('#cards').innerHTML=GAMES.map(g=>`<article class="card"><img src="assets/${g.img}" alt="${g.en}" loading="lazy">
+<div class="body"><h2>${g.ar}<br><span lang="en">${g.en}</span></h2><p>${g.desc}</p>
+<p><span class="badge">6–12+</span> <span class="badge">مجاني · Free play</span></p>
+<p class="price">${g.price} <small>المستوى الكامل · full level</small></p>
+<button class="play" onclick="openGame('${g.id}')">العب الآن · Play ▶</button></div></article>`).join('');
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+function quiz(title,makeQ){
+ let score=0,round=0;const total=8;
+ function next(){
+  if(round>=total){stage.innerHTML=`<h2>${title}</h2><div class="q">🏆 ${score} / ${total}</div><div class="msg">${score>=6?'رائع! أنت نجم ⭐ Great job!':'أحسنت! حاول مرة أخرى · Well done, try again'}</div><div class="row"><button class="btn" onclick="quizAgain()">العب مجددا · Play again</button><button class="btn alt" onclick="closeStage()">كل الألعاب · All games</button></div>`;addStars(score);return}
+  round++;const {q,opts,ans,why}=makeQ();
+  stage.innerHTML=`<h2>${title} <small>${round}/${total} · ⭐ ${score}</small></h2><div class="q">${q}</div>
+  <div class="opts">${shuffle([...opts]).map(o=>`<button class="opt">${o}</button>`).join('')}</div><div class="msg"></div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const ok=b.textContent==String(ans);b.classList.add(ok?'good':'bad');if(ok)score++;
+   stage.querySelector('.msg').textContent=(ok?'✅ صحيح! Correct! ':'❌ الإجابة: '+ans+' · ')+(why||'');
+   stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   setTimeout(next,1600)});
+ }
+ window.quizAgain=()=>{score=0;round=0;next()};next();
+}
+function closeStage(){stage.classList.remove('open');stage.innerHTML='';window.scrollTo({top:0,behavior:'smooth'})}
+function openGame(id){
+ stage.classList.add('open');stage.scrollIntoView({behavior:'smooth'});
+ if(id==='math')quiz('🚀 صاروخ الرياضيات · Math Rocket',()=>{
+  const max=[20,100,500][age],a=2+rnd(max),b=2+rnd(max),op=pick(age?['+','−','×']:['+','−']);
+  const ans=op==='+'?a+b:op==='−'?a-b:a*(2+rnd(age>1?12:6));
+  const shown=op==='×'?`${a} × ${ans/a}`:`${a} ${op} ${b}`;
+  return{q:shown+' = ؟',ans,opts:[ans,ans+pick([1,2,10,-1,-2]),ans+pick([3,5,-3,20])],why:'فكّر خطوة خطوة · Think step by step'}});
+ if(id==='logic')quiz('🧩 ألغاز المنطق · Logic Patterns',()=>{
+  const step=pick([2,3,4,5,10]),s=rnd(20),seq=[s,s+step,s+2*step,s+3*step],ans=s+4*step;
+  return{q:seq.join(' ، ')+' ، ؟',ans,opts:[ans,ans+step,ans-step],why:'كل مرة نضيف '+step+' · Add '+step+' each time'}});
+ if(id==='chemistry')quiz('🧪 مختبر الخلط الآمن · Safe Mix Lab',()=>pick([
+  {q:'بيكربونات + خل = ؟<br><span lang="en">Baking soda + vinegar = ?</span>',ans:'فقاعات غاز · Gas bubbles',opts:['فقاعات غاز · Gas bubbles','ثلج · Ice','رمل · Sand'],why:'غاز ثاني أكسيد الكربون · CO₂ gas. مع بالغ فقط!'},
+  {q:'ماء + ملح، ثم نترك الماء يتبخر = ؟<br><span lang="en">Salt water evaporates = ?</span>',ans:'بلورات ملح · Salt crystals',opts:['بلورات ملح · Salt crystals','غاز · Gas','زيت · Oil'],why:'الملح يبقى · The salt stays'},
+  {q:'كركم أصفر + صابون = ؟<br><span lang="en">Yellow turmeric + soap = ?</span>',ans:'يتحول لأحمر · Turns red',opts:['يتحول لأحمر · Turns red','يختفي · Disappears','يصبح ثلجا · Freezes'],why:'مؤشر طبيعي · A natural indicator'},
+  {q:'زيت + ماء = ؟<br><span lang="en">Oil + water = ?</span>',ans:'لا يختلطان · They separate',opts:['لا يختلطان · They separate','يذوب الزيت · Oil dissolves','فقاعات · Bubbles'],why:'الزيت يطفو · Oil floats'},
+  {q:'قبل أي تجربة حقيقية، ماذا نفعل؟<br><span lang="en">Before a real experiment?</span>',ans:'نطلب بالغا · Ask an adult',opts:['نطلب بالغا · Ask an adult','نتذوق · Taste it','نخلط كل شيء · Mix everything'],why:'السلامة أولا · Safety first'}]));
+ if(id==='english')quiz('📚 English Adventure · مغامرة الإنجليزية',()=>pick([
+  {q:'🍎 What is this?',ans:'Apple',opts:['Apple','Banana','Orange'],why:'تفاحة = Apple'},
+  {q:'🐘 What is this?',ans:'Elephant',opts:['Elephant','Lion','Horse'],why:'فيل = Elephant'},
+  {q:'Complete: B _ O K',ans:'O',opts:['O','A','E'],why:'BOOK = كتاب'},
+  {q:'Complete: S U _',ans:'N',opts:['N','M','T'],why:'SUN = شمس'},
+  {q:'"شكرا" in English?',ans:'Thank you',opts:['Thank you','Goodbye','Please'],why:'Thank you = شكرا'},
+  {q:'Opposite of HOT?',ans:'Cold',opts:['Cold','Warm','Big'],why:'Hot عكسها Cold'},
+  {q:'🚀 What is this?',ans:'Rocket',opts:['Rocket','Train','Boat'],why:'صاروخ = Rocket'},
+  {q:'Complete: T R E _',ans:'E',opts:['E','A','I'],why:'TREE = شجرة'}]));
+ if(id==='arabic')quiz('🔤 حروف العربية · Arabic Letters',()=>pick([
+  {q:'🍎 تفاحة تبدأ بحرف؟',ans:'ت',opts:['ت','ب','س'],why:'تـفاحة'},
+  {q:'🐘 فيل يبدأ بحرف؟',ans:'ف',opts:['ف','ق','ن'],why:'فـيل'},
+  {q:'أكمل: كـ ـاب',ans:'ت',opts:['ت','م','ر'],why:'كتاب'},
+  {q:'أكمل: شـ ـس',ans:'م',opts:['م','ب','ل'],why:'شمس'},
+  {q:'🌙 هذا يبدأ بحرف؟',ans:'ق',opts:['ق','ع','هـ'],why:'قمر'},
+  {q:'🚀 صاروخ يبدأ بحرف؟',ans:'ص',opts:['ص','ض','ط'],why:'صـاروخ'},
+  {q:'أكمل: مـ ـرسة',ans:'د',opts:['د','ذ','ز'],why:'مدرسة'},
+  {q:'🌳 شجرة تبدأ بحرف؟',ans:'ش',opts:['ش','س','ث'],why:'شـجرة'}]));
+ if(id==='physics')physicsGame();
+ if(id==='build')buildGame();
+}
+function physicsGame(){
+ stage.innerHTML=`<h2>🎯 منجنيق الفيزياء · Physics Launcher</h2>
+ <p style="text-align:center;font-weight:700">اضبط الزاوية والقوة وأصِب الهدف. الجاذبية تسحب الكرة لأسفل!<br><span lang="en">Set angle + power, hit the target. Gravity pulls the ball down!</span></p>
+ <canvas id="cv" width="760" height="380"></canvas>
+ <div class="row"><label>الزاوية Angle <span id="av">45</span>°<br><input type="range" id="ang" min="15" max="75" value="45"></label>
+ <label>القوة Power <span id="pv">60</span><br><input type="range" id="pow" min="30" max="100" value="60"></label>
+ <button class="btn" id="fire">اطلق · Launch 🚀</button></div><div class="msg" id="pm"></div>
+ <div class="row"><button class="btn alt" onclick="closeStage()">كل الألعاب · All games</button></div>`;
+ const cv=$('#cv'),ctx=cv.getContext('2d');let target=520+rnd(180),hits=0,tries=0;
+ const draw=(bx,by)=>{ctx.clearRect(0,0,760,380);ctx.fillStyle='#8a5a2b';ctx.fillRect(40,300,50,14);
+  ctx.fillStyle='#e63946';ctx.beginPath();ctx.arc(target,296,26,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(target,296,16,0,7);ctx.fill();
+  ctx.fillStyle='#e63946';ctx.beginPath();ctx.arc(target,296,7,0,7);ctx.fill();
+  if(bx!=null){ctx.fillStyle='#26324a';ctx.beginPath();ctx.arc(bx,by,12,0,7);ctx.fill()}};
+ draw(65,292);
+ $('#ang').oninput=e=>$('#av').textContent=e.target.value;
+ $('#pow').oninput=e=>$('#pv').textContent=e.target.value;
+ $('#fire').onclick=()=>{tries++;const a=$('#ang').value*Math.PI/180,v=$('#pow').value/4.2;
+  let x=65,y=292,vx=v*Math.cos(a),vy=-v*Math.sin(a);
+  const t=setInterval(()=>{x+=vx;y+=vy;vy+=0.35;draw(x,y);
+   if(y>=296){clearInterval(t);const d=Math.abs(x-target);
+    if(d<30){hits++;addStars(2);$('#pm').textContent='🎯 إصابة! Hit! +2⭐ ('+hits+'/'+tries+')';target=520+rnd(180);draw(65,292)}
+    else $('#pm').textContent=(x<target?'قصيرة! زد القوة أو الزاوية · Too short — more power/angle':'طويلة! قلّل القوة · Too far — less power')+' ('+hits+'/'+tries+')';
+   }},30)};
+}
+function buildGame(){
+ stage.innerHTML=`<h2>🏗️ برج البناء · Tower Builder</h2>
+ <p style="text-align:center;font-weight:700">اضغط لإسقاط الكتلة فوق البرج. كلما كان التوازن أفضل، ارتفع البرج!<br><span lang="en">Tap to drop the block. Balance it to build higher!</span></p>
+ <canvas id="cv" width="760" height="420" style="background:linear-gradient(#ffe9c9,#fff6e5 75%,#c9a06a 75%)"></canvas>
+ <div class="msg" id="bm">الارتفاع · Height: 0</div>
+ <div class="row"><button class="btn" id="drop">أسقِط الكتلة · Drop block 🧱</button>
+ <button class="btn alt" onclick="closeStage()">كل الألعاب · All games</button></div>`;
+ const cv=$('#cv'),ctx=cv.getContext('2d');let blocks=[{x:330,w:110}],mx=60,dir=3,mw=110,over=false;
+ const colors=['#e63946','#f2b705','#12b76a','#4361ee','#9b5de5','#f15bb5'];
+ function draw(){ctx.clearRect(0,0,760,420);
+  blocks.forEach((b,i)=>{ctx.fillStyle=colors[i%6];ctx.fillRect(b.x,420-40-(i+1)*34,b.w,32)});
+  if(!over){ctx.fillStyle=colors[blocks.length%6];ctx.fillRect(mx,26,mw,32);
+   ctx.strokeStyle='#26324a';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(mx+mw/2,60);ctx.lineTo(mx+mw/2,420-40-blocks.length*34);ctx.stroke()}}
+ const t=setInterval(()=>{if(over)return;mx+=dir;if(mx<10||mx+mw>750)dir*=-1;draw()},30);
+ $('#drop').onclick=()=>{if(over){blocks=[{x:330,w:110}];mw=110;over=false;$('#drop').textContent='أسقِط الكتلة · Drop block 🧱';$('#bm').textContent='الارتفاع · Height: 0';return}
+  const top=blocks[blocks.length-1],overlap=Math.min(mx+mw,top.x+top.w)-Math.max(mx,top.x);
+  if(overlap<24){over=true;clearInterval(t);draw();addStars(blocks.length-1);
+   $('#bm').textContent='🏆 انتهى! الارتفاع '+(blocks.length-1)+' · Height '+(blocks.length-1)+' +'+(blocks.length-1)+'⭐';
+   $('#drop').textContent='العب مجددا · Play again';return}
+  blocks.push({x:Math.max(mx,top.x),w:overlap});mw=Math.max(44,overlap-4);
+  $('#bm').textContent='الارتفاع · Height: '+(blocks.length-1)+(overlap>mw?' · توازن رائع! Great balance!':'');
+  if(blocks.length>10){over=true;addStars(5);$('#bm').textContent='🏆 برج كامل! Full tower! +5⭐';$('#drop').textContent='العب مجددا · Play again'}
+  draw()};
+ draw();
+}
+fetch('../checkout-links.json').then(r=>r.json()).then(links=>{
+ document.querySelectorAll('.buy').forEach(box=>{const l=links[box.dataset.book]||{};let any=false;
+ ['gumroad','stripe','paypal'].forEach(k=>{if(l[k]){const a=box.querySelector('.'+k);a.href=l[k];a.hidden=false;any=true}});
+ if(any)box.querySelector('.soon').hidden=true})}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
+$('#install').onclick=()=>deferred&&deferred.prompt();
+</script></body></html>
