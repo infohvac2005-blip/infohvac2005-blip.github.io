@@ -86,3 +86,5 @@
 - Platform offers, new games, custom AI book: https://infohvac2005-blip.github.io/little-stars/platform.html , https://infohvac2005-blip.github.io/little-stars/games-new/ , https://infohvac2005-blip.github.io/little-stars/custom-book.html (ages 6-12+, Arabic+English, parent checkout)
 
 - New Products (24 books/coloring/games/kits/AI services, ages 6-12+): https://infohvac2005-blip.github.io/little-stars/new-products.html
+
+- [وكيل المدرسة | School Agent](https://infohvac2005-blip.github.io/little-stars/school-agent/): مساعد تعليمي 6-12+ رياضيات فيزياء كيمياء بناء إنجليزي عربي، خطوات واجب وتلميحات، كتب وألعاب، وضع أهل.
