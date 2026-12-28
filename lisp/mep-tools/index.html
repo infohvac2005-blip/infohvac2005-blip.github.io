@@ -1,0 +1,217 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>AutoCAD LISP Tools for MEP | Horizon</title><style>body{font-family:Arial,sans-serif;background:#141414;color:#f5efe0;margin:0}main{max-width:900px;margin:auto;padding:24px}a{color:#d4af37}h1,h2{color:#d4af37}table{border-collapse:collapse;width:100%}td,th{border:1px solid #555;padding:6px}.card{background:#222;border:1px solid #d4af37;border-radius:12px;padding:16px;margin:12px 0}pre{white-space:pre-wrap;background:#000;padding:12px}@media print{body{background:#fff;color:#000}}</style><script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001' crossorigin=anonymous></script></head><body><main><h1>AutoCAD LISP Tools for MEP — Free Download</h1><p>Load with APPLOAD in AutoCAD. Preliminary guidance, verify project specification.</p><div class=card><h2>01-duct-size-calc.lsp</h2><p>Command: <b>DUCTSIZE</b></p><a href='01-duct-size-calc.lsp' download>Download .lsp</a><pre>; ============================================================
+; Horizon MEP AutoCAD LISP Library - Original tools
+; File    : 01-duct-size-calc.lsp
+; Command : DUCTSIZE
+; Usage   : Load with APPLOAD, type DUCTSIZE. Enter airflow
+;           (CFM or L/s) and velocity (m/s). Returns required
+;           area and suggested round diameter + rectangular
+;           options at common aspect ratios. For preliminary
+;           sizing only - verify with project standards.
+; Units   : Airflow L/s, velocity m/s, size mm
+; ============================================================
+(defun c:DUCTSIZE (/</pre></div><div class=card><h2>02-duct-draw-double-line.lsp</h2><p>Command: <b>DUCT2L</b></p><a href='02-duct-draw-double-line.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 02-duct-draw-double-line.lsp
+; Command : DUCT2L
+; Usage   : Type DUCT2L, enter duct width (drawing units),
+;           pick start and end points. Draws two parallel
+;           lines offset +/- width/2 from centreline on
+;           layer M-HVAC-DUCT (created if missing).
+; ============================================================
+(defun hz:ensure-layer (name color / )
+  (if (null (tblsearch &quot;LAYER&quot; name))
+    (command &quot;_.LAYER&quot; &quot;_M&quot; name &quot;_C&quot; (itoa color) &quot;&quot; &quot;&quot;)
+  )
+)
+(defun c:DUCT2L (/ w p1 p2 ang dx dy off a b c d</pre></div><div class=card><h2>03-grille-insert.lsp</h2><p>Command: <b>GRILLE</b></p><a href='03-grille-insert.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 03-grille-insert.lsp
+; Command : GRILLE
+; Usage   : Type GRILLE, enter width/height (mm in drawing
+;           units), pick insertion point and rotation.
+;           Draws rectangle with cross + label prompt text.
+;           No external block required.
+; ============================================================
+(defun c:GRILLE (/ w h p rot label)
+  (setq w (getreal &quot;\nGrille width: &quot;))
+  (setq h (getreal &quot;\nGrille height: &quot;))
+  (setq p (getpoint &quot;\nInsertion (lower-left): &quot;))
+  (setq rot (getangle p &quot;\nRotation angl</pre></div><div class=card><h2>04-ahu-fcu-block-insert.lsp</h2><p>Command: <b>AHUFCU</b></p><a href='04-ahu-fcu-block-insert.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 04-ahu-fcu-block-insert.lsp
+; Command : AHUFCU
+; Usage   : Type AHUFCU, choose AHU or FCU, enter length/
+;           width, pick point. If a block named AHU or FCU
+;           exists it is inserted; otherwise a labelled
+;           rectangle placeholder is drawn. Prompt-driven.
+; ============================================================
+(defun c:AHUFCU (/ typ blk p len wid)
+  (initget &quot;AHU FCU&quot;)
+  (setq typ (getkword &quot;\nEquipment type [AHU/FCU] &lt;AHU&gt;: &quot;))
+  (if (null typ) (setq typ &quot;AHU&quot;))
+  (setq blk typ)
+  (setq p </pre></div><div class=card><h2>05-pipe-slope.lsp</h2><p>Command: <b>PIPESLOPE</b></p><a href='05-pipe-slope.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 05-pipe-slope.lsp
+; Command : PIPESLOPE
+; Usage   : Type PIPESLOPE, enter length (m) and slope
+;           ratio 1:X or percent, start level (m).
+;           Returns fall and end level.
+; ============================================================
+(defun c:PIPESLOPE (/ len mode slope fall lvl)
+  (setq len (getreal &quot;\nPipe length (m): &quot;))
+  (initget &quot;Ratio Percent&quot;)
+  (setq mode (getkword &quot;\nSlope as [Ratio/Percent] &lt;Ratio&gt;: &quot;))
+  (if (null mode) (setq mode &quot;Ratio&quot;))
+  (if (= mode &quot;Ratio&quot;)
+    (progn
+      (setq slope (</pre></div><div class=card><h2>06-pipe-size.lsp</h2><p>Command: <b>PIPESIZE</b></p><a href='06-pipe-size.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 06-pipe-size.lsp
+; Command : PIPESIZE
+; Usage   : Type PIPESIZE, enter flow (L/s) and velocity
+;           (m/s). Returns internal diameter mm and next
+;           common nominal sizes to consider.
+; ============================================================
+(defun c:PIPESIZE (/ q v area dia sizes s)
+  (setq q (getreal &quot;\nFlow (L/s): &quot;))
+  (setq v (getreal &quot;\nVelocity (m/s) &lt;1.5&gt;: &quot;))
+  (if (null v) (setq v 1.5))
+  (if (and q (&gt; q 0) (&gt; v 0))
+    (progn
+      (setq area (/ (/ q 1000.0) v))
+      (setq dia (* 1000.0 (s</pre></div><div class=card><h2>07-pump-head-calc.lsp</h2><p>Command: <b>PUMPHEAD</b></p><a href='07-pump-head-calc.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 07-pump-head-calc.lsp
+; Command : PUMPHEAD
+; Usage   : Type PUMPHEAD, enter static lift (m), pipe
+;           length (m), friction rate (Pa/m or m/m),
+;           fittings allowance %, safety %. Returns total
+;           head (m) and pressure (kPa approx).
+; ============================================================
+(defun c:PUMPHEAD (/ stat len fric fit safe fricm total)
+  (setq stat (getreal &quot;\nStatic lift (m): &quot;))
+  (setq len (getreal &quot;\nEquivalent pipe length (m): &quot;))
+  (setq fric (getreal &quot;\nFriction rate (Pa/m) </pre></div><div class=card><h2>08-cable-voltage-drop.lsp</h2><p>Command: <b>CABLEVD</b></p><a href='08-cable-voltage-drop.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 08-cable-voltage-drop.lsp
+; Command : CABLEVD
+; Usage   : Type CABLEVD, choose 1-phase/3-phase, enter
+;           current (A), length (m), cable size (mm2),
+;           voltage. Copper resistivity 0.0175 ohm.mm2/m.
+;           Returns voltage drop V and %.
+; ============================================================
+(defun c:CABLEVD (/ ph i len size volt r vd)
+  (initget &quot;Single Three&quot;)
+  (setq ph (getkword &quot;\nPhase [Single/Three] &lt;Three&gt;: &quot;))
+  (if (null ph) (setq ph &quot;Three&quot;))
+  (setq i (getreal &quot;\nCurrent (A): &quot;))
+ </pre></div><div class=card><h2>09-lux-calc.lsp</h2><p>Command: <b>LUXCALC</b></p><a href='09-lux-calc.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 09-lux-calc.lsp
+; Command : LUXCALC
+; Usage   : Type LUXCALC, enter room area (m2), target lux,
+;           luminaire lumens, UF, MF. Returns number of
+;           fittings required (lumen method, preliminary).
+; ============================================================
+(defun c:LUXCALC (/ area lux lm uf mf n)
+  (setq area (getreal &quot;\nRoom area (m2): &quot;))
+  (setq lux (getreal &quot;\nTarget illuminance (lux): &quot;))
+  (setq lm (getreal &quot;\nLumens per luminaire: &quot;))
+  (setq uf (getreal &quot;\nUtilisation factor UF &lt;0.6&gt;: &quot;))
+  (if </pre></div><div class=card><h2>10-layer-creator-mep.lsp</h2><p>Command: <b>MEPLAYERS</b></p><a href='10-layer-creator-mep.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 10-layer-creator-mep.lsp
+; Command : MEPLAYERS
+; Usage   : Type MEPLAYERS. Creates standard MEP layers
+;           (HVAC, plumbing, fire, electrical) with colours.
+;           Existing layers are left unchanged.
+; ============================================================
+(defun c:MEPLAYERS (/ layers item)
+  (setq layers
+    &#x27;((&quot;M-HVAC-DUCT&quot; 3) (&quot;M-HVAC-EQUIP&quot; 4) (&quot;M-HVAC-GRILLE&quot; 2)
+      (&quot;P-PIPE-CW&quot; 5) (&quot;P-PIPE-HW&quot; 1) (&quot;P-DRAIN&quot; 6)
+      (&quot;F-SPRINKLER&quot; 1) (&quot;F-PIPE&quot; 30)
+      (&quot;E-CABLE-TRAY&quot; 2) (&quot;E-LIGHTING&quot; 50) (&quot;E-</pre></div><div class=card><h2>11-text-height.lsp</h2><p>Command: <b>TEXTHT</b></p><a href='11-text-height.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 11-text-height.lsp
+; Command : TEXTHT
+; Usage   : Type TEXTHT, enter plot scale denominator
+;           (e.g. 100 for 1:100) and paper text height mm
+;           (e.g. 2.5). Returns model-space height and
+;           optionally sets TEXTSIZE.
+; ============================================================
+(defun c:TEXTHT (/ scale paper model)
+  (setq scale (getreal &quot;\nScale denominator (100 = 1:100): &quot;))
+  (setq paper (getreal &quot;\nPaper text height (mm) &lt;2.5&gt;: &quot;))
+  (if (null paper) (setq paper 2.5))
+  (if (and scale (&gt; s</pre></div><div class=card><h2>12-block-count.lsp</h2><p>Command: <b>BLKCOUNT</b></p><a href='12-block-count.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 12-block-count.lsp
+; Command : BLKCOUNT
+; Usage   : Type BLKCOUNT, select objects or press Enter
+;           for all. Counts INSERT blocks by name and
+;           prints a sorted-by-discovery list.
+; ============================================================
+(defun c:BLKCOUNT (/ ss i ent data name assocpair counts)
+  (princ &quot;\nSelect blocks (Enter = all): &quot;)
+  (setq ss (ssget &#x27;((0 . &quot;INSERT&quot;))))
+  (if (null ss) (setq ss (ssget &quot;_X&quot; &#x27;((0 . &quot;INSERT&quot;)))))
+  (setq counts &#x27;())
+  (if ss
+    (progn
+      (setq i 0)
+      (wh</pre></div><div class=card><h2>13-total-length.lsp</h2><p>Command: <b>TOTLEN</b></p><a href='13-total-length.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 13-total-length.lsp
+; Command : TOTLEN
+; Usage   : Type TOTLEN, select LINE / LWPOLYLINE / ARC /
+;           CIRCLE objects. Prints total length using
+;           vlax-curve functions (loads vl-load-com).
+; ============================================================
+(vl-load-com)
+(defun c:TOTLEN (/ ss i ent obj len total)
+  (setq ss (ssget &#x27;((0 . &quot;LINE,LWPOLYLINE,POLYLINE,ARC,CIRCLE&quot;))))
+  (setq total 0.0)
+  (if ss
+    (progn
+      (setq i 0)
+      (while (&lt; i (sslength ss))
+        (setq ent (ssname ss i))
+        (se</pre></div><div class=card><h2>14-area-volume.lsp</h2><p>Command: <b>AREAVOL</b></p><a href='14-area-volume.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 14-area-volume.lsp
+; Command : AREAVOL
+; Usage   : Type AREAVOL, pick closed polyline/region or
+;           enter length x width. Enter height for volume
+;           and air-change / cooling rough check optional.
+; ============================================================
+(vl-load-com)
+(defun c:AREAVOL (/ ent obj area len wid h vol)
+  (setq ent (car (entsel &quot;\nPick closed boundary (Enter to type LxW): &quot;)))
+  (if ent
+    (progn
+      (setq obj (vlax-ename-&gt;vla-object ent))
+      (if (vlax-property-available-p obj &#x27;Are</pre></div><div class=card><h2>15-fire-sprinkler-grid.lsp</h2><p>Command: <b>SPRINKGRID</b></p><a href='15-fire-sprinkler-grid.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 15-fire-sprinkler-grid.lsp
+; Command : SPRINKGRID
+; Usage   : Type SPRINKGRID, pick opposite corners of a
+;           rectangular room, enter max spacing X/Y.
+;           Draws grid points/circles for sprinkler heads.
+;           Preliminary layout only - verify hazard class
+;           and code spacing before construction.
+; ============================================================
+(defun c:SPRINKGRID (/ p1 p2 sx sy nx ny i j x y count)
+  (setq p1 (getpoint &quot;\nRoom corner 1: &quot;))
+  (setq p2 (getcorner p1 &quot;\nRoom corn</pre></div><div class=card><h2>16-drainage-slope.lsp</h2><p>Command: <b>DRAINSLOPE</b></p><a href='16-drainage-slope.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 16-drainage-slope.lsp
+; Command : DRAINSLOPE
+; Usage   : Type DRAINSLOPE, enter pipe diameter (mm),
+;           length (m), start level. Suggests common
+;           minimum slope guidance and computes fall.
+;           Verify with local code / project spec.
+; ============================================================
+(defun c:DRAINSLOPE (/ dia len lvl ratio fall)
+  (setq dia (getreal &quot;\nPipe diameter (mm): &quot;))
+  (setq len (getreal &quot;\nLength (m): &quot;))
+  (setq lvl (getreal &quot;\nStart invert level (m) &lt;0&gt;: &quot;))
+  (if (null l</pre></div><div class=card><h2>17-earthing-grid.lsp</h2><p>Command: <b>EARTHGRID</b></p><a href='17-earthing-grid.lsp' download>Download .lsp</a><pre>; ============================================================
+; File    : 17-earthing-grid.lsp
+; Command : EARTHGRID
+; Usage   : Type EARTHGRID, pick opposite corners, enter
+;           grid spacing. Draws earthing grid lines and
+;           reports total conductor length approx.
+;           Preliminary drawing aid only.
+; ============================================================
+(defun c:EARTHGRID (/ p1 p2 sp x y xmin xmax ymin ymax total)
+  (setq p1 (getpoint &quot;\nGrid corner 1: &quot;))
+  (setq p2 (getcorner p1 &quot;\nGrid corner 2: &quot;))
+  (setq sp (getreal &quot;\nGrid spacing: &quot;))
+  (if (and p1 p2 sp </pre></div></main></body></html>
