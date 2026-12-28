@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وكيل هورايزون | Horizon Agent — مساعد أعمال ذكي للمقاولات والكتب</title>
+<meta name="description" content="Horizon Agent: free browser assistant for customer enquiries, RFQ/BOQ checklists, MEP calculators, children book finder and content ideas. Arabic + English. وكيل هورايزون: مساعد مجاني لطلبات العملاء وقوائم RFQ وBOQ وحاسبات MEP وكتب الأطفال وأفكار المحتوى.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/agent/">
+<meta property="og:type" content="website"><meta property="og:title" content="وكيل هورايزون | Horizon Agent">
+<meta property="og:description" content="مساعد أعمال مجاني: عميل، RFQ/BOQ، حاسبات MEP، كتب أطفال، أفكار محتوى — عربي + English">
+<meta property="og:url" content="https://infohvac2005-blip.github.io/agent/">
+<meta property="og:image" content="https://infohvac2005-blip.github.io/agent/icon.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#241703">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Horizon Agent | وكيل هورايزون","url":"https://infohvac2005-blip.github.io/agent/","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android (PWA)","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"publisher":{"@type":"Organization","name":"Horizon | هورايزون","url":"https://infohvac2005-blip.github.io/"},"featureList":["Customer enquiry helper","RFQ/BOQ checklist","MEP calculator assistant","Children book finder","Content ideas"]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#f6d36555,transparent),radial-gradient(800px 500px at 5% 10%,#0f766e33,transparent),#fff8ec;color:#2a1c08}
+header{background:linear-gradient(135deg,#241703,#4a2c0a 55%,#0f766e);color:#fff7e8;padding:26px 16px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(26px,6vw,44px)}header p{margin:8px auto;max-width:720px;line-height:1.7}
+.badge{display:inline-block;background:#f6d365;color:#241703;font-weight:800;border-radius:999px;padding:4px 14px;font-size:13px}
+main{max-width:980px;margin:auto;padding:16px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.mode{border:2px solid #e7cf9a;background:#fff;border-radius:18px;padding:14px;cursor:pointer;text-align:center;font-size:16px;font-weight:700;box-shadow:0 6px 18px #0001}
+.mode small{display:block;font-weight:400;color:#7a5c22;margin-top:4px}
+.mode.on{border-color:#d4a017;background:linear-gradient(160deg,#fff3d6,#ffe9b8)}
+.panel{background:#fff;border:1px solid #ecd9ab;border-radius:22px;padding:18px;box-shadow:0 10px 30px #0002}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #d9c08a;border-radius:12px;font-size:16px;font-family:inherit;background:#fffdf7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:800;margin:14px 4px 0;background:linear-gradient(135deg,#f6d365,#d4a017);color:#241703;text-decoration:none}
+.btn.green{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff}.btn.ghost{background:#fff;border:2px solid #d4a017}
+#out{white-space:pre-wrap;background:#241703;color:#fff3d6;border-radius:16px;padding:16px;margin-top:16px;line-height:1.8;min-height:70px;font-size:15.5px}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.sources a{background:#fff;border:1px solid #ecd9ab;border-radius:16px;padding:14px;text-decoration:none;color:#2a1c08;font-weight:700;text-align:center}
+.note{font-size:13.5px;color:#7a5c22;line-height:1.7}
+details{background:#fff;border:1px solid #ecd9ab;border-radius:16px;padding:14px;margin-top:14px}
+footer{background:#241703;color:#f5d98b;text-align:center;padding:22px;margin-top:26px;line-height:1.8}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">🤖 Horizon Agent · وكيل هورايزون</span>
+<h1>مساعد أعمالك الذكي<br><span dir="ltr">Your Smart Work Agent</span></h1>
+<p>اختر وظيفة، املأ البيانات، واحصل على نتيجة جاهزة فورًا — مجانًا من المتصفح، عربي + English.<br><span dir="ltr">Pick a job, fill the form, get a ready result instantly — free in your browser.</span></p>
+<button class="btn hidden" id="installBtn">📲 ثبّت التطبيق Install App</button>
+</header>
+<main>
+<nav class="modes" id="modes">
+<button class="mode on" data-m="customer">🧑‍🔧 طلب عميل<small>Customer Enquiry</small></button>
+<button class="mode" data-m="rfq">📋 RFQ / BOQ<small>Checklist</small></button>
+<button class="mode" data-m="mep">🧮 حاسبات MEP<small>Calculators</small></button>
+<button class="mode" data-m="books">📚 كتب أطفال<small>Book Finder</small></button>
+<button class="mode" data-m="content">💡 أفكار محتوى<small>Content Ideas</small></button>
+</nav>
+
+<section class="panel">
+<div class="job" id="job-customer">
+<label>الخدمة Service</label>
+<select id="c-service"><option>صيانة تكييف AC Maintenance</option><option>تركيب تكييف مركزي Central AC</option><option>مقاولات MEP Contracting</option><option>تشطيب فلل Villa Finishing</option><option>مكافحة حريق Firefighting</option><option>تصميم داخلي/واجهات Design</option><option>خط إنتاج / تصنيع Production Line</option></select>
+<div class="row"><div><label>المدينة City</label><input id="c-city" placeholder="الدمام / الرياض / جدة"></div>
+<div><label>نوع المشروع Project type</label><input id="c-type" placeholder="فيلا / مستشفى / مصنع / فندق"></div></div>
+<label>تفاصيل الطلب Details</label><textarea id="c-details" rows="3" placeholder="المساحة، المشكلة، الموعد المطلوب..."></textarea>
+<button class="btn" onclick="runCustomer()">جهّز الطلب Prepare</button>
+</div>
+
+<div class="job hidden" id="job-rfq">
+<div class="row"><div><label>نوع العمل Trade</label>
+<select id="r-trade"><option value="mep">MEP كهروميكانيك</option><option value="hvac">HVAC تكييف</option><option value="fire">Firefighting حريق</option><option value="civil">Civil / Finishing مدني وتشطيب</option><option value="industrial">Industrial صناعي</option></select></div>
+<div><label>اسم المشروع / العميل Project</label><input id="r-name" placeholder="مثال: مستشفى — RFQ"></div></div>
+<label>الموعد النهائي Deadline</label><input id="r-deadline" type="date">
+<button class="btn" onclick="runRFQ()">اعمل قائمة التحقق Checklist</button>
+</div>
+
+<div class="job hidden" id="job-mep">
+<div class="row"><div><label>مساحة المكان Area (m²)</label><input id="m-area" type="number" min="1" placeholder="100"></div>
+<div><label>نوع المكان Space type</label><select id="m-type"><option value="140">سكني Residential</option><option value="180">مكتب Office</option><option value="220">تجاري Retail</option><option value="260">مطعم/مطبخ Restaurant</option></select></div></div>
+<div class="row"><div><label>تدفق الهواء Airflow (CFM) — للدكت</label><input id="m-cfm" type="number" placeholder="2000"></div>
+<div><label>سرعة الهواء Velocity (FPM)</label><input id="m-fpm" type="number" value="900"></div></div>
+<button class="btn" onclick="runMEP()">احسب Calculate</button>
+<p class="note">تقدير أولي للدراسة فقط — التصميم النهائي يحتاج حساب أحمال كامل ومعاينة. Preliminary estimate only; final design needs full load calculation and site survey.</p>
+</div>
+
+<div class="job hidden" id="job-books">
+<div class="row"><div><label>عمر الطفل Age</label><select id="b-age"><option>6-8</option><option>9-10</option><option>11-12+</option></select></div>
+<div><label>الاهتمام Interest</label><select id="b-topic"><option value="math">رياضيات Math</option><option value="science">علوم Science</option><option value="build">بناء وألعاب Build &amp; Toys</option><option value="color">تلوين Coloring</option><option value="story">قصص Stories</option><option value="game">ألعاب Games</option></select></div></div>
+<button class="btn" onclick="runBooks()">ابحث Find Books</button>
+</div>
+
+<div class="job hidden" id="job-content">
+<div class="row"><div><label>الموضوع Topic</label><input id="i-topic" placeholder="تكييف / دعاء / تصميم / كتب أطفال"></div>
+<div><label>المنصة Platform</label><select id="i-platform"><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>Threads</option><option>Snapchat</option><option>TikTok</option></select></div></div>
+<button class="btn" onclick="runContent()">ولّد 7 أفكار Generate</button>
+</div>
+
+<div id="out">👋 أهلًا! اختر وظيفة من الأعلى واضغط الزر. Hello! Pick a job above and press the button.</div>
+<div>
+<button class="btn ghost" onclick="copyOut()">📋 نسخ Copy</button>
+<a class="btn green" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/966535579502">💬 إرسال واتساب WhatsApp</a>
+</div>
+</section>
+
+<h2 style="text-align:center">🔗 مصادر الوكيل Agent Sources</h2>
+<div class="sources">
+<a href="../">🏗️ موقع هورايزون<br>Horizon Site</a>
+<a href="../mep-installation/">🧑‍🔧 تركيبات MEP<br>MEP Installation</a>
+<a href="../little-stars/platform.html">📚 منصة الكتب والألعاب<br>Books Platform</a>
+<a href="../little-stars/store.html">🛒 متجر الكتب<br>Books Store</a>
+<a href="../life/">🌙 حياة هورايزون<br>Horizon Life</a>
+<a href="../videos/">🎬 مكتبة الفيديو<br>Video Library</a>
+<a href="https://wa.me/966535579502">💬 واتساب الخدمة<br>WhatsApp Service</a>
+<a href="../visitor-center.html">🧭 مركز الزوار<br>Visitor Center</a>
+</div>
+
+<details>
+<summary><b>⚙️ مفتاح API اختياري Optional API Key</b></summary>
+<p class="note">الوكيل يعمل مجانًا بقواعد ذكية داخل المتصفح. إذا عندك مفتاح API متوافق مع OpenAI، الصقه هنا ليُستخدم من متصفحك فقط — يُحفظ في جهازك (localStorage) ولا يُرسل لأي خادم تابع لنا. The agent works free with in-browser rules. An optional OpenAI-compatible key is stored only on your device and used from your browser.</p>
+<label>API Key</label><input id="api-key" type="password" placeholder="sk-..." autocomplete="off">
+<label>Endpoint</label><input id="api-url" value="https://api.openai.com/v1/chat/completions">
+<label>Model</label><input id="api-model" value="gpt-4o-mini">
+<button class="btn" onclick="saveKey()">حفظ على الجهاز Save locally</button>
+<button class="btn ghost" onclick="askAI()">اسأل الذكاء Ask AI</button>
+</details>
+
+<p class="note">صدق ووضوح: هذا مساعد قواعد وحاسبات داخل المتصفح، وليس إنسانًا. الأسعار النهائية بعد المعاينة وعرض مكتوب. لا تُدخل بيانات بنكية أو هوية هنا. Honest note: this is an in-browser rules/calculator assistant, not a person. Final prices come after survey and a written offer. Never enter bank or ID details here.</p>
+</main>
+<footer>هورايزون | Horizon — مقاولات MEP وتكييف وتصميم في السعودية<br><a style="color:#f6d365" href="../">الموقع</a> · <a style="color:#f6d365" href="../little-stars/platform.html">الكتب</a> · <a style="color:#f6d365" href="https://wa.me/966535579502">واتساب</a></footer>
+<script>
+const $=id=>document.getElementById(id), out=$('out');
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.job').forEach(j=>j.classList.add('hidden'));$('job-'+b.dataset.m).classList.remove('hidden')});
+function show(t){out.textContent=t;$('waBtn').href='https://wa.me/966535579502?text='+encodeURIComponent(t)}
+function copyOut(){navigator.clipboard&&navigator.clipboard.writeText(out.textContent);out.textContent+='\n✅ تم النسخ Copied'}
+function runCustomer(){const s=$('c-service').value,c=$('c-city').value||'—',t=$('c-type').value||'—',d=$('c-details').value||'—';
+show(`طلب خدمة جديد | New Service Enquiry\nالخدمة Service: ${s}\nالمدينة City: ${c}\nنوع المشروع Project: ${t}\nالتفاصيل Details: ${d}\n\nالخطوة التالية: أرسل صورًا أو مخططًا على واتساب، وبعد المعاينة يصلك عرض سعر مكتوب. السعر يعتمد على المساحة والنظام والمواد والموقع.\nNext: send photos or drawings on WhatsApp; after survey you receive a written quotation.`)}
+const RFQ={mep:['مخططات MEP معتمدة وجدول كميات BOQ بالكميات والوحدات','مواصفات المواد والمعدات والماركات المعتمدة','معاينة موقع وموعدها','شروط الدفع: دفعة مقدمة عند الاعتماد — لا شراء مواد قبل وصولها','مدة التنفيذ وغرامات التأخير','ضمان الأعمال والمعدات','متطلبات السلامة والتأمين وتصاريح العمل'],
+hvac:['حساب أحمال تبريد Cooling Load','مخطط دكت وتوزيع هواء','سعة الوحدات AHU/FCU/Chiller ومواصفاتها','عزل دكت ومواسير','نظام تحكم BMS/ثرموستات','اختبار وتوازن هواء TAB وتسليم'],
+fire:['مخططات حريق معتمدة دفاع مدني','نوع النظام: رشاشات/CO2/FM200/إنذار','كميات الرؤوس والمواسير والمضخات','شهادات مواد معتمدة','اختبار ضغط وتسليم وتقرير فحص'],
+civil:['مخططات معمارية وإنشائية','كميات: دهان/أرضيات/سيراميك بالمتر','مواصفات مواد التشطيب','جدول زمني ومراحل دفع','ضمان تشطيب ومعالجة ملاحظات'],
+industrial:['نطاق عمل واضح Scope of Work','رسومات ومخططات تنفيذية','معايير جودة وسلامة المصنع','تصاريح دخول وعمل','دفعة مقدمة ومراحل إنجاز','وثائق تسليم As-Built']};
+function runRFQ(){const tr=$('r-trade').value,n=$('r-name').value||'مشروع Project',d=$('r-deadline').value||'—';
+show(`قائمة تحقق RFQ/BOQ — ${n}\nالموعد النهائي Deadline: ${d}\n\n`+RFQ[tr].map((x,i)=>`${i+1}. ☐ ${x}`).join('\n')+`\n\nقواعد هورايزون: لا سعر نهائي قبل رؤية الكميات كاملة، ولا تقديم سعر قبل مراجعة العرض، ودفعة مقدمة قبل شراء المواد.\nHorizon rules: no final price before full quantities, review before submitting, advance payment before material purchase.`)}
+function runMEP(){const a=parseFloat($('m-area').value),f=parseFloat($('m-type').value),cfm=parseFloat($('m-cfm').value),fpm=parseFloat($('m-fpm').value)||900;let t='حاسبات MEP | MEP Calculators\n';
+if(a>0){const w=a*f,tr=w/3517,cfmEst=a*8;t+=`\nحمل تبريد تقديري Cooling load ≈ ${(w/1000).toFixed(1)} kW ≈ ${tr.toFixed(1)} طن تبريد TR\nهواء تقديري Airflow ≈ ${Math.round(cfmEst)} CFM\nوحدة مقترحة للدراسة: ${tr<=1.5?'Split / FCU صغيرة':tr<=5?'FCU / Ducted Split':tr<=15?'AHU + Chiller صغير':'AHU + Chiller — دراسة كاملة'}\n`}
+if(cfm>0){const sqin=cfm/fpm*144,side=Math.sqrt(sqin);t+=`\nدكت مربع تقريبي Square duct ≈ ${side.toFixed(0)} × ${side.toFixed(0)} بوصة inch عند ${fpm} FPM\nمساحة مقطع Area = ${sqin.toFixed(0)} in²\n`}
+if(!(a>0)&&!(cfm>0))t+='\nأدخل المساحة أو CFM أولًا Enter area or CFM first.';
+t+='\n⚠️ تقدير أولي فقط — التصميم النهائي بحساب أحمال ومعاينة موقع. Preliminary only.';
+show(t)}
+const BOOKS={math:'الرياضيات من الصفر Math From Scratch $6.99 + ألغاز المنطق Logic Puzzles $6.99',science:'الفيزياء من الصفر Physics $6.99 + الكيمياء من الصفر Chemistry $6.99 + الفضاء Space $7.99',build:'ابنِ بيتا Build a House $7.99 + اصنع ألعابك Build Toys $7.99',color:'كتب تلوين: حيوانات، ديناصورات، فضاء، محيط، زخارف إسلامية — $6.99–$7.99، لوحة ألوان جانبية في كل صفحة',story:'الديناصورات والحيوانات Dinosaurs & Animals $7.99 + كتاب مخصص باسم الطفل Custom AI Book $9.99+',game:'Math Rocket + Build-a-House Builder + Chemistry Mix Lab + Space Explorer — العب مجانًا، الحزمة الكاملة $4.99'};
+function runBooks(){show(`كتب مقترحة | Recommended (عمر Age ${$('b-age').value})\n\n📚 ${BOOKS[$('b-topic').value]}\n\nالمنصة Platform: https://infohvac2005-blip.github.io/little-stars/platform.html\nعروض السلاسل: STEM $14.99 · كل الكتب $29.99 · Mega $59.99\nكتاب مخصص: https://infohvac2005-blip.github.io/little-stars/custom-book.html`)}
+function runContent(){const t=$('i-topic').value||'هورايزون',p=$('i-platform').value;
+const ideas=[`كيف يعمل ${t}؟ شرح بسيط بصورة حقيقية`,`٣ أخطاء شائعة في ${t} وكيف تتجنبها`,`قبل/بعد: نتيجة ${t} خطوة بخطوة`,`سؤال وجواب: أكثر سؤال يصلنا عن ${t}`,`قائمة تحقق سريعة قبل طلب ${t}`,`قصة قصيرة/دعاء + ربط خفيف بـ${t}`,`عرض الأسبوع: استشارة ${t} عبر واتساب — صورة + مدينة`];
+show(`أفكار محتوى ٧ أيام — ${t} على ${p}\n\n`+ideas.map((x,i)=>`يوم ${i+1}: ${x}`).join('\n')+`\n\nقواعد: صورة حقيقية، عنوان واضح، عربي+English، بدون وعود كاذبة. Real image, clear title, Arabic+English, no false promises.`)}
+function saveKey(){localStorage.setItem('ha_key',$('api-key').value);localStorage.setItem('ha_url',$('api-url').value);localStorage.setItem('ha_model',$('api-model').value);show('✅ حُفظ المفتاح على جهازك فقط. Key saved on your device only.')}
+async function askAI(){const k=localStorage.getItem('ha_key')||$('api-key').value;if(!k){show('أدخل مفتاح API أولًا، أو استخدم الوظائف المجانية بالأعلى. Enter an API key first, or use the free jobs above.');return}
+show('⏳ جارٍ السؤال... Asking...');
+try{const r=await fetch($('api-url').value,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:$('api-model').value,messages:[{role:'system',content:'You are Horizon Agent for a Saudi MEP/HVAC contracting company and children books platform. Answer Arabic+English, honest, no invented prices.'},{role:'user',content:out.textContent}]})});
+const j=await r.json();show(j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,800))}catch(e){show('خطأ اتصال Connection error: '+e.message)}}
+$('api-key').value=localStorage.getItem('ha_key')||'';
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').classList.remove('hidden')});
+$('installBtn').onclick=()=>deferred&&deferred.prompt();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

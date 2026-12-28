@@ -293,3 +293,4 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - بطاقة شكر للطبيب والممرض: https://infohvac2005-blip.github.io/cards/thank-you-doctor-card.html
 - بطاقة بالتوفيق في المقابلة الوظيفية: https://infohvac2005-blip.github.io/cards/good-luck-interview-card.html
 - بطاقة دعاء للمسافر بالحفظ والسلامة: https://infohvac2005-blip.github.io/cards/dua-for-traveller-card.html
+- [Horizon Agent | وكيل هورايزون](https://infohvac2005-blip.github.io/agent/): free browser assistant — customer enquiries, RFQ/BOQ checklists, MEP calculators, children book finder, content ideas. Arabic + English, PWA installable.
