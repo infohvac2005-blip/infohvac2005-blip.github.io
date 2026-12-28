@@ -18,3 +18,7 @@
 - [تركيب غازات طبية | Medical Gas Installation](https://infohvac2005-blip.github.io/mep-installation/medical-gas.html): تركيب شبكة غازات طبية: أكسجين، هواء طبي، شفط، منافذ وإنذار.
 - [عزل وكلادنج مواسير ودكت | Insulation & Cladding](https://infohvac2005-blip.github.io/mep-installation/insulation-cladding.html): عزل حراري للدكت والمواسير مع كلادنج ألمنيوم وحماية من التكثيف.
 - [اختبار وتشغيل و TAB | Testing, Commissioning & TAB](https://infohvac2005-blip.github.io/mep-installation/testing-commissioning-tab.html): اختبار وتوازن هواء وماء وتشغيل تجريبي وتسليم تقارير قياس.
+
+## New topics 2026-12-28 (Batch C)
+- [تركيب صمام ومشغل وحدة FCU واختبار حركته | FCU Valve and Actuator Installation and Stroke Test](https://infohvac2005-blip.github.io/mep-installation/fcu-valve-actuator-installation.html): اتجاه تدفق الصمام وتوصيل المشغل واختبار الفتح والإغلاق خطوات تحدد راحة الغرفة وعمر المضخة.
+- [تركيب كاشف دخان الدكت وربطه بلوحة الحريق | Duct Smoke Detector Installation and Fire Panel Link](https://infohvac2005-blip.github.io/mep-installation/duct-smoke-detector-installation.html): موضع كاشف دخان الدكت واتجاه أنبوب العينة واختباره مع إيقاف وحدة التكييف يحمي المبنى من انتشار الدخان.
