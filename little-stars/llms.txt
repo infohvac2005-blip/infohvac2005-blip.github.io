@@ -78,3 +78,5 @@
 - سباق ذوبان الثلج | Ice Melting Race: https://infohvac2005-blip.github.io/little-stars/build-think/ice-melting.html
 - ارسم بالمسطرة والفرجار | Draw with Ruler & Compass: https://infohvac2005-blip.github.io/little-stars/build-think/geometry.html
 - Hub: https://infohvac2005-blip.github.io/little-stars/build-and-think.html
+
+- [Little Stars Books | كتب النجوم الصغار](https://infohvac2005-blip.github.io/little-stars/books.html): Illustrated children books ages 6-12+, Arabic + English: Math, Physics, Chemistry, Build a House, Build Toys, Space, Dinosaurs and Animals, Logic Puzzles.
