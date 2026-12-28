@@ -39,5 +39,80 @@
   "stripe": "",
   "paypal": ""
  },
- "_note": "Paste real checkout URLs per book (Gumroad product link / Stripe Payment Link / PayPal link). Empty = button hidden, 'opening soon' shown. Never put card/bank details here."
+ "_note": "Paste real checkout URLs per book (Gumroad product link / Stripe Payment Link / PayPal link). Empty = button hidden, 'opening soon' shown. Never put card/bank details here.",
+ "animals-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "dinosaurs-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "space-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "build-a-house-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "build-toys-machines-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "math-shapes-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "ocean-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "islamic-geometric-patterns-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "fantasy-castle-dragon-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "seasons-nature-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "farm-friends-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "my-future-job-coloring": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "smart-stars-game-pack": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "all-books-bundle": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ },
+ "all-coloring-bundle": {
+  "gumroad": "",
+  "stripe": "",
+  "paypal": ""
+ }
 }
