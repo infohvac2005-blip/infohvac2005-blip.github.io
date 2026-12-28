@@ -276,3 +276,20 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - تركيب صواني الكابلات: مسار ودعم وتأريض: https://infohvac2005-blip.github.io/mep-installation/cable-tray-installation.html
 - شكرًا معلمي: بطاقة تقدير من القلب: https://infohvac2005-blip.github.io/cards/thank-you-teacher-card.html
 - أهلًا بالمولود: بطاقة تهنئة للأسرة: https://infohvac2005-blip.github.io/cards/welcome-new-baby-card.html
+
+## New topics 2026-12-28 (topics-posts-2026-12-28)
+- مكان الثرموستات الصحيح في الغرفة والمجلس: https://infohvac2005-blip.github.io/blog/thermostat-placement-guide.html
+- جدول تنظيف فلاتر المكيف في البيت والمكتب: https://infohvac2005-blip.github.io/blog/ac-filter-cleaning-schedule.html
+- فحص سلامة كهرباء الفيلا قبل موسم الصيف: https://infohvac2005-blip.github.io/blog/villa-electrical-safety-check.html
+- دعاء الرزق في الصباح وبداية العمل: https://infohvac2005-blip.github.io/life/articles/dua-for-rizq-morning.html
+- الصبر في الأيام الصعبة: دروس من قصة أيوب: https://infohvac2005-blip.github.io/life/articles/patience-in-hard-days.html
+- عبارات إنجليزية للمكالمات الهاتفية في العمل: https://infohvac2005-blip.github.io/life/articles/english-phone-call-phrases.html
+- تعلّم قراءة الساعة: العقارب والدقائق: https://infohvac2005-blip.github.io/little-stars/guides/read-clock-minutes.html
+- فرز الألوان: لعبة ترتيب الملابس للأطفال: https://infohvac2005-blip.github.io/little-stars/guides/sort-colors-laundry.html
+- مسرح الظل: اصنع قصة بيديك والمصباح: https://infohvac2005-blip.github.io/little-stars/guides/shadow-puppet-story.html
+- تركيب أنبوب تصريف مكيف السبليت دون تسريب: https://infohvac2005-blip.github.io/mep-installation/split-ac-drain-pipe-installation.html
+- صمام أمان سخان الماء: التركيب والفحص: https://infohvac2005-blip.github.io/mep-installation/water-heater-safety-valve-installation.html
+- تركيب المفاتيح والمقابس: ارتفاعات وأمان: https://infohvac2005-blip.github.io/mep-installation/lighting-switch-socket-installation.html
+- بطاقة شكر للطبيب والممرض: https://infohvac2005-blip.github.io/cards/thank-you-doctor-card.html
+- بطاقة بالتوفيق في المقابلة الوظيفية: https://infohvac2005-blip.github.io/cards/good-luck-interview-card.html
+- بطاقة دعاء للمسافر بالحفظ والسلامة: https://infohvac2005-blip.github.io/cards/dua-for-traveller-card.html
