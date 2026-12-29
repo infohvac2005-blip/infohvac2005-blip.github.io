@@ -74,11 +74,26 @@ footer{padding:34px 4vw 50px;color:#999;border-top:1px solid #2b2b2b}footer a{co
 .sheet .min{padding:24px 34px 34px}.sheet h2{font-size:34px;margin:6px 0}
 .close{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#181818;color:#fff;font-size:20px}
 @media(max-width:760px){.nav nav{display:none}.searchbox{width:130px}.hero{min-height:82vh}.age{display:none}.card{flex-basis:68vw}.card.wide{flex-basis:86vw}}
+
+/* classic public-domain films */
+.classic-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.classic-filters button{background:#2b2b2b;color:#fff;border:1px solid #666;border-radius:20px;padding:8px 16px;font-weight:700}
+.classic-filters button.on{background:#f5c518;color:#000;border-color:#f5c518}
+.classic-tile{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#241a02,#4a3803 55%,#141414);text-align:center;padding:14px}
+.classic-tile .yr{font-size:40px;font-weight:900;color:#f5c518;line-height:1}
+.classic-tile .tt{font-size:17px;font-weight:800;line-height:1.3}
+.watchbtn{display:inline-block;background:#fff;color:#000;border:0;border-radius:6px;padding:10px 20px;font-weight:800;margin-top:12px}
+.srcbtn{display:inline-block;color:#54b9c5;font-weight:700;margin:12px 0 0 12px}
+#classic-player{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:18px}
+#classic-player.open{display:flex}
+#classic-player .box{width:min(960px,100%)}
+#classic-player iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
+#classic-player h3{margin:0 0 10px}
 </style></head><body>
 
 <header class="nav" id="nav">
 <a class="logo" href="#">★ STARS <span>FILMS</span></a>
-<nav><a href="#">Home</a><a href="#featured">Films</a><a href="#rows">Series</a><a href="#kids">Kids</a><a href="#mylist">My List</a><a href="#register">Register</a></nav>
+<nav><a href="#">Home</a><a href="#featured">Films</a><a href="#classic">Classic Films</a><a href="#rows">Series</a><a href="#kids">Kids</a><a href="#mylist">My List</a><a href="#register">Register</a></nav>
 <div class="sp"></div>
 <input class="searchbox" id="q" placeholder="🔍 Search" oninput="searchAll()">
 <a class="avatar" href="#register" title="Register">⭐</a>
@@ -110,9 +125,78 @@ footer{padding:34px 4vw 50px;color:#999;border-top:1px solid #2b2b2b}footer a{co
 <section class="section" id="search-sec" style="display:none"><div class="panel">
 <h2>Search results</h2><div class="grid" id="search-grid"></div><p id="search-count"></p></div></section>
 
+
+<section class="section" id="classic"><div class="panel">
+<h2>🎬 Classic Films — Old to New (1902–2019)</h2>
+<p class="desc" style="font-size:16px">20 Arabic, English, silent and no-dialogue films you can watch online here, free and legal only: public domain classics and Creative Commons open movies, streamed from the Internet Archive. Sorted old to new. Every card shows the language and the license, with a source link to check the rights on the item page. Arabic feature classics are mostly still in copyright, so they are not copied here; the Arabic film below is a public-domain Arabic-narration film, and the silent and no-dialogue films need no language at all.</p>
+<div class="classic-filters">
+<button class="on" onclick="classicFilter('all',this)">All 20</button>
+<button onclick="classicFilter('Arabic',this)">Arabic</button>
+<button onclick="classicFilter('English',this)">English</button>
+<button onclick="classicFilter('Silent',this)">Silent / No dialogue</button>
+<button onclick="classicSort(this)">Sort: Old → New</button>
+</div>
+<div class="grid" id="classic-grid"></div>
+<p style="color:#aaa;font-size:13px">Public domain status can differ by country, and a newer music track or restoration can carry its own rights. Check the source item page before reusing a film. Older-viewer titles are marked on their cards.</p>
+</div></section>
+<div id="classic-player" role="dialog" aria-label="Film player"><div class="box">
+<h3 id="classic-player-title"></h3>
+<iframe id="classic-frame" title="Classic film player" allowfullscreen allow="autoplay; fullscreen"></iframe>
+<div class="btns"><button class="more" onclick="closeClassic()">✕ Close</button><a class="more" id="classic-src" target="_blank" rel="noopener">Source &amp; rights</a></div>
+</div></div>
+<script>
+const CLASSIC=[
+{t:"A Trip to the Moon",y:1902,lang:"Silent",lic:"Public Domain",id:"le-voyage-dans-la-lune-1902-georges-melies",d:"Astronomers are fired to the Moon from a giant cannon in the first science-fiction film."},
+{t:"The Great Train Robbery",y:1903,lang:"Silent",lic:"Public Domain",id:"TheGreatTrainRobbery1903_201307",d:"Outlaws hold up a train and a posse rides after them. Older kids and up."},
+{t:"The Immigrant",y:1917,lang:"Silent",lic:"Public Domain",id:"the-immigrant-1917_202304",d:"Charlie Chaplin crosses the ocean to America and tries to pay for a meal with a lost coin."},
+{t:"Nosferatu",y:1922,lang:"Silent",lic:"Public Domain",id:"Nosferatu1922",d:"A vampire travels by ship to a port town and brings sickness with him. Older viewers."},
+{t:"Safety Last!",y:1923,lang:"Silent",lic:"Public Domain",id:"safety-last-1923-by-fred-c.-newmeyer-and-sam-taylor",d:"Harold Lloyd climbs the outside of a tall building to win a prize."},
+{t:"Sherlock Jr.",y:1924,lang:"Silent",lic:"Public Domain",id:"sherlock-jr.-1924-by-buster-keaton",d:"A projectionist who wants to be a detective dreams his way into the film he is showing."},
+{t:"The Gold Rush",y:1925,lang:"Silent",lic:"Public Domain",id:"the-gold-rush-film-1925",d:"Chaplin plays a prospector in the Klondike facing snow, hunger and a cabin on a cliff edge."},
+{t:"The General",y:1926,lang:"Silent",lic:"Public Domain",id:"TheGeneral1926",d:"Buster Keaton chases his stolen locomotive across Civil War lines."},
+{t:"Metropolis",y:1927,lang:"Silent",lic:"Public Domain",id:"Metropolis1927EnglishVersion",d:"A future city is split between workers underground and owners above. English intertitles."},
+{t:"Steamboat Bill, Jr.",y:1928,lang:"Silent",lic:"Public Domain",id:"steamboat-bill-jr.-1928-by-buster-keaton",d:"A college student joins his father's river steamboat just before a storm hits the town."},
+{t:"His Girl Friday",y:1940,lang:"English",lic:"Public Domain",id:"his-girl-friday-1940-by-howard-hawks",d:"Fast-talking newspaper comedy: an editor keeps his former wife on one last story."},
+{t:"Coca-Cola Bottling Plant, Arabia",y:1950,lang:"Arabic",lic:"Public Domain",id:"coca_cola_arabic",d:"Arabic-narration film from Egypt: how bottles were made and filled, and daily life around the plant. Prelinger Archives."},
+{t:"Charade",y:1963,lang:"English",lic:"Public Domain",id:"charade_202604",d:"Paris mystery: a widow is followed by men hunting money her husband stole."},
+{t:"Night of the Living Dead",y:1968,lang:"English",lic:"Public Domain",id:"Night_Of_The_Living_Dead_raw_HD_WS",d:"Strangers hide in a farmhouse while the dead walk outside. Older viewers."},
+{t:"The Eagle Has Landed: Apollo 11",y:1969,lang:"English",lic:"CC0 / NASA",id:"gov.archives.arc.45017",d:"NASA film of the first Moon landing mission, launch to splashdown."},
+{t:"Elephants Dream",y:2006,lang:"English",lic:"CC BY 2.5",id:"ElephantsDream",d:"Blender open movie: two characters walk through a large, strange machine. Credit: Blender Foundation."},
+{t:"Big Buck Bunny",y:2008,lang:"Silent",lic:"CC BY 3.0",id:"BigBuckBunny_124",d:"No dialogue: a giant rabbit gets back at three forest bullies. Credit: Blender Foundation."},
+{t:"Sintel",y:2010,lang:"English",lic:"CC BY 3.0",id:"Sintel",d:"A young traveler searches for the baby dragon she once cared for. Credit: Blender Foundation."},
+{t:"Tears of Steel",y:2012,lang:"English",lic:"CC BY 3.0",id:"Tears-of-Steel",d:"Scientists in Amsterdam try to stop a robot attack. Credit: Blender Foundation."},
+{t:"Spring",y:2019,lang:"Silent",lic:"CC BY 4.0",id:"springopenmovie",d:"No dialogue: a shepherd girl and her dog face mountain spirits. Credit: Blender Studio."}
+];
+let classicLang='all',classicAsc=true;
+function renderClassic(){
+ const items=CLASSIC.filter(c=>classicLang==='all'||c.lang===classicLang)
+  .slice().sort((a,b)=>classicAsc?a.y-b.y:b.y-a.y);
+ document.getElementById('classic-grid').innerHTML=items.map(c=>
+ `<article class="card"><div class="classic-tile"><div class="yr">${c.y}</div><div class="tt">${c.t}</div></div>
+ <div class="info"><h3>${c.t} (${c.y})</h3><p class="desc">${c.d}</p>
+ <div class="tags"><span class="tag gold">${c.lang}</span><span class="tag green">${c.lic}</span><span class="tag">Watch online</span></div>
+ <button class="watchbtn" onclick="playClassic('${c.id}','${c.t.replace(/'/g,'')} (${c.y})')">▶ Watch</button>
+ <a class="srcbtn" href="https://archive.org/details/${c.id}" target="_blank" rel="noopener">Source &amp; rights</a>
+ </div></article>`).join('');
+}
+function classicFilter(lang,btn){classicLang=lang;
+ btn.parentElement.querySelectorAll('button').forEach(b=>{if(!b.textContent.startsWith('Sort'))b.classList.remove('on')});
+ btn.classList.add('on');renderClassic();}
+function classicSort(btn){classicAsc=!classicAsc;btn.textContent='Sort: '+(classicAsc?'Old → New':'New → Old');renderClassic();}
+function playClassic(id,title){
+ document.getElementById('classic-player-title').textContent=title;
+ document.getElementById('classic-frame').src='https://archive.org/embed/'+id+'?autoplay=1';
+ document.getElementById('classic-src').href='https://archive.org/details/'+id;
+ document.getElementById('classic-player').classList.add('open');document.body.style.overflow='hidden';}
+function closeClassic(){
+ document.getElementById('classic-frame').src='';
+ document.getElementById('classic-player').classList.remove('open');document.body.style.overflow='';}
+renderClassic();
+</script>
+
 <section class="section"><div class="panel">
 <h2>🎞️ Film Catalog — 173 films &amp; stories</h2>
-<p class="desc" style="font-size:16px">17 films are scheduled or published with a YouTube link, and 156 are ready for the daily uploads. Films and stories only. The goal is <b>1,000 films</b>. Posters are shots taken from the videos. Browse the rows above, or search from the top of the page.</p>
+<p class="desc" style="font-size:16px">17 films are scheduled or published with a YouTube link, and 156 are ready for the daily uploads. Films and stories only. The goal is <b>1,000 films</b>. Posters are shots taken from the videos. Plus 20 classic public-domain and Creative Commons films (1902–2019) to watch online above. Browse the rows above, or search from the top of the page.</p>
 <button class="play" onclick="share('Stars Films')">📣 Share this site</button>
 </div></section>
 
