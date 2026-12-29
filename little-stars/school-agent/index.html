@@ -35,6 +35,29 @@ label{display:block;font-weight:800;margin:12px 0 5px}input,select,textarea{widt
 .note{font-size:13.5px;color:#7a4a8b;line-height:1.8}.hidden{display:none}
 footer{background:#2b123f;color:#ffd166;text-align:center;padding:22px;margin-top:26px;line-height:1.9}
 footer a{color:#fff}
+</style><style>
+/* Hotmail light style 2026-12-29: white/blue clean, no dark */
+:root{--hm-blue:#0f6cbd;--hm-blue-d:#115ea3;--hm-bg:#f5f5f5;--hm-text:#242424;--hm-muted:#605e5c;--hm-border:#e1dfdd;--hm-hover:#eff6fc}
+html{background:var(--hm-bg)!important}
+body{background:var(--hm-bg)!important;color:var(--hm-text)!important;font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+header,nav,.top,.topbar,.navbar,.site-header,.header{background:var(--hm-blue)!important;color:#fff!important;background-image:none!important;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+header a,nav a,.top a,.topbar a,.navbar a,.site-header a,.header a{color:#fff!important}
+header h1,header h2,header p,nav h1,.top h1,.topbar h1,.hero h1{color:inherit}
+main,section,article,.wrap,.container{background-color:transparent}
+.card,.panel,.box,.tile,.product,.item,.plan,.feature,.service,.post,article,aside,.sidebar,.sidepanel{background-color:#fff!important;color:var(--hm-text)!important;border:1px solid var(--hm-border)!important;border-radius:8px;box-shadow:0 1.6px 3.6px rgba(0,0,0,.08)}
+h1,h2,h3,h4{color:#201f1e}
+p,li,td,th,label,span,div{border-color:var(--hm-border)}
+a{color:var(--hm-blue)}
+a:hover{color:var(--hm-blue-d);text-decoration:underline}
+button,.btn,.button,input[type=submit]{background:var(--hm-blue)!important;color:#fff!important;border:1px solid var(--hm-blue)!important;border-radius:4px!important;font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+button:hover,.btn:hover,.button:hover{background:var(--hm-blue-d)!important}
+input,select,textarea{background:#fff!important;color:var(--hm-text)!important;border:1px solid #8a8886!important;border-radius:4px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hm-blue);outline-offset:0}
+table{background:#fff!important;color:var(--hm-text)!important}
+th{background:var(--hm-hover)!important;color:#201f1e!important}
+footer,.footer{background:#fff!important;color:var(--hm-muted)!important;border-top:1px solid var(--hm-border);background-image:none!important}
+footer a,.footer a{color:var(--hm-blue)!important}
+::selection{background:#c7e0f4}
 </style></head><body>
 <header><span class="badge">🎒 School Agent · وكيل المدرسة · 6–12+</span>
 <h1>تعلّم خطوة بخطوة<br><span dir="ltr">Learn Step by Step</span></h1>
@@ -98,9 +121,9 @@ footer a{color:#fff}
 
 <h2>📚 كتب وألعاب مختارة · Featured Books &amp; Games</h2>
 <div class="cards" id="cards"></div>
-<p class="note">مساعد تعليمي يعمل بقواعد داخل المتصفح، ليس شخصًا ولا بديلًا عن المعلم. A rules-based browser helper, not a person and not a teacher replacement. جرّب أيضًا: <a href="https://infohvac2005-blip.github.io/agent/">وكيل هورايزون Horizon Agent</a> · <a href="../platform.html">منصة النجوم الصغار Little Stars Platform</a> · <a href="../games-new/">ألعاب مجانية Free Games</a> · <a href="../custom-book.html">كتاب مخصص Custom Book</a></p>
+<p class="note">مساعد تعليمي يعمل بقواعد داخل المتصفح، ليس شخصًا ولا بديلًا عن المعلم. A rules-based browser helper, not a person and not a teacher replacement. جرّب أيضًا: <a href="https://infohvac2005-blip.github.io/agent/">AI for Videos</a> · <a href="../platform.html">منصة النجوم الصغار Little Stars Platform</a> · <a href="../games-new/">ألعاب مجانية Free Games</a> · <a href="../custom-book.html">كتاب مخصص Custom Book</a></p>
 </main>
-<footer>Little Stars · النجوم الصغار<br><a href="../platform.html">Platform</a> · <a href="../books.html">Books</a> · <a href="../coloring-books.html">Coloring</a> · <a href="https://infohvac2005-blip.github.io/agent/">Horizon Agent</a></footer>
+<footer>Little Stars · النجوم الصغار<br><a href="../platform.html">Platform</a> · <a href="../books.html">Books</a> · <a href="../coloring-books.html">Coloring</a> · <a href="https://infohvac2005-blip.github.io/agent/">AI for Videos</a></footer>
 <script>
 const $=id=>document.getElementById(id),out=$('out');
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.job').forEach(j=>j.classList.add('hidden'));$('job-'+b.dataset.m).classList.remove('hidden')});
