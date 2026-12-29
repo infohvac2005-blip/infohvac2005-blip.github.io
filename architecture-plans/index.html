@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture Plans 2D to 3D | مخططات معمارية</title>
+<meta name="description" content="Convert architecture plans 2D to 3D. First small plan under 100 sqm free, then paid plans. Lighting, interior and exterior design.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f5ef;color:#1c2523}
+header{background:#fff;border-bottom:3px solid #c9a227;padding:18px}h1{margin:0;font-size:30px}.sub{color:#5a6b66}
+main{max-width:1180px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e3ddd0;border-radius:16px;padding:16px;box-shadow:0 4px 18px #0001}
+canvas{width:100%;background:#fffdf7;border:1px solid #ddd;border-radius:12px;touch-action:none}
+button,select,input{padding:10px 12px;border-radius:10px;border:1px solid #ccc;margin:4px;background:#fff}
+button{background:#176b5d;color:#fff;border:0;cursor:pointer}button.gold{background:#c9a227;color:#111}button.light{background:#eef3f1;color:#176b5d}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.plan{border:2px solid #e3ddd0;border-radius:14px;padding:14px}.plan b{font-size:24px}
+.free{background:#e8f6f0;border-color:#176b5d}.badge{display:inline-block;background:#c9a227;padding:4px 10px;border-radius:99px;font-weight:bold}
+a.btn{display:inline-block;background:#25d366;color:#fff;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
+.small{font-size:13px;color:#667}.room{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px}
+</style></head><body>
+<header><h1>🏛️ Architecture Plans 2D → 3D</h1><div class="sub">مخططات معمارية • Lighting • Interior • Exterior • For everyone</div>
+<span class="badge">🎁 First plan FREE under 100 m²</span></header>
+<main>
+<section class="grid">
+<div class="card"><h2>1) Draw / Upload 2D Plan</h2>
+<p>Drag on grid to draw a room. Or choose preset / upload plan image as reference.</p>
+<select id="preset"><option value="apartment">Apartment 90 m²</option><option value="villa">Villa 180 m²</option><option value="office">Office 120 m²</option><option value="cafe">Café 80 m²</option></select>
+<button onclick="loadPreset()">Load preset</button>
+<input type="file" accept="image/*" onchange="uploadPlan(event)">
+<canvas id="plan" width="520" height="420"></canvas>
+<div><input id="roomName" value="Living" size="10"><select id="roomType"><option>Living</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option><option>Majlis</option><option>Office</option><option>Garden</option></select>
+<button class="light" onclick="undo()">Undo</button><button class="light" onclick="clearRooms()">Clear</button></div>
+<div id="rooms"></div><h3>Total area: <span id="area">0</span> m²</h3><p id="freeMsg"></p>
+<button class="gold" onclick="convert3D()">Convert 2D → 3D</button>
+<button onclick="exportPNG()">Export PNG</button><button onclick="exportJSON()">Export Plan JSON</button>
+</div>
+<div class="card"><h2>2) 3D Preview</h2>
+<label>Style <select id="style" onchange="draw3D()"><option>Modern</option><option>Classic</option><option>Islamic</option><option>Minimal</option></select></label>
+<label>Lighting <select id="light" onchange="draw3D()"><option>Day</option><option>Golden Hour</option><option>Night Lights</option></select></label>
+<label>View <select id="view" onchange="draw3D()"><option>Exterior</option><option>Interior</option><option>Top 3D</option></select></label>
+<canvas id="view3d" width="520" height="420"></canvas>
+<p>✅ Walls, windows, doors, roof, garden, lighting points, interior colors.</p>
+<p class="small">Preliminary concept design. Final engineering drawings after survey, approved dimensions and local code review.</p>
+</div></section>
+
+<section class="card"><h2>All Architecture Plans</h2>
+<p>Villa • Apartment • Office • Café • Shop • School • Clinic • Mosque • Warehouse • Interior Design • Exterior Facade • Lighting Plan • Landscape</p></section>
+
+<section class="card"><h2>Price Plans</h2><div class="price">
+<div class="plan free"><h3>🎁 Free Small Plan</h3><b>0 SAR</b><p>1 plan only<br>Under 100 m²<br>2D → 3D preview<br>Basic lighting</p><a class="btn" href="https://wa.me/966535579502?text=Free%20architecture%20plan%20under%20100sqm">Start Free</a></div>
+<div class="plan"><h3>Basic Plan</h3><b>199 SAR</b><p>Up to 150 m²<br>2D + 3D exterior<br>1 revision</p><a class="btn" href="https://wa.me/966535579502?text=Architecture%20Basic%20Plan%20199%20SAR">Order WhatsApp</a></div>
+<div class="plan"><h3>Interior + Exterior</h3><b>499 SAR</b><p>Up to 300 m²<br>Interior + facade + lighting<br>2 revisions</p><a class="btn" href="https://wa.me/966535579502?text=Architecture%20Interior%20Exterior%20499%20SAR">Order WhatsApp</a></div>
+<div class="plan"><h3>Full Project</h3><b>999+ SAR</b><p>Villa / building / commercial<br>Plans + 3D + lighting<br>BOQ estimate</p><a class="btn" href="https://wa.me/966535579502?text=Architecture%20Full%20Project%20999%20SAR">Order WhatsApp</a></div>
+</div><p class="small">Online PayPal checkout opening soon — order on WhatsApp now, payment confirmed with your order.</p></section>
+</main>
+<script>
+let rooms=[],drag=null,refImg=null;
+const pc=document.getElementById('plan'),px=pc.getContext('2d'),vc=document.getElementById('view3d'),vx=vc.getContext('2d');
+const colors={Living:'#f2d492',Bedroom:'#bfe3d0',Kitchen:'#f6c6a5',Bathroom:'#bcd9ea',Majlis:'#e6d3f2',Office:'#d9e2c0',Garden:'#a8d5a2'};
+function presetRooms(n){return {
+apartment:[['Living',40,40,220,150],['Kitchen',270,40,140,110],['Bedroom',40,200,180,140],['Bathroom',230,200,110,100],['Majlis',350,160,130,180]],
+villa:[['Majlis',30,30,200,150],['Living',240,30,240,170],['Kitchen',30,190,170,130],['Bedroom',210,210,170,140],['Bedroom',390,210,110,140],['Garden',30,330,470,70]],
+office:[['Office',40,40,260,180],['Office',310,40,170,140],['Kitchen',310,190,170,100],['Bathroom',40,230,140,110]],
+cafe:[['Living',40,40,300,220],['Kitchen',350,40,130,150],['Bathroom',350,200,130,110],['Garden',40,270,300,110]]}[n].map(r=>({name:r[0],type:r[0],x:r[1],y:r[2],w:r[3],h:r[4]}))}
+function loadPreset(){rooms=presetRooms(document.getElementById('preset').value);drawPlan();draw3D()}
+function area(){return Math.round(rooms.reduce((s,r)=>s+r.w*r.h,0)/900)}
+function drawPlan(){px.clearRect(0,0,520,420);if(refImg)px.drawImage(refImg,0,0,520,420);
+px.strokeStyle='#e7e0cf';for(let i=0;i<520;i+=26){px.beginPath();px.moveTo(i,0);px.lineTo(i,420);px.stroke()}for(let i=0;i<420;i+=26){px.beginPath();px.moveTo(0,i);px.lineTo(520,i);px.stroke()}
+rooms.forEach(r=>{px.fillStyle=colors[r.type]||'#eee';px.fillRect(r.x,r.y,r.w,r.h);px.strokeStyle='#333';px.lineWidth=3;px.strokeRect(r.x,r.y,r.w,r.h);px.fillStyle='#111';px.font='bold 14px Arial';px.fillText(r.name,r.x+8,r.y+22);px.font='12px Arial';px.fillText(Math.round(r.w*r.h/900)+' m²',r.x+8,r.y+40)});
+document.getElementById('area').textContent=area();
+let used=localStorage.getItem('arch_free_used');
+document.getElementById('freeMsg').textContent=area()<100&&!used?'🎁 This plan can be your FREE first plan.':'Paid plan applies (over 100 m² or free plan used).';
+document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room"><span>${r.name}</span><span>${Math.round(r.w*r.h/900)} m²</span></div>`).join('')}
+function pos(e){let b=pc.getBoundingClientRect();return{x:(e.clientX-b.left)*520/b.width,y:(e.clientY-b.top)*420/b.height}}
+pc.onpointerdown=e=>drag=pos(e);pc.onpointerup=e=>{if(!drag)return;let p=pos(e),w=Math.abs(p.x-drag.x),h=Math.abs(p.y-drag.y);if(w>25&&h>25)rooms.push({name:document.getElementById('roomName').value,type:document.getElementById('roomType').value,x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w,h});drag=null;drawPlan();draw3D()};
+function undo(){rooms.pop();drawPlan();draw3D()}function clearRooms(){rooms=[];drawPlan();draw3D()}
+function uploadPlan(e){let f=e.target.files[0];if(!f)return;let i=new Image();i.onload=()=>{refImg=i;drawPlan()};i.src=URL.createObjectURL(f)}
+function convert3D(){if(area()<100&&!localStorage.getItem('arch_free_used')){localStorage.setItem('arch_free_used','1');alert('Free first plan used ✅ 3D preview ready.')}draw3D()}
+function iso(x,y,z){return[260+(x-y)*0.62,90+(x+y)*0.31-z]}
+function poly(p,c){vx.fillStyle=c;vx.beginPath();vx.moveTo(p[0][0],p[0][1]);p.slice(1).forEach(q=>vx.lineTo(q[0],q[1]));vx.closePath();vx.fill();vx.strokeStyle='#0003';vx.stroke()}
+function draw3D(){let night=document.getElementById('light').value=='Night Lights',gold=document.getElementById('light').value=='Golden Hour';
+vx.fillStyle=night?'#17233d':gold?'#ffe3b3':'#dff2f7';vx.fillRect(0,0,520,420);
+vx.fillStyle=night?'#24402e':'#9ccc8f';vx.fillRect(0,330,520,90);
+let sorted=[...rooms].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+sorted.forEach(r=>{let x=r.x/2.2,y=r.y/2.2,w=r.w/2.2,h=r.h/2.2,z=r.type=='Garden'?4:62;
+let a=iso(x,y,0),b=iso(x+w,y,0),c=iso(x+w,y+h,0),d=iso(x,y+h,0),a2=iso(x,y,z),b2=iso(x+w,y,z),c2=iso(x+w,y+h,z),d2=iso(x,y+h,z);
+poly([d,c,c2,d2],night?'#8a6d4b':'#e8dcc8');poly([b,c,c2,b2],night?'#6f563d':'#d8c8ae');poly([a2,b2,c2,d2],colors[r.type]||'#eee');
+vx.fillStyle=night?'#ffd76a':'#7ec8e3';let win=iso(x+w*0.3,y+h,z*0.55);vx.fillRect(win[0],win[1],22,16);
+vx.fillStyle=night?'#fff':'#111';vx.font='bold 11px Arial';let t=iso(x+w/2,y+h/2,z+6);vx.fillText(r.name,t[0]-18,t[1])});
+vx.fillStyle=night?'#ffd76a':'#f7b733';vx.beginPath();vx.arc(455,55,night?18:28,0,7);vx.fill();
+vx.fillStyle=night?'#fff':'#111';vx.font='bold 16px Arial';vx.fillText(document.getElementById('view').value+' • '+document.getElementById('style').value+' • '+document.getElementById('light').value,18,28)}
+function download(c,n){let a=document.createElement('a');a.href=c.toDataURL();a.download=n;a.click()}
+function exportPNG(){download(vc,'architecture-3d.png')}
+function exportJSON(){let b=new Blob([JSON.stringify({area:area(),rooms},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='architecture-plan.json';a.click()}
+loadPreset();
+</script></body></html>
