@@ -88,6 +88,11 @@ footer{padding:26px 4vw;color:#6e6e73;text-align:center;font-size:14px;backgroun
 <section id="free-library" style="max-width:1400px;margin:auto;padding:10px 4vw 30px">
 <h2 style="font-size:28px;margin:18px 0 6px">📚 78,017 Free Public-Domain Books</h2>
 <p class="meta" id="pdstats">Loading catalog…</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<button class="btn" onclick="pdSpecial('war')">⚔️ War Books — World</button>
+<button class="btn alt" onclick="pdSpecial('japanwar')">🇯🇵 Japan &amp; War</button>
+<button class="btn alt" onclick="pdSpecial('japan')">🇯🇵 Japan — All Books</button>
+<button class="btn alt" onclick="pdSpecial('')">All Books</button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
 <input id="pdq" placeholder="Search 78,017 books by title or author…" oninput="pdPage=1;pdRender()" style="flex:2;min-width:220px;padding:13px;border:2px solid #0f6cbd;border-radius:8px;font-size:16px">
 <select id="pdcat" onchange="pdPage=1;pdRender()" style="flex:1;min-width:180px;padding:13px;border:1.5px solid #0f6cbd;border-radius:8px;font-size:15px;background:#fff"></select>
@@ -102,7 +107,10 @@ footer{padding:26px 4vw;color:#6e6e73;text-align:center;font-size:14px;backgroun
 <p class="meta">Free books are public domain in the USA, catalog and downloads provided by <a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a>. Covers shown from Project Gutenberg. Check your local copyright rules before reuse outside the USA.</p>
 </section>
 <script>
-let PD=null,pdPage=1;const PD_PER=48;
+let PD=null,pdPage=1,pdMode='';
+const PD_WAR=/\b(war|wars|warfare|military|battle|battles|army|navy|naval|soldier|soldiers|campaign|campaigns|siege|artillery|cavalry|infantry|regiment|fortress|samurai|bushido|shogun)\b/i;
+const PD_JAPAN=/\b(japan|japanese|samurai|bushido|shogun|daimyo|tokyo|edo|kyoto|osaka|nippon|mikado)\b/i;
+function pdSpecial(m){pdMode=m;pdPage=1;document.getElementById('pdq').value='';document.getElementById('pdcat').value='-1';pdRender();document.getElementById('free-library').scrollIntoView()}const PD_PER=48;
 const LANG={en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',nl:'Dutch',pt:'Portuguese',fi:'Finnish',zh:'Chinese',la:'Latin',el:'Greek',sv:'Swedish',tl:'Tagalog',ar:'Arabic',ru:'Russian',ja:'Japanese'};
 function pdEsc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 Promise.all(['catalog.json','catalog-2.json','catalog-3.json'].map(u=>fetch(u).then(r=>r.json()))).then(parts=>{const d=parts[0];d.books=parts.flatMap(p=>p.books);PD=d;
@@ -115,7 +123,7 @@ Promise.all(['catalog.json','catalog-2.json','catalog-3.json'].map(u=>fetch(u).t
 }).catch(()=>{document.getElementById('pdstats').textContent='Catalog could not load. Please refresh.'});
 function pdFiltered(){const q=document.getElementById('pdq').value.toLowerCase().trim();
  const c=+document.getElementById('pdcat').value;
- let list=PD.books.filter(b=>(c<0||b[3]==c)&&(!q||(b[1]+' '+b[2]).toLowerCase().includes(q)));
+ let list=PD.books.filter(b=>(c<0||b[3]==c)&&(!q||(b[1]+' '+b[2]).toLowerCase().includes(q))&&(!pdMode||(pdMode=='war'?(b[3]==36||PD_WAR.test(b[1])):pdMode=='japan'?(b[4]=='ja'||PD_JAPAN.test(b[1]+' '+b[2])):(PD_JAPAN.test(b[1]+' '+b[2])&&(b[3]==36||PD_WAR.test(b[1]))))));
  const s=document.getElementById('pdsort').value;
  if(s=='title')list=[...list].sort((a,b)=>a[1].localeCompare(b[1]));
  if(s=='author')list=[...list].sort((a,b)=>a[2].localeCompare(b[2]));
