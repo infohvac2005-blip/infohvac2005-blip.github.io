@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stars Library — Books, Popular, Categories</title>
+<title>Stars Library — 30,000 Free Books, Popular, Categories</title>
 <meta name="description" content="Stars Library: popular books, categories, ratings and book details. Original books, public-domain classics and free guides. Arabic and English.">
 <link rel="canonical" href="https://infohvac2005-blip.github.io/library/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
@@ -60,7 +60,7 @@ footer{padding:26px 4vw;color:#6e6e73;text-align:center;font-size:14px;backgroun
 </style></head><body>
 <header class="top"><a class="logo" href="#"><b>★</b> Stars <span>Library</span></a>
 <div class="search"><input id="q" placeholder="Search books, authors, categories…" oninput="render()"><button onclick="render()">Search</button></div>
-<nav><a href="#popular">Popular</a><a href="#catalog">Catalog</a><a href="#mybooks" onclick="showMy()">♥ My Books</a><a href="#register">Register</a></nav></header>
+<nav><a href="#free-library">30,000 Free Books</a><a href="#popular">Popular</a><a href="#catalog">Catalog</a><a href="#mybooks" onclick="showMy()">♥ My Books</a><a href="#register">Register</a></nav></header>
 <div class="sub" id="subnav"></div>
 <section class="hero"><h1>Popular Books &amp; New Releases</h1>
 <p>Browse our original books, world classics in the public domain, and free guides — with categories, ratings and full book details. Arabic + English.</p></section>
@@ -83,6 +83,58 @@ footer{padding:26px 4vw;color:#6e6e73;text-align:center;font-size:14px;backgroun
 <span id="chips"></span></div>
 <div class="grid" id="grid"></div><p id="none" class="author" style="display:none">No books found. Try another search or category.</p></section>
 </main></div>
+
+<style>#free-library .meta{font-size:13px;color:#605e5c;line-height:1.55}</style>
+<section id="free-library" style="max-width:1400px;margin:auto;padding:10px 4vw 30px">
+<h2 style="font-size:28px;margin:18px 0 6px">📚 30,000 Free Public-Domain Books</h2>
+<p class="meta" id="pdstats">Loading catalog…</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+<input id="pdq" placeholder="Search 30,000 books by title or author…" oninput="pdPage=1;pdRender()" style="flex:2;min-width:220px;padding:13px;border:2px solid #0f6cbd;border-radius:8px;font-size:16px">
+<select id="pdcat" onchange="pdPage=1;pdRender()" style="flex:1;min-width:180px;padding:13px;border:1.5px solid #0f6cbd;border-radius:8px;font-size:15px;background:#fff"></select>
+<select id="pdsort" onchange="pdPage=1;pdRender()" style="padding:13px;border:1.5px solid #0f6cbd;border-radius:8px;font-size:15px;background:#fff">
+<option value="pop">Most downloaded</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option></select>
+</div>
+<div class="grid" id="pdgrid"></div>
+<p id="pdnone" class="meta" style="display:none">No books found. Try another search or category.</p>
+<div style="display:flex;gap:12px;align-items:center;justify-content:center;margin:22px 0">
+<button class="btn alt" onclick="pdGo(-1)">← Previous</button><span id="pdinfo" class="meta"></span>
+<button class="btn alt" onclick="pdGo(1)">Next →</button></div>
+<p class="meta">Free books are public domain in the USA, catalog and downloads provided by <a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a>. Covers shown from Project Gutenberg. Check your local copyright rules before reuse outside the USA.</p>
+</section>
+<script>
+let PD=null,pdPage=1;const PD_PER=48;
+const LANG={en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',nl:'Dutch',pt:'Portuguese',fi:'Finnish',zh:'Chinese',la:'Latin',el:'Greek',sv:'Swedish',tl:'Tagalog',ar:'Arabic',ru:'Russian',ja:'Japanese'};
+function pdEsc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fetch('catalog.json').then(r=>r.json()).then(d=>{PD=d;
+ const counts={};d.books.forEach(b=>counts[b[3]]=(counts[b[3]]||0)+1);
+ const order=d.cats.map((c,i)=>[c,i,counts[i]||0]).sort((a,b)=>b[2]-a[2]);
+ document.getElementById('pdcat').innerHTML='<option value="-1">All categories ('+d.count.toLocaleString()+')</option>'+
+  order.map(o=>`<option value="${o[1]}">${pdEsc(o[0])} (${o[2].toLocaleString()})</option>`).join('');
+ document.getElementById('pdstats').textContent=d.count.toLocaleString()+' free public-domain books · '+d.cats.length+' categories · all fields, around the world · free EPUB download';
+ pdRender();
+}).catch(()=>{document.getElementById('pdstats').textContent='Catalog could not load. Please refresh.'});
+function pdFiltered(){const q=document.getElementById('pdq').value.toLowerCase().trim();
+ const c=+document.getElementById('pdcat').value;
+ let list=PD.books.filter(b=>(c<0||b[3]==c)&&(!q||(b[1]+' '+b[2]).toLowerCase().includes(q)));
+ const s=document.getElementById('pdsort').value;
+ if(s=='title')list=[...list].sort((a,b)=>a[1].localeCompare(b[1]));
+ if(s=='author')list=[...list].sort((a,b)=>a[2].localeCompare(b[2]));
+ return list}
+function pdGo(d){pdPage+=d;pdRender();document.getElementById('free-library').scrollIntoView()}
+function pdRender(){if(!PD)return;const list=pdFiltered();
+ const pages=Math.max(1,Math.ceil(list.length/PD_PER));pdPage=Math.min(Math.max(1,pdPage),pages);
+ const slice=list.slice((pdPage-1)*PD_PER,pdPage*PD_PER);
+ document.getElementById('pdnone').style.display=list.length?'none':'block';
+ document.getElementById('pdinfo').textContent='Page '+pdPage.toLocaleString()+' of '+pages.toLocaleString()+' · '+list.length.toLocaleString()+' books';
+ document.getElementById('pdgrid').innerHTML=slice.map(b=>`<div class="card">
+ <a href="https://www.gutenberg.org/ebooks/${b[0]}" target="_blank" rel="noopener">
+ <img loading="lazy" src="https://www.gutenberg.org/cache/epub/${b[0]}/pg${b[0]}.cover.medium.jpg" alt="${pdEsc(b[1])}" onerror="this.style.display='none'"></a>
+ <div class="b"><h4>${pdEsc(b[1])}</h4><div class="meta">${pdEsc(b[2])}<br>${pdEsc(PD.cats[b[3]])}<br>${LANG[b[4]]||b[4]} · ${b[5].toLocaleString()} downloads</div>
+ <div class="price">Free</div>
+ <a class="btn" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}.epub3.images" target="_blank" rel="noopener">Download EPUB</a>
+ <a class="btn alt" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}" target="_blank" rel="noopener">Read</a>
+ </div></div>`).join('')}
+</script>
 <section class="reg" id="register"><h2>Register Free</h2><p class="author">Save your name, ratings and My Books on your device.</p>
 <div id="regform"><input id="rn" placeholder="Your name"><input id="re" type="email" placeholder="Email">
 <select id="rr"><option>Reader</option><option>Parent</option><option>Student</option><option>Teacher</option><option>Business</option></select>
@@ -105,8 +157,8 @@ function starStr(i){const r=ratings[BOOKS[i].t]||0;return '★★★★★'.slic
 function card(b){const i=BOOKS.indexOf(b);const r=ratings[b.t];
  return `<div class="card" onclick="openB(${i})">${b.free?'<span class="badge free">FREE</span>':(b.year==2026?'<span class="badge">NEW</span>':'')}
  <button class="heart" onclick="event.stopPropagation();fav(${i},this)">${favs.has(b.t)?'♥':'♡'}</button>
- <img loading="lazy" src="${b.img}" alt="${esc(b.t)}"><div class="b"><h4>${esc(b.t)}</h4>
- <div class="author">${esc(b.author)}</div>
+ <img loading="lazy" src="${b.img}" alt="${pdEsc(b.t)}"><div class="b"><h4>${pdEsc(b.t)}</h4>
+ <div class="author">${pdEsc(b.author)}</div>
  <div><span class="stars">${starStr(i)}</span> <span class="rate-txt">${r?'Your rating '+r+'/5':'Rate it'}</span></div>
  <div class="price${b.free?' free':''}">${b.price}</div></div></div>`}
 function fav(i,el){const t=BOOKS[i].t;favs.has(t)?favs.delete(t):favs.add(t);
@@ -141,9 +193,9 @@ function openB(i){const b=BOOKS[i];const r=ratings[b.t]||0;
  const wa="https://wa.me/966535579502?text="+encodeURIComponent("I want to order the book: "+b.t+" ("+b.price+")");
  const similar=BOOKS.filter(x=>x.c==b.c&&x.t!=b.t).slice(0,8);
  document.getElementById('sheet').innerHTML=`<button class="close" onclick="closeM()">×</button>
- <div class="crumb">Home / ${b.c} / ${esc(b.t)}</div>
- <div class="detail"><img src="${b.img}" alt="${esc(b.t)}"><div>
- <h2>${esc(b.t)}</h2><div class="dmeta">by <b>${esc(b.author)}</b> · ${b.c}</div>
+ <div class="crumb">Home / ${b.c} / ${pdEsc(b.t)}</div>
+ <div class="detail"><img src="${b.img}" alt="${pdEsc(b.t)}"><div>
+ <h2>${pdEsc(b.t)}</h2><div class="dmeta">by <b>${pdEsc(b.author)}</b> · ${b.c}</div>
  <div style="margin:8px 0"><span class="bigstars" id="bs">${[1,2,3,4,5].map(n=>`<span class="${n<=r?'on':''}" onclick="rate(${i},${n})">★</span>`).join('')}</span>
  <span class="rate-txt" id="rt">${r?'Your rating: '+r+' / 5':'Tap a star to rate this book'}</span></div>
  <div class="price${b.free?' free':''}" style="font-size:26px">${b.price}</div>
@@ -159,7 +211,7 @@ function openB(i){const b=BOOKS[i];const r=ratings[b.t]||0;
  <button class="tab" onclick="tab(this,'t-similar')">Similar Books</button></div>
  <div id="t-about"><p>${b.desc}</p><p>Category: ${b.c}. Language: ${b.lang}. Format: ${b.fmt}.</p></div>
  <div id="t-details" style="display:none"><table class="spec">
- <tr><td>Title</td><td>${esc(b.t)}</td></tr><tr><td>Author</td><td>${esc(b.author)}</td></tr>
+ <tr><td>Title</td><td>${pdEsc(b.t)}</td></tr><tr><td>Author</td><td>${pdEsc(b.author)}</td></tr>
  <tr><td>Category</td><td>${b.c}</td></tr><tr><td>Year</td><td>${b.year<0?Math.abs(b.year)+' BC':b.year}</td></tr>
  <tr><td>Format</td><td>${b.fmt}</td></tr><tr><td>Pages / Info</td><td>${b.pages}</td></tr>
  <tr><td>Language</td><td>${b.lang}</td></tr><tr><td>Price</td><td>${b.price}</td></tr>
