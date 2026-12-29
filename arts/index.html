@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7c86">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arts">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>Arts — 152 Million Free Images From Around the World</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%230e7c86%27/%3E%3Ccircle cx=%2735%27 cy=%2735%27 r=%2711%27 fill=%27%23ffd166%27/%3E%3Ccircle cx=%2765%27 cy=%2732%27 r=%2711%27 fill=%27%23ef476f%27/%3E%3Ccircle cx=%2732%27 cy=%2765%27 r=%2711%27 fill=%27%23ffffff%27/%3E%3Ccircle cx=%2766%27 cy=%2766%27 r=%2713%27 fill=%27%23118ab2%27/%3E%3C/svg%3E">
 <meta name="description" content="Search 152 million+ free licensed images — search access to 152 million+ files on Wikimedia Commons, plus Openverse on Wikimedia Commons and Openverse. Discover and save images from around the world: nature, animals, architecture, cities, cars, aircraft, space, ocean and more.">
@@ -32,11 +39,24 @@ header{position:sticky;top:0;background:#fff;z-index:20;display:flex;gap:10px;al
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 footer{padding:26px;text-align:center;color:#666;font-size:13px}
 .empty{text-align:center;color:#666;padding:40px}
+
+.profilebar{display:none;max-width:1100px;margin:14px auto;padding:0 16px}
+.pcard{background:#f7fbfb;border:1px solid #d7ecec;border-radius:18px;padding:18px}
+.pcard h2{margin:0 0 6px}.muted{color:#666;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.field{width:100%;padding:12px 14px;border:1px solid #ccc;border-radius:12px;font-size:16px;margin:6px 0}
+.avatar{width:56px;height:56px;border-radius:50%;background:#0e7c86;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.upgrid{columns:2;column-gap:14px;margin-top:14px}@media(min-width:700px){.upgrid{columns:3}}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#444;margin:8px 0}
 </style></head><body>
 <header><div class="logo">🎨 <span>Arts</span></div>
 <div class="search"><input id="q" placeholder="Search free images: mountain, Dubai, fighter jet, mosque..." onkeydown="if(event.key=='Enter')liveSearch()"><button onclick="liveSearch()">Search</button></div>
-<button class="btn ghost" onclick="showSaved()">♥ Saved (<span id="sc">0</span>)</button></header>
-<div class="hero"><h1>Arts — free images from around the world</h1><p>Search access to <b>152 million+</b> free licensed files on Wikimedia Commons, plus Openverse. Discover, search and save — source and license on each image.</p></div>
+<button class="btn ghost" onclick="showSaved()">♥ Saved (<span id="sc">0</span>)</button>
+<button class="btn ghost" id="installBtn" onclick="installApp()">📱 Install app</button>
+<button class="btn" id="profileBtn" onclick="openProfile()">👤 Register</button></header>
+<div class="hero"><h1>Arts — free images from around the world</h1><p>Search access to <b>152 million+</b> free licensed files on Wikimedia Commons, plus Openverse. Discover, search and save — source and license on each image. Register free, add your own images under your profile, and install Arts as an app on Android &amp; iPhone.</p></div>
+
+<section class="profilebar" id="profileBar"><div class="pcard" id="profileCard"></div></section>
 <div class="chips" id="chips"></div>
 <main class="grid" id="grid"></main>
 <div class="empty" id="empty" style="display:none">No images found. Try another search.</div>
@@ -94,4 +114,58 @@ function openM(i){const d=view[i];
  document.getElementById('modal').style.display='block';}
 function closeM(){document.getElementById('modal').style.display='none';}
 render(DATA);
+
+// --- Arts profile, uploads & PWA (device-only, honest) ---
+let profile=JSON.parse(localStorage.getItem('arts_profile')||'null');
+let uploads=JSON.parse(localStorage.getItem('arts_uploads')||'[]');
+function saveProfile(){localStorage.setItem('arts_profile',JSON.stringify(profile));localStorage.setItem('arts_uploads',JSON.stringify(uploads));updateProfileBtn();}
+function updateProfileBtn(){document.getElementById('profileBtn').textContent=profile?('👤 '+profile.name.split(' ')[0]):'👤 Register';}
+function openProfile(){const bar=document.getElementById('profileBar');bar.style.display='block';renderProfile();bar.scrollIntoView({behavior:'smooth'});}
+function renderProfile(){const c=document.getElementById('profileCard');
+ if(!profile){c.innerHTML=`<h2>🎨 Create your Arts profile — free</h2>
+ <p class="muted">Register with name &amp; email (no password). Your profile and uploaded images are saved <b>on this device</b> — public publishing to everyone needs the server plan, so nothing is uploaded to a server yet.</p>
+ <input class="field" id="pfName" placeholder="Your name" autocomplete="name">
+ <input class="field" id="pfEmail" type="email" placeholder="Email" autocomplete="email">
+ <select class="field" id="pfRole"><option>Viewer</option><option>Photographer</option><option>Artist</option><option>Designer</option><option>Business</option></select>
+ <label class="chk"><input type="checkbox" id="pfConsent"> I agree to only add images I own or have rights to share.</label>
+ <div class="row"><button class="btn" onclick="registerProfile()">Register free</button>
+ <button class="btn ghost" onclick="document.getElementById('profileBar').style.display='none'">Close</button></div>`;return;}
+ c.innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div class="avatar">${esc(profile.name[0]||'A')}</div>
+ <div><h2>${esc(profile.name)}</h2><div class="muted">${esc(profile.role)} · ${esc(profile.email)} · ${uploads.length} image(s) · ${saved.length} saved</div></div></div>
+ <h3>➕ Add image to my profile</h3>
+ <input class="field" id="upTitle" placeholder="Image title">
+ <input class="field" id="upCat" placeholder="Category (Nature, City, Car…)">
+ <input class="field" type="file" id="upFile" accept="image/*" multiple>
+ <p class="muted">Images are resized and saved under your profile on this device. Only add images you own.</p>
+ <div class="row"><button class="btn" onclick="addUploads()">Upload image(s)</button>
+ <button class="btn ghost" onclick="showSaved()">♥ My saved</button>
+ <button class="btn ghost" onclick="logoutProfile()">Log out</button>
+ <button class="btn ghost" onclick="deleteProfile()">Delete profile</button>
+ <button class="btn ghost" onclick="document.getElementById('profileBar').style.display='none'">Close</button></div>
+ <div class="upgrid">${uploads.map((u,i)=>`<figure class="card"><img src="${u.img}" alt="${esc(u.t)}">
+ <figcaption class="cap">${esc(u.t)}</figcaption><div class="sub">${esc(u.c)} · by ${esc(profile.name)}</div>
+ <button class="btn ghost" onclick="deleteUpload(${i})">Delete</button></figure>`).join('')||'<p class="muted">No images yet — add your first image above.</p>'}</div>`;}
+function registerProfile(){const name=document.getElementById('pfName').value.trim(),email=document.getElementById('pfEmail').value.trim();
+ if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter your name and a valid email.');return;}
+ if(!document.getElementById('pfConsent').checked){alert('Please confirm you only add images you own.');return;}
+ profile={name,email,role:document.getElementById('pfRole').value,created:new Date().toISOString()};saveProfile();renderProfile();}
+function logoutProfile(){profile=null;localStorage.removeItem('arts_profile');updateProfileBtn();renderProfile();}
+function deleteProfile(){if(confirm('Delete profile and my uploaded images from this device?')){profile=null;uploads=[];localStorage.removeItem('arts_profile');localStorage.removeItem('arts_uploads');updateProfileBtn();renderProfile();}}
+function deleteUpload(i){uploads.splice(i,1);saveProfile();renderProfile();}
+function addUploads(){const files=[...document.getElementById('upFile').files];
+ if(!files.length){alert('Choose an image first.');return;}
+ const title=document.getElementById('upTitle').value.trim(),cat=document.getElementById('upCat').value.trim()||'My Images';
+ let done=0;files.forEach((f,idx)=>{const img=new Image();img.onload=()=>{const max=1200,sc=Math.min(1,max/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  uploads.unshift({t:title||f.name.replace(/\.[^.]+$/,''),c:cat,img:cv.toDataURL('image/jpeg',.85),by:profile.name,lic:'My image',src:'',full:''});
+  if(++done===files.length){try{saveProfile();}catch(e){alert('Device storage full — delete some images.');}renderProfile();}};
+  img.src=URL.createObjectURL(f);});}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
+async function installApp(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return;}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ alert(ios?'iPhone/iPad: tap Share ⬆ then “Add to Home Screen”.':'Android: open browser menu ⋮ then “Install app” / “Add to Home screen”.');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+updateProfileBtn();
 </script></body></html>
