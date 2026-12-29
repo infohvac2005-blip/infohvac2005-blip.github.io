@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stars Storage — Your Own Cloud Storage</title>
+<meta name="description" content="Stars Storage: upload, preview, download and back up your files. Files are saved on your device, with ZIP backup and import.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6cbd">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#f5f5f5;color:#242424}
+a{color:#0f6cbd;text-decoration:none}button{font:inherit;cursor:pointer}
+header{background:#0f6cbd;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:#fff}.logo span{color:#ffd54d}
+nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#fff;font-weight:600}
+.search{margin-inline-start:auto;display:flex;gap:8px}.search input{padding:10px 12px;border:0;border-radius:6px;min-width:220px}
+.hero{background:linear-gradient(120deg,#0f6cbd,#2b88d8);color:#fff}
+.hero-in{max-width:1180px;margin:auto;padding:34px 16px 28px}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,5vw,52px)}.hero p{max-width:760px;font-size:18px;line-height:1.55;margin:0}
+main{max-width:1180px;margin:auto;padding:20px 16px 50px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #e1e1e1;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.drop{border:2px dashed #0f6cbd;border-radius:12px;padding:28px 16px;text-align:center;background:#eff6fc;transition:.15s}
+.drop.over{background:#cfe8fa;transform:scale(1.01)}.drop .big{font-size:44px}.drop h2{margin:6px 0}
+.btn{background:#0f6cbd;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:700;display:inline-block}
+.btn:hover{background:#115ea3}.btn.light{background:#fff;color:#0f6cbd;border:1px solid #0f6cbd}
+.btn.danger{background:#c50f1f}.btn.small{padding:7px 10px;font-size:14px}
+.meter{height:14px;background:#e6e6e6;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#0f6cbd;transition:.3s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.stat{background:#f5f5f5;border-radius:8px;padding:12px}.stat b{font-size:22px;display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.chip{border:1px solid #c8c8c8;background:#fff;border-radius:99px;padding:7px 13px}.chip.on{background:#0f6cbd;color:#fff;border-color:#0f6cbd}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.file{border:1px solid #e1e1e1;border-radius:10px;overflow:hidden;background:#fff}
+.thumb{height:132px;background:#eff6fc;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.meta{padding:12px}.name{font-weight:700;word-break:break-word;min-height:42px}.sub{color:#605e5c;font-size:13px;margin:4px 0 10px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:#605e5c;padding:42px 12px}
+.note{background:#fff4ce;border:1px solid #f9c74f;border-radius:10px;padding:14px;line-height:1.55}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.price{font-size:30px;font-weight:800;color:#0f6cbd}
+dialog{border:0;border-radius:14px;max-width:min(920px,94vw);width:920px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:18px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.preview{max-height:68vh;overflow:auto;text-align:center;background:#f5f5f5;border-radius:10px;padding:12px}
+.preview img,.preview video{max-width:100%;max-height:64vh}.preview iframe{width:100%;height:64vh;border:0;background:#fff}
+.preview pre{text-align:left;white-space:pre-wrap;word-break:break-word}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#242424;color:#fff;padding:12px 18px;border-radius:8px;display:none;z-index:50;max-width:92vw;text-align:center}
+footer{background:#fff;border-top:1px solid #e1e1e1;padding:24px 16px;text-align:center;color:#605e5c}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.search{margin:0;width:100%}.search input{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="./"><span>★</span> Stars Storage</a>
+<nav><a href="#my-files">My Files</a><a href="#backup">Backup</a><a href="#plans">Plans</a><a href="../cloud-system/">Cloud System</a><a href="../library/">Library</a><a href="../films/">Films</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search your files…" aria-label="Search your files"></div>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+<h1>Your own storage ☁️</h1>
+<p>Upload files, preview them, download them any time, and take a ZIP backup. Your files stay on this device — private, fast, and under your control.</p>
+</div></section>
+
+<main>
+<div class="grid">
+<aside>
+<div class="card">
+<div class="drop" id="drop">
+<div class="big">⬆️</div><h2>Upload files</h2>
+<p>Drag &amp; drop here, or choose from your device.</p>
+<button class="btn" id="pick">Choose Files</button>
+<input id="input" type="file" multiple hidden>
+</div>
+<div class="stats">
+<div class="stat"><b id="count">0</b>Files</div>
+<div class="stat"><b id="used">0 B</b>Used by files</div>
+</div>
+<p><strong>Device storage</strong><br><span id="quota">Checking…</span></p>
+<div class="meter"><i id="meter"></i></div>
+<p class="note">Files are saved in this browser on this device. They are not sent to a server, so they do not appear on another phone or computer until you move a backup. For storage on your own server with mail and website, see the Cloud plans below.</p>
+</div>
+
+<div class="card" id="backup" style="margin-top:18px">
+<h2>Backup &amp; move</h2>
+<p>Download all files as one ZIP, then import that ZIP on another device.</p>
+<div class="tools">
+<button class="btn" id="zipAll">⬇ Download All ZIP</button>
+<button class="btn light" id="importZip">⬆ Import ZIP</button>
+<input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+</div>
+<button class="btn danger small" id="clearAll">Delete all files</button>
+</div>
+</aside>
+
+<section class="card" id="my-files">
+<h2 style="margin-top:0">My Files</h2>
+<div class="filters" id="filters">
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="image">Images</button>
+<button class="chip" data-f="video">Videos</button><button class="chip" data-f="audio">Audio</button>
+<button class="chip" data-f="document">Documents</button><button class="chip" data-f="other">Other</button>
+</div>
+<div class="tools">
+<label>Sort <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select></label>
+<button class="btn light small" id="install" hidden>Install App</button>
+</div>
+<div class="files" id="files"></div>
+<div class="empty" id="empty">No files yet.<br>Upload your first file to start your storage.</div>
+</section>
+</div>
+
+<section id="plans">
+<h2>Storage plans</h2>
+<div class="plans">
+<div class="card"><h3>Basic — This Device</h3><div class="price">FREE</div><p>Upload, preview, download, search and ZIP backup on this device.</p><a class="btn" href="#my-files">Start Free</a></div>
+<div class="card"><h3>Cloud Basic</h3><div class="price">1 Year FREE</div><p>Then 99 SAR / year prepaid. Your own domain name, mailboxes, website and server storage after activation.</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Basic%20storage%20plan">Order on WhatsApp</a></div>
+<div class="card"><h3>Cloud Business</h3><div class="price">299 SAR / year</div><p>More space for a team, website, mail, panel and backups on a Linux server after activation.</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Business%20storage%20plan">Order on WhatsApp</a></div>
+</div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="modal">
+<div class="modal-head"><h2 id="dlgTitle" style="word-break:break-word"></h2><button class="btn light small" id="closeDlg">Close ✕</button></div>
+<div class="preview" id="preview"></div>
+<div class="tools"><button class="btn" id="dlgDownload">⬇ Download</button><button class="btn light" id="dlgShare">Share</button></div>
+</div></dialog>
+<div class="toast" id="toast"></div>
+<footer>★ Stars Storage · <a href="../cloud-system/">Cloud System</a> · <a href="../cloud-system/mail.html">Cloud Mail</a> · <a href="../library/">Stars Library</a> · <a href="../films/">Stars Films</a></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let files=[],filter='all',current=null,objectUrls=[];
+const icons={image:'🖼️',video:'🎬',audio:'🎵',document:'📄',other:'📦'};
+function kind(t){if(t.startsWith('image/'))return'image';if(t.startsWith('video/'))return'video';if(t.startsWith('audio/'))return'audio';if(/pdf|text|word|excel|powerpoint|csv|json/.test(t))return'document';return'other'}
+function fmt(n){const u=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?1:0)+' '+u[i]}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* IndexedDB */
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open('stars-storage',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function tx(mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('files',mode),s=t.objectStore('files');const out=fn(s);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+async function load(){files=await tx('readonly',s=>s.getAll())||[];render();quota()}
+async function addFiles(list){
+ let added=0;
+ for(const f of list){
+   const rec={id:Date.now()+'-'+Math.random().toString(36).slice(2),name:f.name,type:f.type||'application/octet-stream',size:f.size,added:Date.now(),blob:f};
+   try{await tx('readwrite',s=>s.put(rec));added++}catch(e){toast('Could not save '+f.name+' — device storage may be full.')}
+ }
+ if(added)toast(added+' file(s) uploaded to your storage ✅');
+ load();
+}
+async function quota(){
+ const used=files.reduce((a,f)=>a+f.size,0);
+ $('#count').textContent=files.length;$('#used').textContent=fmt(used);
+ if(navigator.storage&&navigator.storage.estimate){
+   const e=await navigator.storage.estimate();
+   $('#quota').textContent=fmt(e.usage||0)+' used of about '+fmt(e.quota||0)+' available to this site';
+   $('#meter').style.width=e.quota?Math.min(100,(e.usage/e.quota)*100)+'%':'0';
+ }else $('#quota').textContent='Browser did not report a quota.';
+}
+function render(){
+ objectUrls.forEach(URL.revokeObjectURL);objectUrls=[];
+ const q=$('#q').value.trim().toLowerCase(),sort=$('#sort').value;
+ let list=files.filter(f=>(filter==='all'||kind(f.type)===filter)&&f.name.toLowerCase().includes(q));
+ list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='size'?b.size-a.size:sort==='old'?a.added-b.added:b.added-a.added);
+ $('#empty').style.display=list.length?'none':'block';
+ $('#files').innerHTML=list.map(f=>{
+   let thumb=icons[kind(f.type)];
+   if(kind(f.type)==='image'){const u=URL.createObjectURL(f.blob);objectUrls.push(u);thumb='<img alt="" src="'+u+'">'}
+   return '<article class="file"><div class="thumb">'+thumb+'</div><div class="meta"><div class="name">'+esc(f.name)+'</div>'+
+   '<div class="sub">'+fmt(f.size)+' · '+new Date(f.added).toLocaleDateString()+'</div><div class="actions">'+
+   '<button class="btn small" data-act="open" data-id="'+f.id+'">Open</button>'+
+   '<button class="btn light small" data-act="dl" data-id="'+f.id+'">⬇</button>'+
+   '<button class="btn light small" data-act="rename" data-id="'+f.id+'">Rename</button>'+
+   '<button class="btn danger small" data-act="del" data-id="'+f.id+'">Delete</button></div></div></article>'}).join('');
+ quota();
+}
+function download(f){const u=URL.createObjectURL(f.blob);const a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function openFile(f){
+ current=f;$('#dlgTitle').textContent=f.name;const p=$('#preview');p.innerHTML='Loading…';
+ const u=URL.createObjectURL(f.blob);objectUrls.push(u);const k=kind(f.type);
+ if(k==='image')p.innerHTML='<img alt="" src="'+u+'">';
+ else if(k==='video')p.innerHTML='<video controls src="'+u+'"></video>';
+ else if(k==='audio')p.innerHTML='<audio controls src="'+u+'" style="width:100%"></audio>';
+ else if(f.type==='application/pdf')p.innerHTML='<iframe title="PDF preview" src="'+u+'"></iframe>';
+ else if(f.type.startsWith('text/')||/json|csv/.test(f.type)){const t=await f.blob.text();p.innerHTML='<pre>'+esc(t.slice(0,200000))+'</pre>'}
+ else p.innerHTML='<div style="font-size:70px">'+icons[k]+'</div><p>Preview is not available for this file type. Download it to open it.</p>';
+ $('#dlg').showModal();
+}
+$('#files').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const f=files.find(x=>x.id===b.dataset.id);if(!f)return;
+ if(b.dataset.act==='dl')download(f);
+ if(b.dataset.act==='open')openFile(f);
+ if(b.dataset.act==='del'&&confirm('Delete '+f.name+'?')){await tx('readwrite',s=>s.delete(f.id));toast('Deleted');load()}
+ if(b.dataset.act==='rename'){const n=prompt('New name',f.name);if(n&&n.trim()){f.name=n.trim();await tx('readwrite',s=>s.put(f));load()}}
+});
+$('#pick').onclick=()=>$('#input').click();
+$('#input').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const drop=$('#drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+$('#q').oninput=render;$('#sort').onchange=render;
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render()});
+$('#closeDlg').onclick=()=>$('#dlg').close();
+$('#dlgDownload').onclick=()=>current&&download(current);
+$('#dlgShare').onclick=async()=>{if(!current)return;const file=new File([current.blob],current.name,{type:current.type});
+ if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:current.name});else toast('Sharing is not supported in this browser — download the file instead.')};
+$('#clearAll').onclick=async()=>{if(files.length&&confirm('Delete ALL '+files.length+' files from this device?')){await tx('readwrite',s=>s.clear());toast('All files deleted');load()}};
+/* ZIP write (store, no compression) */
+const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=crcTable[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function zipAll(){
+ if(!files.length)return toast('No files to back up yet.');
+ toast('Making your ZIP backup…');
+ const enc=new TextEncoder(),parts=[],central=[];let offset=0;
+ for(const f of files){
+   const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+   const h=new DataView(new ArrayBuffer(30));
+   h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);
+   h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+   parts.push(new Uint8Array(h.buffer),name,data);
+   const c=new DataView(new ArrayBuffer(46));
+   c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);
+   c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);
+   c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+   central.push(new Uint8Array(c.buffer),name);
+   offset+=30+name.length+data.length;
+ }
+ const centralSize=central.reduce((a,p)=>a+p.length,0);
+ const end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+ end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+ download({name:'stars-storage-backup.zip',blob:new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'})});
+ toast('ZIP backup downloaded ✅');
+}
+$('#zipAll').onclick=zipAll;
+/* ZIP import (store + deflate) */
+$('#importZip').onclick=()=>$('#zipInput').click();
+$('#zipInput').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+   const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer),dec=new TextDecoder(),out=[];
+   let i=0;
+   while(i+30<=buf.length&&dv.getUint32(i,true)===0x04034b50){
+     const method=dv.getUint16(i+8,true),csize=dv.getUint32(i+18,true),
+           nlen=dv.getUint16(i+26,true),elen=dv.getUint16(i+28,true);
+     const name=dec.decode(buf.slice(i+30,i+30+nlen));
+     const start=i+30+nlen+elen,data=buf.slice(start,start+csize);
+     if(!name.endsWith('/')){
+       let blob;
+       if(method===0)blob=new Blob([data]);
+       else if(method===8&&window.DecompressionStream){
+         const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+         blob=await new Response(stream).blob();
+       }else throw new Error('unsupported');
+       out.push(new File([blob],name.split('/').pop()));
+     }
+     i=start+csize;
+   }
+   if(!out.length)throw new Error('empty');
+   await addFiles(out);
+ }catch(err){toast('Could not import that ZIP. Use a ZIP made by Stars Storage or a standard ZIP file.')}
+};
+/* Install + offline */
+let installPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;$('#install').hidden=true}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+load();
+</script>
+</body>
+</html>
