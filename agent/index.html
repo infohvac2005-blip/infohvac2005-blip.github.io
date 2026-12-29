@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Horizon Agent | وكيل هورايزون","url":"https://infohvac2005-blip.github.io/agent/","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android (PWA)","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"publisher":{"@type":"Organization","name":"Horizon | هورايزون","url":"https://infohvac2005-blip.github.io/"},"featureList":["Customer enquiry helper","RFQ/BOQ checklist","MEP calculator assistant","Children book finder","Content ideas"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Horizon Agent | وكيل هورايزون","url":"https://infohvac2005-blip.github.io/agent/","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android (PWA)","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"publisher":{"@type":"Organization","name":"Horizon | هورايزون","url":"https://infohvac2005-blip.github.io/"},"featureList":["Customer enquiry helper","RFQ/BOQ checklist","MEP calculator assistant","Children book finder","Content ideas","Video film plan","Engineering drawing generator"]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#f6d36555,transparent),radial-gradient(800px 500px at 5% 10%,#0f766e33,transparent),#fff8ec;color:#2a1c08}
 header{background:linear-gradient(135deg,#241703,#4a2c0a 55%,#0f766e);color:#fff7e8;padding:26px 16px 20px;text-align:center}
@@ -54,6 +54,8 @@ footer{background:#241703;color:#f5d98b;text-align:center;padding:22px;margin-to
 <button class="mode" data-m="mep">🧮 حاسبات MEP<small>Calculators</small></button>
 <button class="mode" data-m="books">📚 كتب أطفال<small>Book Finder</small></button>
 <button class="mode" data-m="content">💡 أفكار محتوى<small>Content Ideas</small></button>
+<button class="mode" data-m="video">🎬 فيلم فيديو<small>Video Film</small></button>
+<button class="mode" data-m="drawing">📐 رسم هندسي<small>Engineering Drawing</small></button>
 </nav>
 
 <section class="panel">
@@ -93,6 +95,30 @@ footer{background:#241703;color:#f5d98b;text-align:center;padding:22px;margin-to
 <div class="row"><div><label>الموضوع Topic</label><input id="i-topic" placeholder="تكييف / دعاء / تصميم / كتب أطفال"></div>
 <div><label>المنصة Platform</label><select id="i-platform"><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>Threads</option><option>Snapchat</option><option>TikTok</option></select></div></div>
 <button class="btn" onclick="runContent()">ولّد 7 أفكار Generate</button>
+</div>
+
+<div class="job hidden" id="job-video">
+<div class="row"><div><label>موضوع الفيلم Film topic</label><input id="v-topic" placeholder="كنز النهر / تكييف مركزي / بناء بيت للأطفال"></div>
+<div><label>النوع Type</label><select id="v-type"><option value="story">قصة Story</option><option value="explain">شرح من الصفر Explain step-by-step</option><option value="kids">أطفال Kids (YouTube made-for-kids)</option><option value="action">أكشن Action</option><option value="service">خدمة Service</option></select></div></div>
+<div class="row"><div><label>المدة Duration</label><select id="v-dur"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="180">3 دقائق</option></select></div>
+<div><label>الأداة Tool</label><select id="v-tool"><option>Flow</option><option>Vids</option><option>TAAFT</option><option>Wan2.2</option></select></div></div>
+<button class="btn" onclick="runVideo()">🎬 جهّز الفيلم Build Film Plan</button>
+<p class="note">حركة حقيقية خطوة بخطوة، صوت أداة + موسيقى خلفية منخفضة، ترجمة عربي+English. لا مقدم بصورة ثابتة. Real motion step-by-step, tool voice + low music, AR+EN subtitles. No fake presenter picture.</p>
+</div>
+
+<div class="job hidden" id="job-drawing">
+<div class="row"><div><label>نظام الرسم System</label><select id="d-sys"><option value="duct">دكت HVAC Duct</option><option value="fcu">FCU</option><option value="ahu">AHU</option><option value="pump">مضخات Pumps</option><option value="fire">حريق Fire</option><option value="elec">كهرباء Electrical</option></select></div>
+<div><label>اسم المشروع Project</label><input id="d-name" placeholder="فيلا / مكتب / مستشفى"></div></div>
+<div class="row"><div><label>طول المكان Length (m)</label><input id="d-l" type="number" value="12" min="3"></div>
+<div><label>عرض المكان Width (m)</label><input id="d-w" type="number" value="8" min="3"></div></div>
+<div class="row"><div><label>عدد الوحدات/المخارج Units/Outlets</label><input id="d-n" type="number" value="6" min="1" max="24"></div>
+<div><label>تدفق الهواء CFM (إن وجد)</label><input id="d-cfm" type="number" value="2400"></div></div>
+<button class="btn" onclick="runDrawing()">📐 ارسم Drawing</button>
+<button class="btn ghost" onclick="dlSVG()">⬇ SVG</button>
+<button class="btn ghost" onclick="dlPNG()">⬇ PNG</button>
+<button class="btn ghost" onclick="window.print()">🖨 PDF / Print</button>
+<div id="drawBox" style="margin-top:14px;background:#fffdf7;border:1.5px solid #d9c08a;border-radius:14px;padding:8px;overflow:auto"></div>
+<p class="note">رسم أولي للدراسة والعرض — التنفيذ يحتاج مخططات معتمدة وحسابات ومعاينة. Preliminary drawing for study/quotation; execution needs approved drawings, calculations and survey.</p>
 </div>
 
 <div id="out">👋 أهلًا! اختر وظيفة من الأعلى واضغط الزر. Hello! Pick a job above and press the button.</div>
@@ -152,6 +178,46 @@ function runBooks(){show(`كتب مقترحة | Recommended (عمر Age ${$('b-a
 function runContent(){const t=$('i-topic').value||'هورايزون',p=$('i-platform').value;
 const ideas=[`كيف يعمل ${t}؟ شرح بسيط بصورة حقيقية`,`٣ أخطاء شائعة في ${t} وكيف تتجنبها`,`قبل/بعد: نتيجة ${t} خطوة بخطوة`,`سؤال وجواب: أكثر سؤال يصلنا عن ${t}`,`قائمة تحقق سريعة قبل طلب ${t}`,`قصة قصيرة/دعاء + ربط خفيف بـ${t}`,`عرض الأسبوع: استشارة ${t} عبر واتساب — صورة + مدينة`];
 show(`أفكار محتوى ٧ أيام — ${t} على ${p}\n\n`+ideas.map((x,i)=>`يوم ${i+1}: ${x}`).join('\n')+`\n\nقواعد: صورة حقيقية، عنوان واضح، عربي+English، بدون وعود كاذبة. Real image, clear title, Arabic+English, no false promises.`)}
+
+function runVideo(){const t=$('v-topic').value||'قصة هورايزون',ty=$('v-type').value,dur=+$('v-dur').value,tool=$('v-tool').value;
+const scenes=Math.max(3,Math.round(dur/10)),per=Math.round(dur/scenes);
+const beats={story:['البداية: البطل يرى المشكلة','الخطوة الأولى نحو الحل','عقبة في الطريق','مساعدة أو فكرة ذكية','المواجهة الأخيرة','النتيجة والفرحة'],explain:['من الصفر: ما هو؟','الأدوات والمواد','الخطوة ١','الخطوة ٢','الخطوة ٣ والاختبار','النتيجة النهائية'],kids:['أهلًا يا أبطال! اليوم نبني','الأدوات أمامنا','نركّب قطعة قطعة','نجرّب ونضحك','نصلح الخطأ معًا','أحسنتم! الشكل النهائي'],action:['الفجر: بداية المطاردة','ركض عبر الشارع','قفزة فوق العائق','إنقاذ في اللحظة الأخيرة','الوصول بأمان','شروق جديد'],service:['المشكلة عند العميل','المعاينة والقياس','التركيب خطوة بخطوة','الاختبار والتشغيل','التسليم النظيف','اتصل بنا: صورة + مدينة']}[ty];
+let o=`🎬 خطة فيلم | Film Plan — ${t}\nالمدة ${dur}s · ${scenes} مشاهد × ~${per}s · الأداة ${tool}\n\n`;
+for(let i=0;i<scenes;i++){const b=beats[i%beats.length];
+o+=`مشهد ${i+1} Scene ${i+1} (${per}s): ${b}\nPrompt (${tool}): Photorealistic live-action real motion, vertical 9:16, ${t}, ${b}, characters walking/acting with continuous camera tracking movement, cinematic golden light, Saudi setting, no cartoon, no text, no watermark, no women.\nصوت Voice: "${b} — ${t}"\n\n`}
+o+=`🎙 صوت: عربي بأداة صوت + ترجمة عربي+English محروقة\n🎵 موسيقى: خلفية منخفضة أصلية/بدون حقوق، تحت الصوت\n✂ مونتاج: CapCut/ffmpeg — قص، ترجمة، غلاف عنوان فقط\n📤 نشر Publish checklist:\n☐ YouTube عنوان عربي+English${ty==='kids'?' + made-for-kids':''}\n☐ Facebook / Instagram / Threads / Snapchat ضمن الحدود اليومية\n☐ وصف: عنوان فقط + رابط${ty==='service'?' + واتساب صورة+مدينة':''}\n☐ لا وعود أرباح — الربح يعتمد على المشاهدات والتفعيل\nروابط الأدوات: flow.google.com · docs.google.com/videos · theresanaiforthat.com/@taaft/video-generator`;
+show(o)}
+let lastSVG='';
+function runDrawing(){const sys=$('d-sys').value,name=$('d-name').value||'Project',L=Math.max(3,+$('d-l').value||12),W=Math.max(3,+$('d-w').value||8),n=Math.min(24,Math.max(1,+$('d-n').value||6)),cfm=+$('d-cfm').value||0;
+const X=760,Y=Math.round(760*W/L)+120,px=60,py=60,pw=640,ph=Y-120;
+const cols=Math.ceil(Math.sqrt(n*L/W)),rows=Math.ceil(n/cols);let items='',boq=[];
+const labels={duct:'HVAC DUCT LAYOUT',fcu:'FCU LAYOUT',ahu:'AHU LAYOUT',pump:'PUMP ROOM LAYOUT',fire:'FIRE PROTECTION LAYOUT',elec:'ELECTRICAL LAYOUT'};
+items+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#fff8ec" stroke="#241703" stroke-width="4"/>`;
+items+=`<text x="${px+pw/2}" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#241703">${labels[sys]} — ${name}</text>`;
+items+=`<text x="${px+pw/2}" y="${Y-18}" text-anchor="middle" font-size="15" fill="#7a5c22">${L} m × ${W} m · Preliminary — not for construction</text>`;
+if(sys==='duct'||sys==='ahu'){items+=`<rect x="${px+10}" y="${py+ph/2-28}" width="90" height="56" fill="#d4a017" stroke="#241703"/><text x="${px+55}" y="${py+ph/2+5}" text-anchor="middle" font-weight="bold">AHU</text>`;
+items+=`<rect x="${px+100}" y="${py+ph/2-16}" width="${pw-130}" height="32" fill="#f6d365" stroke="#241703"/><text x="${px+pw/2+40}" y="${py+ph/2+5}" text-anchor="middle" font-size="13">MAIN DUCT ${cfm?cfm+' CFM':''}</text>`}
+if(sys==='pump'){items+=`<rect x="${px+14}" y="${py+14}" width="120" height="70" fill="#d4a017" stroke="#241703"/><text x="${px+74}" y="${py+54}" text-anchor="middle" font-weight="bold">CHILLER</text>`}
+if(sys==='elec'){items+=`<rect x="${px+14}" y="${py+14}" width="90" height="120" fill="#d4a017" stroke="#241703"/><text x="${px+59}" y="${py+80}" text-anchor="middle" font-weight="bold">MDB</text>`}
+let k=0;
+for(let r=0;r<rows;r++)for(let c=0;c<cols&&k<n;c++,k++){
+const x=px+130+(pw-170)*(cols===1?0.5:c/(cols-1||1)),y=py+50+(ph-100)*(rows===1?0.5:r/(rows-1||1));
+if(sys==='duct'||sys==='ahu'){items+=`<line x1="${x}" y1="${py+ph/2}" x2="${x}" y2="${y}" stroke="#b8860b" stroke-width="7"/><rect x="${x-26}" y="${y-13}" width="52" height="26" fill="#fff" stroke="#241703"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11">DIF ${k+1}</text>`}
+else if(sys==='fcu'){items+=`<rect x="${x-38}" y="${y-16}" width="76" height="32" fill="#f6d365" stroke="#241703"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="bold">FCU ${k+1}</text><line x1="${px+20}" y1="${py+20}" x2="${x}" y2="${y}" stroke="#128c4a" stroke-width="2" stroke-dasharray="6 4"/>`}
+else if(sys==='pump'){items+=`<circle cx="${x}" cy="${y}" r="26" fill="#f6d365" stroke="#241703"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="bold">P${k+1}</text><line x1="${px+134}" y1="${py+49}" x2="${x}" y2="${y}" stroke="#b8860b" stroke-width="4"/>`}
+else if(sys==='fire'){items+=`<circle cx="${x}" cy="${y}" r="13" fill="#c0392b"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#fff">S</text><line x1="${px+20}" y1="${py+ph/2}" x2="${x}" y2="${y}" stroke="#c0392b" stroke-width="3"/>`}
+else{items+=`<rect x="${x-24}" y="${y-14}" width="48" height="28" fill="#fff" stroke="#241703"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11">DB ${k+1}</text><line x1="${px+104}" y1="${py+74}" x2="${x}" y2="${y}" stroke="#b8860b" stroke-width="2"/>`}
+}
+items+=`<line x1="${px}" y1="${py+ph+24}" x2="${px+pw}" y2="${py+ph+24}" stroke="#241703"/><text x="${px+pw/2}" y="${py+ph+44}" text-anchor="middle">${L} m</text>`;
+lastSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${X} ${Y+30}" width="100%">${items}</svg>`;
+$('drawBox').innerHTML=lastSVG;
+const area=L*W,ductLen=Math.round(L*1.6+n*2);
+boq={duct:[`AHU 1`, `Main duct ≈ ${ductLen} m`, `Diffusers ${n}`, `Insulation ≈ ${Math.round(ductLen*1.8)} m²`],fcu:[`FCU ${n}`,`CHW pipes ≈ ${Math.round(area*0.9)} m`,`Valves ${n*2}`,`Thermostat ${n}`],ahu:[`AHU 1`,`Diffusers ${n}`,`Duct ≈ ${ductLen} m`,`TAB 1 lot`],pump:[`Pumps ${n}`,`Valves ${n*3}`,`Pipes ≈ ${Math.round(L*3)} m`,`Pressure test 1`],fire:[`Sprinklers ${n}`,`Pipe ≈ ${Math.round(area*0.7)} m`,`Alarm devices ${Math.ceil(n/2)}`,`Civil Defense approval`],elec:[`MDB 1`,`DB ${n}`,`Cable ≈ ${Math.round(area*1.2)} m`,`Earthing 1 lot`]}[sys];
+show(`📐 رسم ${labels[sys]} — ${name}\n${L}×${W} m = ${area} m² · عناصر ${n}${cfm?' · '+cfm+' CFM':''}\n\nBOQ أولي Preliminary:\n`+boq.map((x,i)=>`${i+1}. ${x}`).join('\n')+`\n\nChecklist: ☐ معاينة ☐ حسابات ☐ مخطط معتمد ☐ مواد معتمدة ☐ اختبار وتسليم\nتصدير: SVG / PNG / PDF من الأزرار. السعر بعد المعاينة وعرض مكتوب.`)}
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function dlSVG(){if(!lastSVG)runDrawing();dl('horizon-drawing.svg',new Blob([lastSVG],{type:'image/svg+xml'}))}
+function dlPNG(){if(!lastSVG)runDrawing();const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1520;c.height=img.height*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>dl('horizon-drawing.png',b))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lastSVG)}
+
 function saveKey(){localStorage.setItem('ha_key',$('api-key').value);localStorage.setItem('ha_url',$('api-url').value);localStorage.setItem('ha_model',$('api-model').value);show('✅ حُفظ المفتاح على جهازك فقط. Key saved on your device only.')}
 async function askAI(){const k=localStorage.getItem('ha_key')||$('api-key').value;if(!k){show('أدخل مفتاح API أولًا، أو استخدم الوظائف المجانية بالأعلى. Enter an API key first, or use the free jobs above.');return}
 show('⏳ جارٍ السؤال... Asking...');
