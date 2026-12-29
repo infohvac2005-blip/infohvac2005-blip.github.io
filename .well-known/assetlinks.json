@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.infohvac2005.cloudsystem",
+        "sha256_cert_fingerprints": ["07:DF:11:2D:AD:AA:8F:8D:E0:30:35:5A:76:AF:D5:F8:69:43:17:3B:FB:33:1C:EA:B8:E3:C8:52:1D:55:2D:E4"]
+      }
+    }]
