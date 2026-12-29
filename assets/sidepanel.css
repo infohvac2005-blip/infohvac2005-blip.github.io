@@ -1,5 +1,5 @@
 
-/* Horizon professional side panel + banner */
+/* Professional side panel + banner */
 .hz-panel-btn{position:fixed;top:42%;right:0;z-index:60;writing-mode:vertical-rl;background:linear-gradient(180deg,#071a33,#0d2c52);color:#f3d98b;border:1px solid #d8b25c;border-right:0;border-radius:14px 0 0 14px;padding:16px 9px;font:800 15px system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:-6px 8px 24px rgba(0,0,0,.35)}
 .hz-panel-btn:hover{background:linear-gradient(180deg,#0d2c52,#14532d)}
 .hz-overlay{position:fixed;inset:0;background:rgba(3,8,18,.62);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -55,3 +55,26 @@ html[data-theme="dark"] .hz-foot,body.dark .hz-foot{background:#0d2748}
 .hz-panel .hz-group li a{display:flex!important;width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
 .hz-panel .hz-group li a span{flex:1 1 auto;min-width:0}
 @media(max-width:640px){.hz-panel{width:min(92vw,372px)}.hz-banner{padding:18px 16px 14px}.hz-banner h2{font-size:22px}}
+
+/* Hotmail light style 2026-12-29: white/blue clean, no dark */
+:root{--hm-blue:#0f6cbd;--hm-blue-d:#115ea3;--hm-bg:#f5f5f5;--hm-text:#242424;--hm-muted:#605e5c;--hm-border:#e1dfdd;--hm-hover:#eff6fc}
+html{background:var(--hm-bg)!important}
+body{background:var(--hm-bg)!important;color:var(--hm-text)!important;font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+header,nav,.top,.topbar,.navbar,.site-header,.header{background:var(--hm-blue)!important;color:#fff!important;background-image:none!important;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+header a,nav a,.top a,.topbar a,.navbar a,.site-header a,.header a{color:#fff!important}
+header h1,header h2,header p,nav h1,.top h1,.topbar h1,.hero h1{color:inherit}
+main,section,article,.wrap,.container{background-color:transparent}
+.card,.panel,.box,.tile,.product,.item,.plan,.feature,.service,.post,article,aside,.sidebar,.sidepanel{background-color:#fff!important;color:var(--hm-text)!important;border:1px solid var(--hm-border)!important;border-radius:8px;box-shadow:0 1.6px 3.6px rgba(0,0,0,.08)}
+h1,h2,h3,h4{color:#201f1e}
+p,li,td,th,label,span,div{border-color:var(--hm-border)}
+a{color:var(--hm-blue)}
+a:hover{color:var(--hm-blue-d);text-decoration:underline}
+button,.btn,.button,input[type=submit]{background:var(--hm-blue)!important;color:#fff!important;border:1px solid var(--hm-blue)!important;border-radius:4px!important;font-family:"Segoe UI",Tahoma,Arial,sans-serif!important}
+button:hover,.btn:hover,.button:hover{background:var(--hm-blue-d)!important}
+input,select,textarea{background:#fff!important;color:var(--hm-text)!important;border:1px solid #8a8886!important;border-radius:4px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hm-blue);outline-offset:0}
+table{background:#fff!important;color:var(--hm-text)!important}
+th{background:var(--hm-hover)!important;color:#201f1e!important}
+footer,.footer{background:#fff!important;color:var(--hm-muted)!important;border-top:1px solid var(--hm-border);background-image:none!important}
+footer a,.footer a{color:var(--hm-blue)!important}
+::selection{background:#c7e0f4}
