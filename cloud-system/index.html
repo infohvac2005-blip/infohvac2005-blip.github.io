@@ -1,12 +1,12 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloud Mail & Website | بريد وموقع سحابي</title>
+<title>Cloud Panel & Python Store | لوحة تحكم ومتجر بايثون</title>
 <meta name="description" content="Cloud mail service and website creator plans: virtual domain per customer after payment, Linux hosting, blogger, personal and business websites, secure defensive setup. Arabic + English.">
 <link rel="canonical" href="https://infohvac2005-blip.github.io/cloud-system/">
 <meta property="og:title" content="Cloud Mail & Website"><meta property="og:url" content="https://infohvac2005-blip.github.io/cloud-system/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#fff8ec;color:#2a1c08}header{background:linear-gradient(135deg,#140d02,#3d2406 55%,#8a5a12);color:#fff7e8;padding:28px 16px;text-align:center}h1{margin:8px;font-size:clamp(30px,7vw,52px)}.badge{background:#f6d365;color:#241703;font-weight:900;border-radius:999px;padding:5px 16px;display:inline-block;margin:3px}main{max-width:1080px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#fff;border:2px solid #e7cf9a;border-radius:18px;padding:16px;margin:14px 0}.stat{font-size:30px;font-weight:900;color:#8a5a12}button,.btn{background:#8a5a12;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}input,select,textarea{width:100%;padding:11px;border:1px solid #d9bd7a;border-radius:12px;margin:6px 0;font:inherit;background:#fff}label{display:block;padding:7px 0}.out{background:#fff8ec;border:1px dashed #c9a44a;border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.9;direction:ltr;text-align:left}.price{font-size:28px;font-weight:900;color:#8a5a12}small{color:#6b5320}a{color:#8a5a12;font-weight:800}iframe{width:100%;height:420px;border:2px solid #e7cf9a;border-radius:16px;background:#fff}.shop a{display:block;background:#fff;border:2px solid #e7cf9a;border-radius:16px;padding:14px;color:#2a1c08;text-decoration:none}.tpl{cursor:pointer}.tpl:hover{border-color:#8a5a12}code{background:#fff3d6;padding:2px 7px;border-radius:7px;direction:ltr;display:inline-block}</style></head><body>
 <header><span class="badge">✉️ Cloud Mail</span><span class="badge">🌐 Website Creator</span><span class="badge">🐧 Linux Secure</span>
-<h1>Cloud Mail & Website</h1><p>بريد احترافي + موقعك الخاص على دومين افتراضي باسمك<br>Professional mail + your own website on a virtual domain in your name</p></header>
+<h1>Cloud Panel & Python Store</h1><p>بريد احترافي + موقعك الخاص على دومين افتراضي باسمك<br>Professional mail + your own website on a virtual domain in your name</p></header>
 <main>
 <section class="grid">
 <div class="card"><div class="stat">✉️ Mail</div>بريد باسمك<br>info@your-name domain</div>
@@ -17,7 +17,7 @@
 
 <section class="card"><h2>1️⃣ Virtual Domain / الدومين الافتراضي باسمك</h2>
 <p>جرّب اسمك الآن — المعاينة فورية، والتفعيل الحقيقي بعد الدفع على الخادم.<br><small>Preview now. Real activation after payment, on the Linux server step.</small></p>
-<input id="slug" placeholder="your-name / اسمك بالإنجليزية" value="your-name" oninput="previewDomain()">
+<input id="slug" placeholder="your-name / اسمك بالإنجليزية" value="your-name" oninput="previewDomain();renderPanel();renderPy()">
 <div class="out" id="domainOut"></div>
 <button onclick="previewDomain()">Preview / معاينة</button>
 <a class="btn" id="domainOrder" href="https://wa.me/966535579502?text=Cloud%20Mail%20%26%20Website%20-%20virtual%20domain">Order WhatsApp / اطلب</a></section>
@@ -53,7 +53,24 @@
 <section class="card"><h2>🛡️ Security Checklist / قائمة الأمان</h2><div id="checks"></div>
 <button onclick="calc()">Calculate Score / احسب الدرجة</button><div class="out" id="scoreOut"></div></section>
 
+
+<section class="card" id="panel"><h2>🎛️ Control Panel لكل موقع / Panel For Each Site</h2>
+<p>لوحة تحكم مثل cPanel لكل موقع: ملفات، دومينات، بريد، قواعد بيانات، نسخ احتياطي، أمان.<br><small>cPanel-like panel for every site. This is a working demo on your device — your real panel is created on the Linux server after activation.</small></p>
+<label>Site / الموقع <select id="panelSite" onchange="renderPanel()"></select></label>
+<div class="grid" id="panelStats"></div>
+<div style="margin:10px 0">
+<button onclick="tab('files')">📁 Files</button><button onclick="tab('domains')">🌐 Domains</button><button onclick="tab('mail')">✉️ Mail</button><button onclick="tab('db')">🗄️ Database</button><button onclick="tab('backup')">💾 Backup</button><button onclick="tab('security')">🛡️ Security</button></div>
+<div id="tabBox"></div></section>
+
+<section class="card" id="pystore"><h2>🐍 Python Store / متجر تطبيقات بايثون</h2>
+<p>ثبّت تطبيق بايثون جاهز لموقعك، ونزّل الكود الحقيقي الآن.<br><small>Install a ready Python app for your site and download the real starter code now. Server install after activation.</small></p>
+<div class="grid" id="pyGrid"></div>
+<h3>✅ Installed Apps / التطبيقات المثبتة</h3><div id="installed"></div></section>
 <section class="card"><h2>💰 Price Plans / خطط الأسعار</h2><div class="grid">
+<div class="card" style="border-color:#0f6b4f"><h3>🎁 Basic — 1 Year FREE</h3><div class="price">0 SAR<span style="font-size:15px"> first year</span></div><p>Virtual domain + website + 1 mailbox<br>Control panel + 1 Python app<br>SSL • monthly backup<br><b>After year 1: 99 SAR/year prepaid</b><br>السنة الأولى مجاناً، ثم 99 ريال سنوياً مسبق الدفع</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Basic%201%20Year%20Free">Start Free / ابدأ مجاناً</a></div>
+<div class="card"><h3>🏢 Business Prepaid</h3><div class="price">299 SAR<span style="font-size:15px">/year prepaid</span></div><p>Business site + 10 mailboxes<br>Panel + 5 Python apps + database<br>Weekly backup • security checklist</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Business%20Prepaid%20299%20SAR">Order WhatsApp</a></div>
+<div class="card"><h3>☁️ Pro Prepaid</h3><div class="price">999 SAR<span style="font-size:15px">/year prepaid</span></div><p>Linux server: mail + sites + Python apps<br>Unlimited mailboxes plan • databases<br>Daily backup + monitoring</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Pro%20Prepaid%20999%20SAR">Order WhatsApp</a></div></div>
+<p><small>Basic plan free for the first year, then prepaid yearly. Online PayPal checkout opening soon — order on WhatsApp now.</small></p><div class="grid" style="display:none">
 <div class="card"><h3>✉️ Mail Only</h3><div class="price">49 SAR<span style="font-size:15px">/month</span></div><p>Virtual domain + 3 mailboxes<br>Webmail + anti-spam<br>SPF/DKIM/DMARC</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Mail%20Only%2049%20SAR">Order WhatsApp</a></div>
 <div class="card"><h3>📝 Blogger / Personal</h3><div class="price">99 SAR<span style="font-size:15px"> setup + 29/mo</span></div><p>Website + virtual domain<br>1 mailbox • SSL<br>Monthly backup</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Blogger%20Personal%2099%20SAR">Order WhatsApp</a></div>
 <div class="card"><h3>🏢 Business</h3><div class="price">499 SAR<span style="font-size:15px"> setup + 99/mo</span></div><p>Business site + 10 mailboxes<br>Store links • weekly backup<br>Security checklist</p><a class="btn" href="https://wa.me/966535579502?text=Cloud%20Business%20499%20SAR">Order WhatsApp</a></div>
@@ -87,4 +104,36 @@ function load(){let a=JSON.parse(localStorage.getItem("cloud_apps")||"[]");$("ap
 function addApp(){let a=JSON.parse(localStorage.getItem("cloud_apps")||"[]");a.push({name:$("appName").value||"Untitled",url:$("appUrl").value||"#"});localStorage.setItem("cloud_apps",JSON.stringify(a));load()}
 function exportData(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem("cloud_apps")||"[]"],{type:"application/json"}));a.download="cloud-backup.json";a.click()}
 previewDomain();buildSite();load();
+// --- Control Panel demo ---
+let curTab="files";
+function panelData(){return JSON.parse(localStorage.getItem("cloud_panel")||"{}")}
+function savePanel(d){localStorage.setItem("cloud_panel",JSON.stringify(d))}
+function siteKey(){return cleanSlug()}
+function ensureSite(){let d=panelData(),k=siteKey();if(!d[k])d[k]={files:["index.html","style.css","images/logo.png"],mail:["info","sales"],db:[k.replace(/-/g,"_")+"_db"],backups:[],security:["SSL","2FA"]};savePanel(d);return d}
+function renderPanel(){let d=ensureSite(),k=siteKey(),x=d[k];$("panelSite").innerHTML=`<option>${k}.&lt;your-domain&gt;</option>`;
+$("panelStats").innerHTML=[["📁 Files",x.files.length],["✉️ Mailboxes",x.mail.length],["🗄️ Databases",x.db.length],["💾 Backups",x.backups.length]].map(a=>`<div class="card"><div class="stat">${a[1]}</div>${a[0]}</div>`).join("");tab(curTab)}
+function tab(t){curTab=t;let d=ensureSite(),k=siteKey(),x=d[k],h="";
+if(t=="files")h=`<h3>📁 File Manager</h3>`+x.files.map(f=>`<p><code>public_html/${f}</code></p>`).join("")+`<input id="newFile" placeholder="new-page.html"><button onclick="addItem('files','newFile')">➕ Create File</button>`;
+if(t=="domains")h=`<h3>🌐 Domains</h3><p><code>${k}.&lt;your-domain&gt;</code> ✅ SSL</p><p><code>www.${k}.&lt;your-domain&gt;</code></p><p><code>mail.${k}.&lt;your-domain&gt;</code> ✉️</p><p><small>Real DNS + SSL activated on server after plan activation.</small></p>`;
+if(t=="mail")h=`<h3>✉️ Email Accounts</h3>`+x.mail.map(m=>`<p><code>${m}@${k}.&lt;your-domain&gt;</code> — Webmail / IMAP</p>`).join("")+`<input id="newMail" placeholder="support"><button onclick="addItem('mail','newMail')">➕ Create Mailbox</button>`;
+if(t=="db")h=`<h3>🗄️ Databases</h3>`+x.db.map(m=>`<p><code>${m}</code> — PostgreSQL / MySQL</p>`).join("")+`<input id="newDb" placeholder="shop_db"><button onclick="addItem('db','newDb')">➕ Create Database</button>`;
+if(t=="backup")h=`<h3>💾 Backup</h3>`+(x.backups.map(b=>`<p>✅ ${b}</p>`).join("")||"<p>No backup yet</p>")+`<button onclick="makeBackup()">💾 Backup Now / نسخ الآن</button> <button onclick="exportData()">⬇ Download Backup</button>`;
+if(t=="security")h=`<h3>🛡️ Security</h3>`+["SSL Let's Encrypt","2FA login","Firewall + Fail2ban","SPF/DKIM/DMARC","Anti-spam Rspamd","Daily updates"].map(m=>`<label><input type="checkbox" style="width:auto" ${x.security.includes(m.split(" ")[0])?"checked":""}> ${m}</label>`).join("");
+$("tabBox").innerHTML=h}
+function addItem(kind,id){let v=$(id).value.trim();if(!v)return;let d=ensureSite();d[siteKey()][kind].push(v);savePanel(d);renderPanel()}
+function makeBackup(){let d=ensureSite();d[siteKey()].backups.push(new Date().toLocaleString());savePanel(d);renderPanel()}
+// --- Python Store ---
+const pyApps=[
+["🛒 Flask Store","متجر بايثون","flask-store","from flask import Flask\napp=Flask(__name__)\n@app.route('/')\ndef home(): return 'My Store | متجري'\nif __name__=='__main__': app.run(host='0.0.0.0',port=5000)"],
+["📝 Django Blog","مدونة جانغو","django-blog","# Django blog starter\n# pip install django && django-admin startproject blog .\n# python manage.py runserver 0.0.0.0:8000"],
+["⚡ FastAPI API","واجهة برمجية","fastapi-api","from fastapi import FastAPI\napp=FastAPI()\n@app.get('/')\ndef root(): return {'status':'online'}"],
+["🤖 Telegram Bot","بوت تيليغرام","telegram-bot","# pip install python-telegram-bot\nfrom telegram.ext import ApplicationBuilder,CommandHandler\nasync def start(u,c): await u.message.reply_text('Hello! أهلاً')"],
+["🧾 Invoice App","تطبيق فواتير","invoice-app","def invoice(items):\n    total=sum(i['price']*i['qty'] for i in items)\n    return {'subtotal':total,'vat':total*0.15,'total':total*1.15}"],
+["📅 Booking App","تطبيق حجوزات","booking-app","bookings=[]\ndef book(name,date):\n    bookings.append({'name':name,'date':date}); return bookings[-1]"]];
+function renderPy(){$("pyGrid").innerHTML=pyApps.map((a,i)=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}<br><code>${a[2]}</code></p><button onclick="installPy(${i})">⬇ Install / تثبيت</button><button onclick="downloadPy(${i})">🐍 Code</button></div>`).join("");
+let ins=JSON.parse(localStorage.getItem("py_installed")||"[]");$("installed").innerHTML=ins.map(x=>`<p>✅ <b>${x}</b> — running on ${siteKey()}.&lt;your-domain&gt;/apps</p>`).join("")||"<p>No apps yet / لا تطبيقات بعد</p>"}
+function installPy(i){let ins=JSON.parse(localStorage.getItem("py_installed")||"[]");if(!ins.includes(pyApps[i][0]))ins.push(pyApps[i][0]);localStorage.setItem("py_installed",JSON.stringify(ins));renderPy()}
+function downloadPy(i){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pyApps[i][3]+"\n"],{type:"text/x-python"}));a.download=pyApps[i][2]+".py";a.click()}
+renderPanel();renderPy();
+
 </script></body></html>
