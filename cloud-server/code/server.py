@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Stars Cloud Server - built from scratch, Python standard library only.
+Cloud Server - built from scratch, Python standard library only.
 No pip installs. Runs on any Linux / Windows / Mac with Python 3.10+.
 
 What it does
   - Registration + login (passwords hashed with PBKDF2, tokens hashed)
   - Every customer gets a name:  <name>.<BASE_DOMAIN>
-    e.g. ahmed.starscloud.duckdns.org  ->  their own website
+    e.g. ahmed.yourdomain.com  ->  their own website
   - Website hosting per customer (upload your own index.html)
   - File storage per customer (upload / list / download / delete)
   - Internal mail between customers (name@BASE_DOMAIN inside the system)
@@ -19,7 +19,7 @@ Honest limits
   - Internal mail is inside this system only. Sending real internet email
     needs a domain you own + MX/SPF/DKIM/DMARC + a mail server (see README).
 
-Run:   BASE_DOMAIN=starscloud.duckdns.org PORT=8080 python3 server.py
+Run:   BASE_DOMAIN=yourdomain.com PORT=8080 python3 server.py
 """
 import hashlib, hmac, json, mimetypes, os, re, secrets, sqlite3, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -61,14 +61,14 @@ def starter_page(tenant):
 
 DASHBOARD = """<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content='width=device-width,initial-scale=1'>
-<title>Stars Cloud Server</title>
+<title>Cloud Server</title>
 <style>body{font-family:'Segoe UI',Arial;margin:0;background:#f5f5f5;color:#222}
 header{background:#0f6cbd;color:#fff;padding:18px 22px}main{max-width:860px;margin:auto;padding:20px}
 .card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:18px;margin:14px 0}
 input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}
 button{background:#0f6cbd;color:#fff;border:0;padding:11px 18px;border-radius:6px;cursor:pointer}
 code{background:#eef4fb;padding:2px 6px;border-radius:4px}pre{white-space:pre-wrap}</style>
-<header><h2 style=margin:0>★ Stars Cloud Server</h2><div>Your own name, website, storage and mail — from one server</div></header>
+<header><h2 style=margin:0>Cloud Server</h2><div>Your own name, website, storage and mail — from one server</div></header>
 <main>
 <div class=card><h3>Register — get your name</h3>
 <input id=name placeholder='Your name'><input id=email placeholder=Email>
@@ -109,7 +109,7 @@ async function inbox(){$('mail').textContent=JSON.stringify(await api('/api/mail
 </script></html>"""
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "StarsCloud/1.0"
+    server_version = "CloudServer/1.0"
     def log_message(self, fmt, *args):
         print("%s %s" % (self.address_string(), fmt % args))
     # ---------- helpers ----------
@@ -166,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body))); self.security_headers()
             self.end_headers(); return self.wfile.write(body)
         if path == "/health":
-            return self.send_json({"ok": True, "server": "Stars Cloud", "base_domain": BASE_DOMAIN,
+            return self.send_json({"ok": True, "server": "Cloud Server", "base_domain": BASE_DOMAIN,
                                    "users": DB.execute("SELECT COUNT(*) c FROM users").fetchone()["c"]})
         if path == "/api/me":
             user = self.current_user()
@@ -283,5 +283,5 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json({"error": "not found"}, 404)
 
 if __name__ == "__main__":
-    print("Stars Cloud Server on port %d, base domain %s, data %s" % (PORT, BASE_DOMAIN, DATA))
+    print("Cloud Server on port %d, base domain %s, data %s" % (PORT, BASE_DOMAIN, DATA))
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
