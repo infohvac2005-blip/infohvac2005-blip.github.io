@@ -1,0 +1,8 @@
+# Put Caddy in front for free automatic HTTPS (Let's Encrypt).
+# Replace the name with your free subdomain.
+# Note: a wildcard certificate for *.name.duckdns.org needs Caddy's
+# DuckDNS DNS-challenge plugin; without it, list each customer name
+# explicitly, or serve customers on the main name first.
+starscloud.duckdns.org {
+    reverse_proxy localhost:8080
+}

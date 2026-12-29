@@ -1,0 +1,12 @@
+services:
+  stars-cloud:
+    build: .
+    restart: unless-stopped
+    environment:
+      BASE_DOMAIN: starscloud.duckdns.org   # change to your free subdomain
+      PORT: "8080"
+      DATA_DIR: /data
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
