@@ -127,13 +127,14 @@ footer{padding:34px 4vw 50px;color:#999;border-top:1px solid #2b2b2b}footer a{co
 
 
 <section class="section" id="classic"><div class="panel">
-<h2>🎬 Complete Classic Films — Old to New (1902–2019)</h2>
-<p class="desc" style="font-size:16px">61 Arabic, English, silent and no-dialogue films, most of them complete long feature films of 62 minutes to over two hours you can watch online here, free and legal only: public domain classics and Creative Commons open movies, streamed from the Internet Archive. Sorted old to new. Every card shows the language and the license, with a source link to check the rights on the item page. Arabic feature classics are mostly still in copyright, so they are not copied here; the Arabic film below is a public-domain Arabic-narration film, and the silent and no-dialogue films need no language at all.</p>
+<h2>🎬 Complete Films — Old to New (1902–2026)</h2>
+<p class="desc" style="font-size:16px">77 Arabic, English, silent and no-dialogue films you can watch online here, free and legal only: public domain classics, Creative Commons open movies and NASA documentaries. The classics are mostly complete long feature films of 62 minutes to over two hours; the modern 2005-2026 films include complete features and documentaries of 50 to 97 minutes plus complete Blender open-movie shorts, with the runtime on every card. They play inside this page, streamed from the Internet Archive, YouTube, Vimeo or Wikimedia Commons. Sorted old to new. Every card shows the language and the license, with a source link to check the rights on the item page. Arabic feature classics are mostly still in copyright, so they are not copied here; the Arabic film below is a public-domain Arabic-narration film, and the silent and no-dialogue films need no language at all.</p>
 <div class="classic-filters">
-<button class="on" onclick="classicFilter('all',this)">All 61</button>
+<button class="on" onclick="classicFilter('all',this)">All 77</button>
 <button onclick="classicFilter('Arabic',this)">Arabic</button>
 <button onclick="classicFilter('English',this)">English</button>
 <button onclick="classicFilter('Silent',this)">Silent / No dialogue</button>
+<button onclick="classicFilter('modern',this)">Modern 2005-2026</button>
 <button onclick="classicSort(this)">Sort: Old → New</button>
 </div>
 <div class="grid" id="classic-grid"></div>
@@ -208,28 +209,47 @@ const CLASSIC=[
 {t:"Africa Screams",y:1949,lang:"English",lic:"Public Domain",id:"AfricaScreams720p1949",d:"Complete film, about 79 minutes. Abbott and Costello are taken to Africa to lead a diamond expedition they know nothing about."},
 {t:"The Inspector General",y:1949,lang:"English",lic:"Public Domain",id:"the_inspector_general",d:"Complete film, about 102 minutes in color. Danny Kaye plays a medicine-show assistant mistaken for a government inspector."},
 {t:"Jack and the Beanstalk",y:1952,lang:"English",lic:"Public Domain",id:"jack_and_the_beanstalk_ipod",d:"Complete film, 78 minutes. Abbott and Costello climb the beanstalk to the giant's castle in this musical fairy tale."},
-{t:"The Hitch-Hiker",y:1953,lang:"English",lic:"Public Domain",id:"Hitch_Hiker",d:"Complete film, 71 minutes. Two fishermen pick up a hitch-hiker who forces them to drive him to Mexico. Older viewers."}
+{t:"The Hitch-Hiker",y:1953,lang:"English",lic:"Public Domain",id:"Hitch_Hiker",d:"Complete film, 71 minutes. Two fishermen pick up a hitch-hiker who forces them to drive him to Mexico. Older viewers."},
+{t:"Valkaama",y:2010,lang:"English",lic:"CC BY-SA 3.0",embed:"https://player.vimeo.com/video/648060553?autoplay=1",src:"https://www.valkaama.com/index.php",d:"Complete feature film, 93 minutes. A restless poet and an unlikely companion journey toward a mysterious place in northern Finland. Open-source drama, older viewers. Credit: Tim Baumann and the Valkaama team."},
+{t:"Caminandes 1: Llama Drama",y:2013,lang:"Silent",lic:"CC BY 3.0",id:"Caminandes1LlamaDrama",d:"Complete short film, 2 minutes. No dialogue: Koro the llama in Patagonia tries to cross a road for food. Credit: Blender Foundation."},
+{t:"Caminandes 2: Gran Dillama",y:2013,lang:"Silent",lic:"CC BY 3.0",id:"Caminandes2GranDillama",d:"Complete short film, 2 minutes. No dialogue: Koro the llama meets a new obstacle and a determined armadillo. Credit: Blender Foundation."},
+{t:"Cosmos Laundromat",y:2015,lang:"English",lic:"CC BY 3.0",id:"CosmosLaundromatFirstCycle",d:"Complete short film, 12 minutes. A sheep on a lonely island meets a cosmic salesman who offers him other lives. Older viewers. Credit: Blender Foundation."},
+{t:"Glass Half",y:2015,lang:"Silent",lic:"CC BY 4.0",embed:"https://commons.wikimedia.org/wiki/Special:FilePath/Glass_Half_-_Blender_Open_Movie-full_movie.webm",src:"https://commons.wikimedia.org/wiki/Category:Blender_movies",d:"Complete short film, 3 minutes. Two art critics argue in a gallery until they find a piece they agree on. Credit: Blender Foundation."},
+{t:"Caminandes 3: Llamigos",y:2016,lang:"Silent",lic:"CC BY 3.0",id:"CaminandesLlamigos",d:"Complete short film, 3 minutes. No dialogue: in winter Patagonia, Koro the llama fights a penguin over the last berry. Credit: Blender Foundation."},
+{t:"The Daily Dweebs",y:2018,lang:"Silent",lic:"CC BY 4.0",embed:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm",src:"https://commons.wikimedia.org/wiki/Category:Blender_movies",d:"Complete short film, 1 minute. Dixey the dog causes cheerful trouble in a 1950s suburb. Credit: Blender Foundation."},
+{t:"Hero",y:2018,lang:"Silent",lic:"CC BY 4.0",embed:"https://commons.wikimedia.org/wiki/Special:FilePath/HERO_-_Blender_Open_Movie-full_movie.webm",src:"https://commons.wikimedia.org/wiki/Category:Blender_movies",d:"Complete short film, 4 minutes. Two rival heroes battle for a glowing artifact that gives power to their homelands. Credit: Blender Foundation."},
+{t:"Coffee Run",y:2020,lang:"Silent",lic:"CC BY 4.0",embed:"https://commons.wikimedia.org/wiki/Special:FilePath/Coffee_Run_-_Blender_Open_Movie-full_movie.webm",src:"https://commons.wikimedia.org/wiki/Category:Blender_movies",d:"Complete short film, 3 minutes. A morning coffee run becomes a journey backwards through memories. Credit: Blender Foundation."},
+{t:"Sprite Fright",y:2021,lang:"English",lic:"CC BY 4.0",id:"sprite-fright-2021",d:"Complete short film, 10 minutes. Teenagers in a British forest discover the mushroom sprites are not friendly. Horror comedy, older viewers. Credit: Blender Studio."},
+{t:"Charge",y:2022,lang:"Silent",lic:"CC BY 4.0",id:"charge_202601",d:"Complete short film, 4 minutes. In an energy-scarce future, an old man breaks into a battery factory and faces a security droid. Credit: Blender Studio."},
+{t:"The Color of Space",y:2022,lang:"English",lic:"Public Domain / NASA",embed:"https://www.youtube-nocookie.com/embed/S6vYHdH0AeE?autoplay=1&rel=0",src:"https://plus.nasa.gov/video/the-color-of-space-a-nasa-documentary-showcasing-the-stories-of-black-astronauts/",img:"https://i.ytimg.com/vi/S6vYHdH0AeE/hqdefault.jpg",d:"Complete documentary film, 50 minutes. Seven Black astronauts tell how they reached NASA and what they found in space. Credit: NASA."},
+{t:"Wing It!",y:2023,lang:"Silent",lic:"CC BY 4.0",id:"wing_it",d:"Complete short film, 4 minutes. An engineer cat and an excitable dog build a rocket together, with predictable chaos. Credit: Blender Studio."},
+{t:"Planetary Defenders",y:2025,lang:"English",lic:"Public Domain / NASA",embed:"https://www.youtube-nocookie.com/embed/xIjuBrPlxTU?autoplay=1&rel=0",src:"https://plus.nasa.gov/video/planetary-defenders/",img:"https://i.ytimg.com/vi/xIjuBrPlxTU/hqdefault.jpg",d:"Complete documentary film, 75 minutes. NASA scientists and engineers find, track and plan against asteroids that could threaten Earth. Credit: NASA."},
+{t:"Cosmic Dawn: The James Webb Space Telescope",y:2025,lang:"English",lic:"Public Domain / NASA",embed:"https://www.youtube-nocookie.com/embed/uSMGENDH_QI?autoplay=1&rel=0",src:"https://www.nasa.gov/cosmicdawn/",img:"https://i.ytimg.com/vi/uSMGENDH_QI/hqdefault.jpg",d:"Complete documentary film, 97 minutes. The 25-year story of building, testing and launching the James Webb Space Telescope. Credit: NASA."},
+{t:"Singularity",y:2026,lang:"Silent",lic:"CC BY 4.0",embed:"https://www.youtube-nocookie.com/embed/l5OZu-IrXpw?autoplay=1&rel=0",src:"https://studio.blender.org/blog/singularity-premiere/",img:"https://i.ytimg.com/vi/l5OZu-IrXpw/hqdefault.jpg",d:"Complete short film, 7 minutes. No dialogue: a small space creature loses its icy home to a cosmic event and searches for shelter. Credit: Blender Studio."}
+
 ];
 let classicLang='all',classicAsc=true;
 function renderClassic(){
- const items=CLASSIC.filter(c=>classicLang==='all'||c.lang===classicLang)
+ const items=CLASSIC.map((c,i)=>Object.assign({},c,{_i:i}))
+  .filter(c=>classicLang==='all'||c.lang===classicLang||(classicLang==='modern'&&c.y>=2005))
   .slice().sort((a,b)=>classicAsc?a.y-b.y:b.y-a.y);
  document.getElementById('classic-grid').innerHTML=items.map(c=>
- `<article class="card"><div class="classic-tile"><div class="yr">${c.y}</div><div class="tt">${c.t}</div></div>
+ `<article class="card">${c.img?`<img src="${c.img}" alt="${c.t} poster" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">`:`<div class="classic-tile"><div class="yr">${c.y}</div><div class="tt">${c.t}</div></div>`}
  <div class="info"><h3>${c.t} (${c.y})</h3><p class="desc">${c.d}</p>
  <div class="tags"><span class="tag gold">${c.lang}</span><span class="tag green">${c.lic}</span><span class="tag">Watch online</span></div>
- <button class="watchbtn" onclick="playClassic('${c.id}','${c.t.replace(/'/g,'')} (${c.y})')">▶ Watch</button>
- <a class="srcbtn" href="https://archive.org/details/${c.id}" target="_blank" rel="noopener">Source &amp; rights</a>
+ <button class="watchbtn" onclick="playClassic(${c._i})">▶ Watch</button>
+ <a class="srcbtn" href="${c.src||('https://archive.org/details/'+c.id)}" target="_blank" rel="noopener">Source &amp; rights</a>
  </div></article>`).join('');
 }
 function classicFilter(lang,btn){classicLang=lang;
  btn.parentElement.querySelectorAll('button').forEach(b=>{if(!b.textContent.startsWith('Sort'))b.classList.remove('on')});
  btn.classList.add('on');renderClassic();}
 function classicSort(btn){classicAsc=!classicAsc;btn.textContent='Sort: '+(classicAsc?'Old → New':'New → Old');renderClassic();}
-function playClassic(id,title){
- document.getElementById('classic-player-title').textContent=title;
- document.getElementById('classic-frame').src='https://archive.org/embed/'+id+'?autoplay=1';
- document.getElementById('classic-src').href='https://archive.org/details/'+id;
+function playClassic(i){
+ const c=CLASSIC[i];
+ document.getElementById('classic-player-title').textContent=c.t+' ('+c.y+')';
+ document.getElementById('classic-frame').src=c.embed||('https://archive.org/embed/'+c.id+'?autoplay=1');
+ document.getElementById('classic-src').href=c.src||('https://archive.org/details/'+c.id);
  document.getElementById('classic-player').classList.add('open');document.body.style.overflow='hidden';}
 function closeClassic(){
  document.getElementById('classic-frame').src='';
@@ -239,7 +259,7 @@ renderClassic();
 
 <section class="section"><div class="panel">
 <h2>🎞️ Film Catalog — 173 films &amp; stories</h2>
-<p class="desc" style="font-size:16px">17 films are scheduled or published with a YouTube link, and 156 are ready for the daily uploads. Films and stories only. The goal is <b>1,000 films</b>. Posters are shots taken from the videos. Plus 61 classic public-domain and Creative Commons films (1902–2019) to watch online above. Browse the rows above, or search from the top of the page.</p>
+<p class="desc" style="font-size:16px">17 films are scheduled or published with a YouTube link, and 156 are ready for the daily uploads. Films and stories only. The goal is <b>1,000 films</b>. Posters are shots taken from the videos. Plus 77 complete public-domain, Creative Commons and NASA films (1902-2026) to watch online above, including modern films from 2005 to 2026. Browse the rows above, or search from the top of the page.</p>
 <button class="play" onclick="share('Stars Films')">📣 Share this site</button>
 </div></section>
 
