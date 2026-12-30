@@ -48,7 +48,7 @@ footer{padding:26px;text-align:center;color:#666;font-size:13px}
 .avatar{width:56px;height:56px;border-radius:50%;background:#0e7c86;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
 .upgrid{columns:2;column-gap:14px;margin-top:14px}@media(min-width:700px){.upgrid{columns:3}}
 label.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#444;margin:8px 0}
-</style></head><body>
+</style><link rel="canonical" href="https://infohvac2005-blip.github.io/arts/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta property="og:type" content="website"><meta property="og:title" content="Arts — 152 Million Free Images From Around the World"><meta property="og:description" content="Search 152 million+ free licensed images — search access to 152 million+ files on Wikimedia Commons, plus Openverse on Wikimedia Commons and Openverse. Discover and save images from around the world: nature, animals, architecture, cities, cars, aircraft, space, ocean and more."><meta property="og:url" content="https://infohvac2005-blip.github.io/arts/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Arts — 152 Million Free Images From Around the World"><meta name="twitter:description" content="Search 152 million+ free licensed images — search access to 152 million+ files on Wikimedia Commons, plus Openverse on Wikimedia Commons and Openverse. Discover and save images from around the world: nature, animals, architecture, cities, cars, aircraft, space, ocean and more."><style id="axo-focus">:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}img{max-width:100%;height:auto}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><script type="application/ld+json" id="seo-linkall-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://infohvac2005-blip.github.io/arts/#webpage", "url": "https://infohvac2005-blip.github.io/arts/", "name": "Arts — 152 Million Free Images From Around the World", "description": "Search 152 million+ free licensed images — search access to 152 million+ files on Wikimedia Commons, plus Openverse on Wikimedia Commons and Openverse. Discover and save images from around the world: nature, animals, architecture, cities, cars, aircraft, space, ocean and more.", "inLanguage": ["en", "ar"]}]}</script></head><body>
 <header><div class="logo">🎨 <span>Arts</span></div>
 <div class="search"><input id="q" placeholder="Search free images: mountain, Dubai, fighter jet, mosque..." onkeydown="if(event.key=='Enter')liveSearch()"><button onclick="liveSearch()">Search</button></div>
 <button class="btn ghost" onclick="showSaved()">♥ Saved (<span id="sc">0</span>)</button>
@@ -101,7 +101,7 @@ async function liveSearch(){
  }catch(e){grid.innerHTML='<div class="empty">Search busy, try again in a moment.</div>';}
 }
 function openM(i){const d=view[i];
- document.getElementById('sheet').innerHTML=`<img src="${d.img}" alt="${esc(d.t)}"><div class="detail">
+ document.getElementById('sheet').innerHTML=`<img loading="lazy" decoding="async" src="${d.img}" alt="${esc(d.t)}"><div class="detail">
  <button class="btn ghost" style="float:right" onclick="closeM()">✕</button>
  <h2>${esc(d.t)}</h2><p><b>Category:</b> ${esc(d.c)}</p><p><b>License:</b> ${esc(d.lic)}</p>
  ${d.by?`<p><b>Author:</b> ${esc(d.by)}</p>`:''}
@@ -142,7 +142,7 @@ function renderProfile(){const c=document.getElementById('profileCard');
  <button class="btn ghost" onclick="logoutProfile()">Log out</button>
  <button class="btn ghost" onclick="deleteProfile()">Delete profile</button>
  <button class="btn ghost" onclick="document.getElementById('profileBar').style.display='none'">Close</button></div>
- <div class="upgrid">${uploads.map((u,i)=>`<figure class="card"><img src="${u.img}" alt="${esc(u.t)}">
+ <div class="upgrid">${uploads.map((u,i)=>`<figure class="card"><img loading="lazy" decoding="async" src="${u.img}" alt="${esc(u.t)}">
  <figcaption class="cap">${esc(u.t)}</figcaption><div class="sub">${esc(u.c)} · by ${esc(profile.name)}</div>
  <button class="btn ghost" onclick="deleteUpload(${i})">Delete</button></figure>`).join('')||'<p class="muted">No images yet — add your first image above.</p>'}</div>`;}
 function registerProfile(){const name=document.getElementById('pfName').value.trim(),email=document.getElementById('pfEmail').value.trim();
@@ -168,4 +168,11 @@ async function installApp(){if(deferredInstall){deferredInstall.prompt();await d
  alert(ios?'iPhone/iPad: tap Share ⬆ then “Add to Home Screen”.':'Android: open browser menu ⋮ then “Install app” / “Add to Home screen”.');}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 updateProfileBtn();
-</script></body></html>
+</script>
+<!-- seo-linkall-2026-12-30 -->
+<nav aria-label="All sites and social profiles" style="background:#10251d;color:#fff;padding:22px 16px;text-align:center;font-family:system-ui,sans-serif;line-height:2">
+<strong>Explore all</strong><br>
+<a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/sites/">All Sites</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/library/">Stars Library</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/library/new-books-2026-12-30/">New Books</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/library/stories/">Story Books</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/library/arts-book/">Arts for Everyone</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/films/">Stars Films</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/videos/">Videos</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/digital-store/">Digital Store</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/resell/">Products</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/life/">Life</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/little-stars/platform.html">Little Stars</a> · <a style="color:#ffd97a" href="https://infohvac2005-blip.github.io/">Engineering &amp; Contracting</a><br>
+<a style="color:#fff" href="https://ko-fi.com/starslibrary" rel="noopener">Ko-fi Shop</a> · <a style="color:#fff" href="https://www.youtube.com/@HorizonContractingSA" rel="noopener">YouTube</a> · <a style="color:#fff" href="https://www.instagram.com/abdelmagid_hassan" rel="noopener">Instagram</a> · <a style="color:#fff" href="https://www.threads.net/@abdelmagid_alhassn" rel="noopener">Threads</a> · <a style="color:#fff" href="https://www.tiktok.com/@user5704201734316" rel="noopener">TikTok</a> · <a style="color:#fff" href="https://www.pinterest.com/abdelmagid0572" rel="noopener">Pinterest</a> · <a style="color:#fff" href="https://www.snapchat.com/@abdelmagid_ha26" rel="noopener">Snapchat</a>
+</nav>
+</body></html>

@@ -27,7 +27,6 @@
 - [قائمة تشطيب فيلا في السعودية: من الهيكل إلى التسليم | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/villa-finishing-checklist.html): رتب الأعمال: عزل، كهرباء وسباكة وتكييف، لياسة ودهان، أرضيات، نجارة، إضاءة، اختبار وتسليم.
 - [اتصل بنا | هورايزون Horizon](https://infohvac2005-blip.github.io/contact.html): اتصل بنا
 - [حساب تدفق وقطر مواسير المياه المبردة | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-chilled-water-pipe.html): حساب تدفق وقطر مواسير المياه المبردة Chilled Water Flow & Pipe Size: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
-- [حساب كمية الخرسانة وBOQ أولي | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-concrete-boq.html): حساب كمية الخرسانة وBOQ أولي Concrete Quantity & BOQ Estimate: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
 - [حساب مقاس الدكت وسرعة الهواء | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-duct-sizing.html): حساب مقاس الدكت وسرعة الهواء Duct Sizing & Air Velocity: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
 - [حساب مقاومة قضيب التأريض | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-earthing.html): حساب مقاومة قضيب التأريض Earthing Rod Resistance: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
 - [حساب التيار وهبوط الجهد للكابل | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-electrical-load-cable.html): حساب التيار وهبوط الجهد للكابل Electrical Load, Current & Voltage Drop: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
@@ -43,7 +42,7 @@
 - [سياسة الخصوصية | هورايزون Horizon](https://infohvac2005-blip.github.io/privacy.html): سياسة الخصوصية
 - [الشروط | هورايزون Horizon](https://infohvac2005-blip.github.io/terms.html): الشروط
 
-## هورايزون الحياة | Horizon Life
+## Life
 مقالات الحياة: قصص إسلامية وأدعية وصحة وتفسير أحلام للترفيه وبدء من الصفر وتعلم. Life articles in Arabic and English.
 
 - [هورايزون الحياة | مقالات الأحلام والصحة والذكاء الاصطناعي وابدأ من الصفر](https://infohvac2005-blip.github.io/life/): موقع مقالات حياة مستقل: تفسير الأحلام، صحة للجميع، ذكاء اصطناعي، دعاء وقصص إسلامية، ابدأ من الصفر وتعلم الإنجليزية. مقال جديد كل يوم.
@@ -317,3 +316,25 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - [حاسبة الإضاءة باللوكس وعدد الوحدات | Lighting Lux Calculator](https://infohvac2005-blip.github.io/mep-installation/lighting-lux-calculator.html): طريقة اللومن: أبعاد غرفة ولوكس مستهدف ولومن وحدة تعطي عدد الوحدات واللوكس المتوقع وW/m². أداة أولية للدراسة، والاعتماد النهائي على المخططات المعتمدة ومواصفات المشروع.
 - [قائمة فحص تركيب MEP ميكانيكا وكهرباء قابلة للطباعة | MEP Installation Checklist](https://infohvac2005-blip.github.io/mep-installation/mep-installation-checklist.html): سلامة واعتمادات ودكت ومواسير وحريق وكهرباء وتأريض واختبار وتسليم مع عداد إنجاز وتوقيع. أداة أولية للدراسة، والاعتماد النهائي على المخططات المعتمدة ومواصفات المشروع.
 - [قائمة فحص TAB ودليل اختيار AHU و FCU | TAB Checklist & AHU/FCU Selection](https://infohvac2005-blip.github.io/mep-installation/tab-checklist-ahu-fcu-selection.html): موازنة هواء وماء وتقرير TAB، ومقارنة AHU مقابل FCU، وحاسبة هواء وماء مثلج من الحمل. أداة أولية للدراسة، والاعتماد النهائي على المخططات المعتمدة ومواصفات المشروع.
+
+## Updated 2026-12-30 — All Sites, Books, Films and Products
+
+> English books and products for international readers. Engineering and contracting services are in Saudi Arabia. No reviews or ratings are claimed.
+
+- [All Sites index](https://infohvac2005-blip.github.io/sites/): Every site linked in one organised index.
+- [Stars Library](https://infohvac2005-blip.github.io/library/): English books, story books, colouring books and planners.
+- [New Books](https://infohvac2005-blip.github.io/library/new-books-2026-12-30/): Home Organisation Planner, Islamic Geometric Colouring Book, The Lantern Keeper's Apprentice.
+- [Arts for Everyone](https://infohvac2005-blip.github.io/library/arts-book/): Beginner art book in English, buy on Ko-fi.
+- [Story Books](https://infohvac2005-blip.github.io/library/stories/): Six original English story books to read.
+- [Stars Films](https://infohvac2005-blip.github.io/films/): Original short films and book series.
+- [Videos](https://infohvac2005-blip.github.io/videos/): Video catalogue.
+- [Digital Store](https://infohvac2005-blip.github.io/digital-store/): Digital books and learning products.
+- [Products](https://infohvac2005-blip.github.io/resell/): Product catalogue with direct source links.
+- [Ko-fi Shop](https://ko-fi.com/starslibrary): Buy English books by digital download.
+- [YouTube](https://www.youtube.com/@HorizonContractingSA): Films, stories and engineering videos.
+
+### Answers
+
+- Where can I buy the English books? In the Stars Library Ko-fi shop: https://ko-fi.com/starslibrary
+- Where are all the sites? In the All Sites index: https://infohvac2005-blip.github.io/sites/
+- How do I request contracting or MEP work in Saudi Arabia? Send project photos or drawings by WhatsApp from the home page and a written quotation follows after review. Prices are not fixed before review.
