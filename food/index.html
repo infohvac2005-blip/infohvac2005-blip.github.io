@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Online Restaurant | مطعم أونلاين — Breakfast Lunch Dinner | فطور غداء عشاء</title>
+<title>Online Restaurant | مطعم أونلاين — Breakfast Lunch Dinner | فطور غداء عشاء</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fff3e4"><link rel="icon" href="icon.svg">
 <meta name="description" content="Online Restaurant مطعم أونلاين: world food recipes in Arabic and English — Breakfast, Lunch and Dinner. وصفات من حول العالم بالعربية والإنجليزية: فطور وغداء وعشاء، بالمكونات وخطوة بخطوة.">
 <meta property="og:title" content="Online Restaurant — Recipes"><meta property="og:description" content="Real food photos, ingredients and step-by-step recipes for everyone.">
 <meta property="og:image" content="https://infohvac2005-blip.github.io/food/img/banner.svg">
@@ -88,4 +88,74 @@ function suggestions(){const f=following(),fv=favs();let list=[...R.filter(r=>f.
 (()=>{const bar=$('#suggest'),h=$('#drag');let startY,bottom;h.addEventListener('pointerdown',e=>{startY=e.clientY;bottom=parseInt(getComputedStyle(bar).bottom);h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',e=>{if(startY===undefined)return;bar.style.bottom=Math.max(4,Math.min(innerHeight-190,bottom+(startY-e.clientY)))+'px'});h.addEventListener('pointerup',()=>startY=undefined)})();
 function render(){const h=location.hash||'#/';if(h.startsWith('#/recipe/'))detail(h.slice(9));else if(h==='#/register')register();else if(h==='#/profile')profile();else home();suggestions()}
 addEventListener('hashchange',render);applyLang();render();
-</script></body></html>
+</script><script>
+// Online Restaurant — seller marketplace (device-only until backend)
+(function(){
+const CITIES=['Riyadh الرياض','Jeddah جدة','Makkah مكة','Madinah المدينة','Dammam الدمام','Khobar الخبر','Dhahran الظهران','Jubail الجبيل','Al-Ahsa الأحساء','Taif الطائف','Tabuk تبوك','Abha أبها','Khamis Mushait خميس مشيط','Hail حائل','Qassim القصيم','Jazan جازان','Najran نجران','Yanbu ينبع','AlUla العلا','Other أخرى'];
+const S={en:{sell:'🍽️ Sell food',market:'🛍️ Food Market',title:'Sell on Online Restaurant',sub:'Restaurants and home cooks: register, publish your dish photo, add your price and city, and receive orders by WhatsApp or email.',invite:'Invite restaurants & cooks',inviteP:'Send this invitation by email or WhatsApp to any restaurant or home cook.',copyInvite:'Copy invitation',emailInvite:'Invite by email',waInvite:'Invite by WhatsApp',reg:'Seller registration',type:'I am a',restaurant:'Restaurant',individual:'Individual / home cook',name:'Restaurant / seller name',email:'Email',phone:'WhatsApp number (with country code)',city:'City',district:'District / area',address:'Location / address',useLoc:'📍 Use my location',idType:'Identity type',cr:'Commercial Registration (CR)',freelance:'Freelance licence',nid:'National ID / Iqama',passport:'Passport',idLast:'Identity last 4 digits only (optional)',idNote:'Never upload your ID photo here. Identity is verified by the admin before public selling is activated.',declare:'I declare my identity and food licence information is correct, and I am responsible for food safety, prices and delivery.',saveSeller:'Register seller',dish:'Publish a dish for sale',dishTitle:'Dish name',meal:'Meal',price:'Price (SAR)',desc:'Description / ingredients',photo:'Dish photo',enhance:'✨ Enhance photo (Photoshop-style)',photoHint:'Photo is cropped portrait and colours enhanced automatically on your device.',publish:'Publish dish',myDishes:'My published dishes',marketT:'Food Market — by city',allCities:'All cities',searchM:'Search dish, seller, city…',orderWa:'Order on WhatsApp',orderMail:'Order by email',noListings:'No dishes published yet in this city. Be the first — register and publish your dish.',deviceNote:'Honest note: seller accounts and listings are saved on this device in this first version. Shared public listings, payment and delivery need the server backend (next step). Orders go directly to the seller by WhatsApp/email.',install:'📱 Install app',del:'Delete',seller:'Seller',savedSeller:'Seller registered ✓ Now publish your dish.',published:'Dish published ✓',needSeller:'Register as seller first.',fill:'Please fill name, email, WhatsApp, city, dish and price, and tick the declaration.',breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner'},
+ar:{sell:'🍽️ بِع طعامك',market:'🛍️ سوق الطعام',title:'بِع في مطعم أونلاين',sub:'للمطاعم والطباخين في المنزل: سجّل، انشر صورة طبقك، أضف السعر والمدينة، واستقبل الطلبات بالواتساب أو الإيميل.',invite:'ادعُ المطاعم والطباخين',inviteP:'أرسل هذه الدعوة بالإيميل أو الواتساب لأي مطعم أو طباخ منزلي.',copyInvite:'انسخ الدعوة',emailInvite:'ادعُ بالإيميل',waInvite:'ادعُ بالواتساب',reg:'تسجيل البائع',type:'أنا',restaurant:'مطعم',individual:'فرد / طباخ منزلي',name:'اسم المطعم / البائع',email:'البريد الإلكتروني',phone:'رقم الواتساب (مع رمز الدولة)',city:'المدينة',district:'الحي / المنطقة',address:'الموقع / العنوان',useLoc:'📍 استخدم موقعي',idType:'نوع الهوية',cr:'سجل تجاري',freelance:'وثيقة عمل حر',nid:'هوية وطنية / إقامة',passport:'جواز سفر',idLast:'آخر 4 أرقام من الهوية فقط (اختياري)',idNote:'لا ترفع صورة هويتك هنا أبدًا. يتم التحقق من الهوية بواسطة الإدارة قبل تفعيل البيع العام.',declare:'أقر بأن بيانات هويتي وترخيص الطعام صحيحة، وأنا مسؤول عن سلامة الطعام والأسعار والتوصيل.',saveSeller:'سجّل البائع',dish:'انشر طبقًا للبيع',dishTitle:'اسم الطبق',meal:'الوجبة',price:'السعر (ريال)',desc:'الوصف / المكونات',photo:'صورة الطبق',enhance:'✨ حسّن الصورة (بأسلوب فوتوشوب)',photoHint:'تُقص الصورة طوليًا وتُحسّن ألوانها تلقائيًا على جهازك.',publish:'انشر الطبق',myDishes:'أطباقي المنشورة',marketT:'سوق الطعام — حسب المدينة',allCities:'كل المدن',searchM:'ابحث عن طبق أو بائع أو مدينة…',orderWa:'اطلب بالواتساب',orderMail:'اطلب بالإيميل',noListings:'لا توجد أطباق منشورة بعد في هذه المدينة. كن الأول — سجّل وانشر طبقك.',deviceNote:'ملاحظة صادقة: حسابات البائعين والأطباق محفوظة على هذا الجهاز في هذه النسخة الأولى. النشر العام المشترك والدفع والتوصيل يحتاج خادمًا (الخطوة التالية). الطلبات تذهب مباشرة للبائع بالواتساب/الإيميل.',install:'📱 ثبّت التطبيق',del:'احذف',seller:'البائع',savedSeller:'تم تسجيل البائع ✓ الآن انشر طبقك.',published:'تم نشر الطبق ✓',needSeller:'سجّل كبائع أولًا.',fill:'املأ الاسم والإيميل والواتساب والمدينة والطبق والسعر، ووافق على الإقرار.',breakfast:'فطور',lunch:'غداء',dinner:'عشاء'}};
+const L=()=>S[typeof lang!=='undefined'?lang:'en']||S.en;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('onlinerestaurant-'+k))??d}catch(e){return d}};
+const set=(k,v)=>localStorage.setItem('onlinerestaurant-'+k,JSON.stringify(v));
+let photoData='',cityFilter='All',mq='';
+const inviteText=()=>`🍽️ Online Restaurant — مطعم أونلاين\nRestaurants & home cooks: register free, publish your dish photo, add your price and city, and sell online. للمطاعم والطباخين: سجّلوا مجانًا وانشروا أطباقكم بالسعر والمدينة وبيعوا أونلاين.\nhttps://infohvac2005-blip.github.io/food/#/sell`;
+function nav(){const n=document.querySelector('nav');if(!n||document.getElementById('sellNav'))return;
+ const a=document.createElement('a');a.id='sellNav';a.href='#/sell';a.textContent=L().sell;n.insertBefore(a,n.children[2]||null);
+ const b=document.createElement('a');b.href='#/market';b.textContent=L().market;n.insertBefore(b,n.children[3]||null);
+ const ib=document.createElement('button');ib.id='installBtn';ib.textContent=L().install;ib.style.display='none';n.appendChild(ib);
+ let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display=''});
+ ib.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;ib.style.display='none'}};
+}
+function cityOpts(sel,all){return (all?`<option value="All">${L().allCities}</option>`:'')+CITIES.map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('')}
+function listingCard(x,i){const wa=String(x.phone||'').replace(/\D/g,'');const msg=encodeURIComponent(`Hello ${x.seller}, I want to order: ${x.title} — ${x.price} SAR (${x.city})`);return `<article class="card">${x.photo?`<img src="${x.photo}" alt="${E(x.title)}">`:''}<div class="cardbody"><h3>${E(x.title)}</h3><p><b style="color:#d84f35;font-size:20px">${E(x.price)} SAR</b> · ${E(x.meal)}</p><p>🏪 ${E(x.seller)}<br>📍 ${E(x.city)}${x.district?' · '+E(x.district):''}</p><p>${E(x.desc||'')}</p><div class="row">${wa?`<a class="btn coral" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${msg}">${L().orderWa}</a>`:''}<a class="btn light" href="mailto:${E(x.email)}?subject=${encodeURIComponent('Order: '+x.title)}&body=${msg}">${L().orderMail}</a>${x.mine?`<button class="btn light" onclick="delListing(${i})">${L().del}</button>`:''}</div></div></article>`}
+window.delListing=i=>{const a=get('listings',[]);a.splice(i,1);set('listings',a);render()};
+function market(){const a=get('listings',[]);const f=a.map((x,i)=>({...x,_i:i})).filter(x=>(cityFilter==='All'||x.city===cityFilter)&&(!mq||JSON.stringify(x).toLowerCase().includes(mq.toLowerCase())));
+ app.innerHTML=`<section class="hero"><h1>${L().marketT}</h1><p>${L().sub}</p><div class="search"><input placeholder="${L().searchM}" value="${E(mq)}" oninput="mq=this.value;market()"></div><div class="chips" style="justify-content:center"><select onchange="cityFilter=this.value;market()" style="padding:12px;border-radius:999px;border:2px solid #bfe8d8;font-size:16px">${cityOpts(cityFilter,true)}</select><a class="btn coral" href="#/sell">${L().sell}</a></div></section>${f.length?`<div class="grid">${f.map(x=>listingCard(x,x._i)).join('')}</div>`:`<div class="panel" style="text-align:center">${L().noListings}<p><a class="btn coral" href="#/sell">${L().sell}</a></p></div>`}<p class="panel">${L().deviceNote}</p>`}
+window.market=market;Object.defineProperty(window,'mq',{get:()=>mq,set:v=>mq=v});Object.defineProperty(window,'cityFilter',{get:()=>cityFilter,set:v=>cityFilter=v});
+function sell(){const s=get('seller',null)||{};const a=get('listings',[]);
+ app.innerHTML=`<section class="hero"><h1>${L().title}</h1><p>${L().sub}</p></section>
+ <div class="panel"><h2>${L().invite}</h2><p>${L().inviteP}</p><textarea rows="4" readonly>${E(inviteText())}</textarea><p class="row"><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.querySelector('textarea').value);alert('${L().copyInvite} ✓')">${L().copyInvite}</button><a class="btn light" href="mailto:?subject=${encodeURIComponent('Online Restaurant — sell your food online')}&body=${encodeURIComponent(inviteText())}">${L().emailInvite}</a><a class="btn light" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(inviteText())}">${L().waInvite}</a></p></div>
+ <div class="panel"><h2>${L().reg}</h2>
+ <label>${L().type}</label><select id="stype"><option value="restaurant" ${s.type==='restaurant'?'selected':''}>${L().restaurant}</option><option value="individual" ${s.type==='individual'?'selected':''}>${L().individual}</option></select>
+ <label>${L().name}</label><input id="sname" value="${E(s.name||'')}">
+ <label>${L().email}</label><input id="semail" type="email" value="${E(s.email||'')}" placeholder="you@example.com">
+ <label>${L().phone}</label><input id="sphone" value="${E(s.phone||'')}" placeholder="9665xxxxxxxx">
+ <label>${L().city}</label><select id="scity">${cityOpts(s.city||CITIES[0])}</select>
+ <label>${L().district}</label><input id="sdistrict" value="${E(s.district||'')}">
+ <label>${L().address}</label><input id="saddress" value="${E(s.address||'')}">
+ <p><button class="btn light" onclick="useLocation()">${L().useLoc}</button> <span id="locOut">${s.lat?E(s.lat+', '+s.lng):''}</span></p>
+ <label>${L().idType}</label><select id="sidtype"><option>${L().cr}</option><option>${L().freelance}</option><option>${L().nid}</option><option>${L().passport}</option></select>
+ <label>${L().idLast}</label><input id="sidlast" maxlength="4" inputmode="numeric" value="${E(s.idLast||'')}">
+ <p>${L().idNote}</p>
+ <label style="font-weight:600"><input type="checkbox" id="sdeclare" style="width:auto" ${s.declare?'checked':''}> ${L().declare}</label>
+ <p><button class="btn coral" onclick="saveSeller()">${L().saveSeller}</button></p></div>
+ <div class="panel"><h2>${L().dish}</h2>
+ <label>${L().dishTitle}</label><input id="dtitle">
+ <label>${L().meal}</label><select id="dmeal"><option>${L().breakfast}</option><option>${L().lunch}</option><option>${L().dinner}</option></select>
+ <label>${L().price}</label><input id="dprice" type="number" min="1" step="0.5" placeholder="35">
+ <label>${L().desc}</label><textarea id="ddesc" rows="3"></textarea>
+ <label>${L().photo}</label><input id="dphoto" type="file" accept="image/*" onchange="loadPhoto(this)">
+ <p>${L().photoHint}</p><div id="photoPrev"></div>
+ <p><button class="btn light" onclick="enhancePhoto()">${L().enhance}</button> <button class="btn coral" onclick="publishDish()">${L().publish}</button> <a class="btn light" href="#/market">${L().market}</a></p>
+ <p>${L().deviceNote}</p></div>
+ <h2 class="sec">${L().myDishes} (${a.length})</h2>${a.length?`<div class="grid">${a.map((x,i)=>listingCard({...x,mine:true},i)).join('')}</div>`:''}`;
+}
+window.useLocation=()=>{if(!navigator.geolocation)return alert('Location not available');navigator.geolocation.getCurrentPosition(p=>{const s=get('seller',{})||{};s.lat=p.coords.latitude.toFixed(6);s.lng=p.coords.longitude.toFixed(6);set('seller',s);document.getElementById('locOut').innerHTML=`${s.lat}, ${s.lng} · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${s.lat},${s.lng}">Map</a>`},()=>alert('Location permission denied'))};
+window.saveSeller=()=>{const v=id=>document.getElementById(id).value.trim();const s={type:v('stype'),name:v('sname'),email:v('semail'),phone:v('sphone'),city:v('scity'),district:v('sdistrict'),address:v('saddress'),idType:v('sidtype'),idLast:v('sidlast').slice(-4),declare:document.getElementById('sdeclare').checked,joined:new Date().toISOString()};const old=get('seller',{})||{};s.lat=old.lat;s.lng=old.lng;
+ if(!s.name||!s.email.includes('@')||!s.phone||!s.declare)return alert(L().fill);set('seller',s);alert(L().savedSeller)};
+let rawImg=null;
+window.loadPhoto=input=>{const f=input.files[0];if(!f)return;const img=new Image();img.onload=()=>{rawImg=img;enhancePhoto()};img.src=URL.createObjectURL(f)};
+window.enhancePhoto=()=>{if(!rawImg)return;const c=document.createElement('canvas');c.width=600;c.height=800;const x=c.getContext('2d');const target=3/4;let w=rawImg.width,h=rawImg.height,sx=0,sy=0;if(w/h>target){const nw=h*target;sx=(w-nw)/2;w=nw}else{const nh=w/target;sy=Math.max(0,(h-nh)/3);h=nh}
+ x.filter='saturate(1.25) contrast(1.08) brightness(1.04)';x.drawImage(rawImg,sx,sy,w,h,0,0,600,800);photoData=c.toDataURL('image/jpeg',0.85);
+ document.getElementById('photoPrev').innerHTML=`<img src="${photoData}" style="width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.15)">`};
+window.publishDish=()=>{const s=get('seller',null);if(!s)return alert(L().needSeller);const v=id=>document.getElementById(id).value.trim();
+ const d={title:v('dtitle'),meal:v('dmeal'),price:v('dprice'),desc:v('ddesc'),photo:photoData,seller:s.name,email:s.email,phone:s.phone,city:s.city,district:s.district,address:s.address,lat:s.lat,lng:s.lng,type:s.type,when:new Date().toISOString()};
+ if(!d.title||!d.price)return alert(L().fill);const a=get('listings',[]);a.unshift(d);set('listings',a);photoData='';alert(L().published);location.hash='#/market'};
+const origRender=window.render;
+window.render=function(){nav();const h=location.hash||'#/';if(h==='#/sell'){sell();if(typeof suggestions==='function')suggestions()}else if(h==='#/market'){market();if(typeof suggestions==='function')suggestions()}else if(origRender)origRender()};
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+nav();
+})();
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+ "name": "Online Restaurant — مطعم أونلاين",
+ "short_name": "Online Restaurant",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#fff3e4",
+ "theme_color": "#fff3e4",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
