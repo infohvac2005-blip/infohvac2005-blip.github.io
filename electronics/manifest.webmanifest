@@ -1,0 +1,1 @@
+{"name": "Diamond Electronics", "short_name": "Electronics", "start_url": ".", "display": "standalone", "background_color": "#fffaf0", "theme_color": "#dff5e9", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
