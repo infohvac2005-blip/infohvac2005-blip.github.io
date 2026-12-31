@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-label="Diamond Low-Level Programming banner">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff7df"/><stop offset="0.55" stop-color="#dff5e9"/><stop offset="1" stop-color="#fff3cf"/></linearGradient></defs>
+<rect width="1600" height="520" fill="url(#g)"/>
+<circle cx="1420" cy="70" r="170" fill="#ffffff" opacity="0.5"/><circle cx="90" cy="470" r="130" fill="#ffffff" opacity="0.45"/>
+<text x="80" y="96" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="5" fill="#0f7a5c">◆ DIAMOND</text>
+<text x="80" y="196" font-family="Segoe UI,Arial,sans-serif" font-size="86" font-weight="bold" fill="#17352b">Low-Level Programming</text>
+<text x="80" y="262" font-family="Segoe UI,Arial,sans-serif" font-size="36" fill="#47665a">Assembly · C · Embedded · FPGA · GPU</text>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="#17352b">
+<rect x="80" y="310" width="360" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="112" y="348">⚙️ Machine &amp; Assembly</text>
+<rect x="460" y="310" width="240" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="492" y="348">🎯 Systems</text>
+<rect x="720" y="310" width="240" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="752" y="348">🔌 Embedded</text>
+<rect x="80" y="388" width="360" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="112" y="426">🔷 Hardware / FPGA</text>
+<rect x="460" y="388" width="240" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="492" y="426">🚀 GPU &amp; Parallel</text>
+<rect x="720" y="388" width="240" height="58" rx="29" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/><text x="752" y="426">🧠 Compiler &amp; VM</text>
+</g>
+<g><rect x="1180" y="140" width="250" height="250" rx="30" fill="#ffffff" stroke="#d9b45b" stroke-width="6"/>
+<g stroke="#0f7a5c" stroke-width="8" stroke-linecap="round"><path d="M1240 140v-46M1305 140v-46M1370 140v-46M1240 436v-46M1305 436v-46M1370 436v-46M1180 205h-46M1180 270h-46M1180 335h-46M1476 205h-46M1476 270h-46M1476 335h-46"/></g>
+<text x="1305" y="262" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="bold" fill="#17352b">CPU</text>
+<text x="1305" y="312" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="27" fill="#0f7a5c">mov rax, 42</text>
+<circle cx="1305" cy="352" r="13" fill="#d9b45b"/></g>
+</svg>

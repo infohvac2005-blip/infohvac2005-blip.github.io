@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Assembly — RISC-V cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f7ee"/><stop offset="1" stop-color="#fff7df"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="120" fill="#ffffff" opacity="0.45"/><circle cx="730" cy="430" r="90" fill="#ffffff" opacity="0.35"/>
+<rect x="560" y="150" width="170" height="170" rx="22" fill="#ffffff" stroke="#d9b45b" stroke-width="5"/>
+<g stroke="#0f7a5c" stroke-width="6" stroke-linecap="round"><path d="M600 150v-34M645 150v-34M690 150v-34M600 354v-34M645 354v-34M690 354v-34M560 195h-34M560 240h-34M560 285h-34M764 195h-34M764 240h-34M764 285h-34"/></g>
+<text x="645" y="252" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="bold" fill="#17352b">CPU</text>
+<text x="48" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="900" letter-spacing="3" fill="#0f7a5c">◆ DIAMOND</text>
+<text x="48" y="150" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="bold" fill="#17352b"><tspan x="48" dy="0">Assembly — RISC-V</tspan></text>
+<rect x="48" y="330" width="470" height="64" rx="14" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/>
+<text x="72" y="372" font-family="Consolas,Menlo,monospace" font-size="27" fill="#0f7a5c">addi a0, zero, 42</text>
+<text x="48" y="448" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" fill="#47665a">⚙️ Machine &amp; Assembly</text>
+</svg>
