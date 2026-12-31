@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register — Diamond</title><meta name="description" content="Age-separated registration for gaming, apps, teaching and general use. Children under 13 register only with a parent or guardian.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#173b3a;background:linear-gradient(135deg,#fff3e4,#fffdf6 45%,#e6f7ef)}
+header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px}.logo b{color:#0aa6a6}.logo span{color:#ff7a59}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;border:0;background:#0aa6a6;color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font-size:16px}
+.btn.coral{background:#ff7a59}.btn.light{background:#fff;color:#0a7d7d;border:2px solid #0aa6a6}
+.banner{margin:0 16px;border-radius:26px;padding:34px 24px;background:linear-gradient(120deg,#ffe3c2,#fff8ea 50%,#c9f2df);border:1px solid #f2d8b8;text-align:center}
+.banner h1{margin:0;font-size:clamp(30px,6vw,52px)}.banner p{font-size:18px;margin:10px auto 0;max-width:760px}
+main{max-width:1060px;margin:22px auto;padding:0 16px 40px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border-radius:20px;padding:20px;border:1px solid #e8e2d4;box-shadow:0 6px 22px rgba(23,59,58,.07)}
+.card h3{margin:0 0 8px;font-size:21px}.card ul{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;background:#e6f7ef;color:#08706b;font-weight:800;font-size:13px}
+.tag.peach{background:#ffe9dd;color:#b34a2b}.tag.gold{background:#fff3cf;color:#8a6508}
+form.card{padding:24px}fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:900;font-size:19px;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.choice{display:block;background:#fffdf7;border:2px solid #eadfc9;border-radius:16px;padding:14px;cursor:pointer;line-height:1.4}
+.choice:has(input:checked){border-color:#0aa6a6;background:#e9faf4}
+.choice b{display:block;font-size:17px;margin-bottom:3px}
+label.field{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;padding:13px 14px;border:2px solid #d9e6df;border-radius:14px;font-size:16px;background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff8ea;border:1px solid #f2d8b8;border-radius:14px;padding:13px;margin-top:14px;line-height:1.5}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+#conditions{background:#eefaf5;border:1px solid #bfe8d6;border-radius:16px;padding:16px 18px;line-height:1.6}
+#conditions h3{margin:0 0 6px}#conditions ul{margin:6px 0;padding-left:20px}
+.note{color:#5a6d6b;font-size:14px;line-height:1.55}
+#error{display:none;background:#ffe9dd;border:1px solid #ffb59d;color:#8c3418;border-radius:14px;padding:13px 16px;margin-top:14px;font-weight:700}
+#result{display:none;margin-top:18px;background:#e9faf4;border:2px solid #0aa6a6;border-radius:20px;padding:22px;line-height:1.6}
+footer{text-align:center;padding:26px 16px 40px;color:#5a6d6b}
+.hidden{display:none!important}
+</style></head><body>
+<header><div class="logo"><b>DIA</b><span>MOND</span></div>
+<nav><a class="btn light" href="../diamond/">Home</a> <a class="btn light" href="../apps/">Apps</a> <a class="btn coral" href="https://ko-fi.com/starslibrary">♥ Donate Us</a></nav></header>
+
+<section class="banner"><h1>Register</h1>
+<p>First choose what you will use, then your age group. Children, teaching and general use are separated — each lane has its own conditions.</p></section>
+
+<main>
+<div class="lanes">
+<div class="card"><span class="tag peach">UNDER 13</span><h3>Children Safe Lane</h3>
+<ul><li>Parent or guardian registers — never the child alone</li><li>Nickname only, no full name, photo or address</li><li>No public chat, no purchases, no targeted ads</li><li>Learning, safe games and children's books only</li></ul></div>
+<div class="card"><span class="tag gold">AGE 13–17</span><h3>Teen Lane</h3>
+<ul><li>Parent or guardian must know and agree</li><li>No purchases without parent approval</li><li>Safe chat rules, never share personal details</li><li>Gaming, apps, teaching and general learning</li></ul></div>
+<div class="card"><span class="tag">AGE 18+</span><h3>Adult Lane</h3>
+<ul><li>Full gaming, apps, teaching and general access</li><li>You are responsible for your account and purchases</li><li>Respect other users — no abuse, spam or cheating</li><li>Teachers confirm their school or class use</li></ul></div>
+</div>
+
+<form class="card" id="regForm" novalidate>
+<fieldset><legend>1. What will you use?</legend><div class="choices" id="useChoices">
+<label class="choice"><input type="radio" name="use" value="gaming"> <b>🎮 Gaming</b>Games and game learning</label>
+<label class="choice"><input type="radio" name="use" value="apps"> <b>📱 Apps</b>Library, films, books and tools</label>
+<label class="choice"><input type="radio" name="use" value="teaching"> <b>🎓 Teaching</b>Classes, lessons and students</label>
+<label class="choice"><input type="radio" name="use" value="general"> <b>🌍 General</b>Books, films and learning</label>
+</div></fieldset>
+
+<fieldset><legend>2. Age group of the person who will use it</legend><div class="choices">
+<label class="choice"><input type="radio" name="age" value="under13"> <b>Under 13</b>Child — parent registers</label>
+<label class="choice"><input type="radio" name="age" value="teen"> <b>13–17</b>Teen — parent agrees</label>
+<label class="choice"><input type="radio" name="age" value="adult"> <b>18 or above</b>Adult</label>
+</div>
+<p class="note">We ask only the age group, not the exact birth date. Answer honestly — the age group decides the lane and its conditions.</p></fieldset>
+
+<div id="conditions"><h3>Conditions</h3><p>Choose the use and age group above and the exact conditions for that lane will appear here before you register.</p></div>
+
+<div id="childFields" class="hidden">
+<label class="field" for="nickname">Child nickname only (no full name)</label>
+<input type="text" id="nickname" maxlength="24" autocomplete="off" placeholder="Example: LittleReader">
+<label class="field" for="parentName">Parent / guardian name</label>
+<input type="text" id="parentName" autocomplete="name">
+<label class="field" for="parentEmail">Parent / guardian email</label>
+<input type="email" id="parentEmail" autocomplete="email">
+<label class="check"><input type="checkbox" id="parentConsent"><span>I am the parent or legal guardian, I give consent for this child to use the Children Safe Lane, and I understand there is no public chat, no purchases and no targeted ads for children.</span></label>
+</div>
+
+<div id="teenFields" class="hidden">
+<label class="field" for="teenName">Your name or nickname</label>
+<input type="text" id="teenName" maxlength="40" autocomplete="name">
+<label class="field" for="teenEmail">Your email</label>
+<input type="email" id="teenEmail" autocomplete="email">
+<label class="check"><input type="checkbox" id="teenConsent"><span>My parent or guardian knows and agrees. I will not buy anything, share personal details, or meet anyone from chat without my parent's approval.</span></label>
+</div>
+
+<div id="adultFields" class="hidden">
+<label class="field" for="adultName">Your name</label>
+<input type="text" id="adultName" maxlength="60" autocomplete="name">
+<label class="field" for="adultEmail">Your email</label>
+<input type="email" id="adultEmail" autocomplete="email">
+<div id="teacherField" class="hidden">
+<label class="field" for="school">School / class (teachers)</label>
+<input type="text" id="school" maxlength="80" placeholder="School name and class, if teaching">
+</div>
+</div>
+
+<label class="check"><input type="checkbox" id="terms"><span>I accept the conditions shown above for my lane, and I understand this registration is saved on this device only until a full account system opens — no password is asked or stored here.</span></label>
+
+<div id="error" role="alert"></div>
+<p style="margin-top:20px"><button class="btn" type="submit" style="font-size:18px;padding:14px 30px">Register</button></p>
+<p class="note">Privacy: we do not sell personal data. Children's data is kept to the minimum (nickname + parent contact). Parents can ask to delete a child's registration at any time. Never enter a password, card number or ID number on this page.</p>
+</form>
+
+<div id="result" role="status"></div>
+</main>
+<footer>◆ DIAMOND ◆ &nbsp;·&nbsp; <a href="../diamond/">Home</a> · <a href="../library/">Library</a> · <a href="../apps/">Apps</a> · <a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></footer>
+
+<script>
+var USE={gaming:"Gaming",apps:"Apps",teaching:"Teaching",general:"General"};
+var LANE={under13:"Children Safe Lane (under 13)",teen:"Teen Lane (13–17)",adult:"Adult Lane (18+)"};
+function conditionsFor(use,age){
+  var c=[];
+  if(age==="under13"){
+    c.push("A parent or legal guardian must register and give consent. A child must never register alone.");
+    c.push("Nickname only — no full name, photo, school name, address or phone number.");
+    c.push("No public chat, no private messages with strangers, no purchases and no targeted advertising.");
+    c.push("Only children's learning, safe games and children's books. A parent can delete this registration at any time.");
+  }else if(age==="teen"){
+    c.push("A parent or guardian must know about this registration and agree to it.");
+    c.push("No purchases, subscriptions or in-game spending without parent approval.");
+    c.push("Never share your address, school, phone number or photos with people from chat, and never agree to meet anyone.");
+    c.push("Be respectful: no bullying, cheating, spam or sharing other people's private information.");
+  }else if(age==="adult"){
+    c.push("You confirm you are 18 or above and responsible for your account, purchases and anything posted from it.");
+    c.push("Be respectful: no abuse, spam, cheating, or unlawful content. Accounts that break the rules can be closed.");
+    c.push("Keep your login details private. We will never ask for your password by email or chat.");
+  }
+  if(use==="gaming"){
+    c.push("Gaming: play fair — no cheats, bots, account selling or real-money gambling. Report anyone who asks a child for personal details.");
+    if(age!=="adult")c.push("Gaming purchases and paid items need parent approval first.");
+  }
+  if(use==="apps"){
+    c.push("Apps: only install apps from official stores, check the permissions an app asks for, and keep apps updated.");
+    if(age==="under13")c.push("Apps for children are chosen by the parent; in-app purchases stay switched off.");
+  }
+  if(use==="teaching"){
+    c.push("Teaching: teachers and parents supervise students, use age-suitable material, and never publish a student's full name or photo without parent consent.");
+    if(age==="under13")c.push("Children join teaching activities only through their parent or teacher.");
+  }
+  if(use==="general"){
+    c.push("General: books, films and learning for everyone, in the lane that matches the user's age.");
+  }
+  return c;
+}
+function selected(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:"";}
+function refresh(){
+  var use=selected("use"),age=selected("age");
+  document.getElementById("childFields").classList.toggle("hidden",age!=="under13");
+  document.getElementById("teenFields").classList.toggle("hidden",age!=="teen");
+  document.getElementById("adultFields").classList.toggle("hidden",age!=="adult");
+  document.getElementById("teacherField").classList.toggle("hidden",!(age==="adult"&&use==="teaching"));
+  var box=document.getElementById("conditions");
+  if(use&&age){
+    var items=conditionsFor(use,age).map(function(x){return "<li>"+x+"</li>";}).join("");
+    box.innerHTML="<h3>Conditions — "+USE[use]+" · "+LANE[age]+"</h3><ul>"+items+"</ul>";
+  }else{
+    box.innerHTML="<h3>Conditions</h3><p>Choose the use and age group above and the exact conditions for that lane will appear here before you register.</p>";
+  }
+}
+document.querySelectorAll('input[name="use"],input[name="age"]').forEach(function(el){el.addEventListener("change",refresh);});
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+document.getElementById("regForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var use=selected("use"),age=selected("age"),err=document.getElementById("error"),res=document.getElementById("result");
+  function fail(msg){err.textContent=msg;err.style.display="block";res.style.display="none";err.scrollIntoView({behavior:"smooth",block:"center"});}
+  if(!use)return fail("Please choose what you will use: Gaming, Apps, Teaching or General.");
+  if(!age)return fail("Please choose the age group.");
+  var profile={use:use,age:age,lane:LANE[age],registeredAt:new Date().toISOString()};
+  if(age==="under13"){
+    profile.nickname=document.getElementById("nickname").value.trim();
+    profile.parentName=document.getElementById("parentName").value.trim();
+    profile.parentEmail=document.getElementById("parentEmail").value.trim();
+    if(!profile.nickname)return fail("Please enter a child nickname only (no full name).");
+    if(!profile.parentName)return fail("Please enter the parent or guardian name.");
+    if(!validEmail(profile.parentEmail))return fail("Please enter a valid parent or guardian email.");
+    if(!document.getElementById("parentConsent").checked)return fail("Parent or guardian consent is required for a child under 13.");
+  }else if(age==="teen"){
+    profile.name=document.getElementById("teenName").value.trim();
+    profile.email=document.getElementById("teenEmail").value.trim();
+    if(!profile.name)return fail("Please enter your name or nickname.");
+    if(!validEmail(profile.email))return fail("Please enter a valid email.");
+    if(!document.getElementById("teenConsent").checked)return fail("Please confirm your parent or guardian knows and agrees.");
+  }else{
+    profile.name=document.getElementById("adultName").value.trim();
+    profile.email=document.getElementById("adultEmail").value.trim();
+    if(use==="teaching")profile.school=document.getElementById("school").value.trim();
+    if(!profile.name)return fail("Please enter your name.");
+    if(!validEmail(profile.email))return fail("Please enter a valid email.");
+  }
+  if(!document.getElementById("terms").checked)return fail("Please accept the conditions for your lane.");
+  err.style.display="none";
+  try{localStorage.setItem("diamond-registration",JSON.stringify(profile));}catch(x){}
+  var next={gaming:"../apps/",apps:"../apps/",teaching:"../library/fields/",general:"../diamond/"}[use];
+  res.innerHTML="<h3 style='margin:0 0 8px'>✅ Registered — "+LANE[age]+"</h3>"+
+    "<p><b>Use:</b> "+USE[use]+"<br><b>Lane:</b> "+LANE[age]+"</p>"+
+    "<p>Your registration is saved on this device. When the full account system opens, this lane and its conditions will apply to your account.</p>"+
+    "<p><a class='btn' href='"+next+"'>Continue</a></p>";
+  res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"center"});
+});
+refresh();
+</script></body></html>
