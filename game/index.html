@@ -1,39 +1,205 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Diamond Catch — Free Game App</title><meta name="description" content="Diamond Catch: a free game for Android and iPhone. Catch diamonds and stars, avoid rocks, beat your best score. Installable, works offline."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e9f8a"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta property="og:title" content="Diamond Catch — Free Game"><meta property="og:description" content="Catch diamonds, avoid rocks. Free game app for Android and iPhone."><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#fff7e8,#e6fff6 55%,#e8f6ff);color:#173b35;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:8px}h1{margin:0;font-size:24px}.logo{color:#0e9f8a}nav a{margin:0 6px;color:#0b6e5f;font-weight:700;text-decoration:none}main{max-width:760px;margin:0 auto;padding:8px 14px 30px;text-align:center}.hud{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}.pill{background:#fff;border:2px solid #bfe9dd;border-radius:999px;padding:6px 14px;font-weight:800}canvas{width:min(94vw,520px);height:min(62vh,560px);background:linear-gradient(#dff6ff,#fffbe9);border:3px solid #0e9f8a;border-radius:20px;touch-action:none;box-shadow:0 12px 30px rgba(14,159,138,.18)}button{background:#0e9f8a;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:800;margin:6px;cursor:pointer}button.alt{background:#fff;color:#0b6e5f;border:2px solid #0e9f8a}.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.06)}footer{text-align:center;padding:18px;font-size:14px}footer a{color:#0b6e5f}</style></head>
-<body><header><h1>◆ <span class="logo">DIAMOND CATCH</span></h1><nav><a href="../apps/">Apps</a><a href="../library/">Library</a><a href="../invite/">Invite</a><a href="https://ko-fi.com/starslibrary">❤ Donate</a></nav></header>
-<main><p><b>Catch diamonds ◆ and stars ★. Avoid rocks ●.</b><br>Move with finger, mouse, or ← → keys.</p>
-<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Best <span id="best">0</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill">Level <span id="level">1</span></span></div>
-<canvas id="cv" width="520" height="560" aria-label="Diamond Catch game"></canvas><br>
-<button id="start">▶ Play</button><button class="alt" id="pause">Pause</button><button class="alt" id="sound">Sound: On</button><button class="alt" id="install" hidden>📱 Install App</button><button class="alt" id="share">Share</button>
-<div class="card"><h2>How to play</h2><p>◆ Diamond = 10 points &nbsp; ★ Star = 25 points &nbsp; ❤ Heart = extra life<br>● Rock = lose a life. Every 100 points the level rises and falling speed increases. Game over at 0 lives — beat your best score!</p>
-<h2>Install on Android &amp; iPhone — free</h2><p><b>Android:</b> tap Install App, or Chrome menu ⋮ → Install app.<br><b>iPhone:</b> Safari Share ⬆ → Add to Home Screen.<br>Works offline after first load. No account, no permissions, score saved only on your device.</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="../register/">Register</a> · <a href="../earn/">More free apps &amp; books</a></p></div>
-</main><footer>◆ Diamond — Books • Films • Apps • Games<br><a href="https://ko-fi.com/starslibrary">Donate Us</a> · <a href="../sites/">All Sites</a></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diamond Catch Multiplayer — Free Game App</title>
+<meta name="description" content="Diamond Catch multiplayer: play online with a friend using a room code, 2 players on one device, or solo. Free game for Android and iPhone, installable.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e9f8a"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Diamond Catch Multiplayer — Free Game"><meta property="og:description" content="Play online with a friend: create a room, share the code, catch diamonds together.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#fff7e8,#e6fff6 55%,#e8f6ff);color:#173b35;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:8px}h1{margin:0;font-size:24px}.logo{color:#0e9f8a}
+nav a{margin:0 6px;color:#0b6e5f;font-weight:700;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:8px 14px 30px;text-align:center}
+.hud{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}.pill{background:#fff;border:2px solid #bfe9dd;border-radius:999px;padding:6px 14px;font-weight:800}
+canvas{width:min(94vw,520px);height:min(58vh,560px);background:linear-gradient(#dff6ff,#fffbe9);border:3px solid #0e9f8a;border-radius:20px;touch-action:none;box-shadow:0 10px 30px #0e9f8a33}
+button{background:#0e9f8a;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:800;margin:6px 4px;cursor:pointer}
+button.alt{background:#fff;color:#0b6e5f;border:2px solid #0e9f8a}button:disabled{opacity:.45;cursor:not-allowed}
+button.mode.on{background:#f2b705;color:#173b35;border-color:#f2b705}
+.card{background:#ffffffcc;border:2px solid #bfe9dd;border-radius:18px;padding:14px 18px;margin:14px auto;text-align:left;line-height:1.55}
+.card h2{margin:6px 0}.center{text-align:center}
+input{font-size:18px;padding:11px 14px;border:2px solid #0e9f8a;border-radius:999px;text-align:center;max-width:220px;text-transform:uppercase;font-weight:800;letter-spacing:2px}
+#roomCode{font-size:34px;font-weight:900;letter-spacing:6px;color:#0b6e5f}
+#netStatus{font-weight:700;min-height:24px}
+footer{text-align:center;padding:18px;color:#38665d}footer a{color:#0b6e5f;font-weight:700}
+</style></head><body>
+<header><h1>◆ <span class="logo">DIAMOND CATCH</span> Multiplayer</h1>
+<nav><a href="../apps/">Apps</a><a href="../library/">Library</a><a href="../invite/">Invite</a><a href="https://ko-fi.com/starslibrary">❤ Donate</a></nav></header>
+<main>
+<p><b>Catch diamonds ◆ and stars ★. Avoid rocks ●.</b><br>Play solo, 2 players on this device, or online with a friend anywhere.</p>
+
+<div>
+<button class="mode on" id="mSolo">👤 Solo</button>
+<button class="mode" id="mLocal">👥 2 Players — Same Device</button>
+<button class="mode" id="mOnline">🌐 Online — Friend</button>
+</div>
+
+<div class="card center" id="onlineBox" hidden>
+<h2>🌐 Online match — 90 seconds</h2>
+<p>One player creates a room and shares the code or link. The other player joins with the code. Highest score wins!</p>
+<button id="createRoom">Create Room</button>
+<div id="roomCode" aria-live="polite"></div>
+<button class="alt" id="copyLink" hidden>📋 Copy Invite Link</button>
+<button class="alt" id="shareRoom" hidden>Share Invite</button>
+<p>— or join your friend —</p>
+<input id="joinCode" maxlength="6" placeholder="CODE" autocomplete="off" aria-label="Room code">
+<button id="joinRoom">Join Room</button>
+<p id="netStatus">Not connected.</p>
+</div>
+
+<div class="hud">
+<span class="pill" id="p1Pill">Score <span id="score">0</span></span>
+<span class="pill" id="p2Pill" hidden>Player 2 <span id="score2">0</span></span>
+<span class="pill" id="timePill" hidden>⏱ <span id="time">90</span>s</span>
+<span class="pill">Best <span id="best">0</span></span>
+<span class="pill" id="livesPill">Lives <span id="lives">3</span></span>
+<span class="pill">Level <span id="level">1</span></span>
+</div>
+
+<canvas id="cv" width="520" height="560" aria-label="Diamond Catch multiplayer game"></canvas><br>
+<button id="start">▶ Play</button>
+<button class="alt" id="pause">Pause</button>
+<button class="alt" id="sound">Sound: On</button>
+<button class="alt" id="install" hidden>📱 Install App</button>
+<button class="alt" id="share">Share</button>
+
+<div class="card">
+<h2>How to play</h2>
+<p>◆ Diamond = 10 points &nbsp; ★ Star = 25 points &nbsp; ❤ Heart = extra life (solo) / +15 points (match)<br>
+● Rock = lose a life (solo) / −10 points (match). Every 100 points the level rises and falling speed increases.</p>
+<p><b>Solo:</b> finger, mouse, or ← → keys.<br>
+<b>2 players, same device:</b> Player 1 (teal) uses <b>A / D</b> keys or touches the <b>left half</b>; Player 2 (gold) uses <b>← →</b> keys or touches the <b>right half</b>. 90-second match.<br>
+<b>Online:</b> create a room, send your friend the code or invite link, wait for “Friend connected”, then the host taps <b>Start Match</b>. Each player moves their own basket on their own phone/computer.</p>
+<h2>Install on Android &amp; iPhone — free</h2>
+<p><b>Android:</b> tap Install App, or Chrome menu ⋮ → Install app.<br>
+<b>iPhone:</b> Safari Share ⬆ → Add to Home Screen.<br>
+Solo and same-device play work offline after first load. Online play needs internet for both players. No account, no permissions.</p>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="../register/">Register</a> · <a href="../earn/">More free apps &amp; books</a></p>
+</div>
+</main>
+<footer>◆ Diamond — Books • Films • Apps • Games<br><a href="https://ko-fi.com/starslibrary">Donate Us</a> · <a href="../sites/">All Sites</a></footer>
+
 <script>
-const cv=document.getElementById('cv'),x=cv.getContext('2d');let W=520,H=560,playing=false,paused=false,soundOn=true,score=0,lives=3,level=1,items=[],basket=260,last=0,spawn=0,best=+localStorage.getItem('dc-best')||0;
-const $=id=>document.getElementById(id);$('best').textContent=best;
-function beep(f){if(!soundOn)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);o.stop(a.currentTime+.2)}catch(e){}}
-function hud(){$('score').textContent=score;$('lives').textContent=lives;$('level').textContent=level;$('best').textContent=best}
-function reset(){score=0;lives=3;level=1;items=[];basket=260;hud()}
+const $=id=>document.getElementById(id),cv=$('cv'),x=cv.getContext('2d'),W=520,H=560;
+let mode='solo',playing=false,paused=false,soundOn=true,last=0,spawn=0,items=[],timeLeft=90,level=1,lives=3,best=+localStorage.getItem('dc-best')||0;
+let players=[{x:170,score:0,color:'#0e9f8a',label:'P1'},{x:350,score:0,color:'#f2b705',label:'P2'}];
+let myIndex=0,isHost=false,peer=null,conn=null,connected=false,roomCode='',lastSend=0,guestState=null,resultText='';
+const MATCH=90;
+function beep(f){if(!soundOn)return;try{const a=beep.a||(beep.a=new(window.AudioContext||webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch(e){}}
+function hud(){
+ $('score').textContent=players[0].score;$('score2').textContent=players[1].score;$('best').textContent=best;
+ $('lives').textContent=lives;$('level').textContent=level;$('time').textContent=Math.max(0,Math.ceil(timeLeft));
+ $('p2Pill').hidden=mode==='solo';$('timePill').hidden=mode==='solo';$('livesPill').hidden=mode!=='solo';
+ $('p1Pill').firstChild.textContent=(mode==='online'?(isHost?'You ':'Friend '):mode==='local'?'Player 1 ':'Score ');
+ $('p2Pill').firstChild.textContent=(mode==='online'?(isHost?'Friend ':'You '):'Player 2 ');
+}
+function setMode(m){mode=m;['Solo','Local','Online'].forEach(k=>$('m'+k).classList.toggle('on',m===k.toLowerCase()));
+ $('onlineBox').hidden=m!=='online';playing=false;resultText='';
+ $('start').textContent=m==='online'?(connected?(isHost?'▶ Start Match':'Waiting for host…'):'Create or join a room first'):'▶ Play';
+ $('start').disabled=m==='online'&&(!connected||!isHost);reset();draw();hud()}
+$('mSolo').onclick=()=>setMode('solo');$('mLocal').onclick=()=>setMode('local');$('mOnline').onclick=()=>setMode('online');
+function reset(){players[0].score=0;players[1].score=0;players[0].x=mode==='solo'?260:170;players[1].x=350;lives=3;level=1;items=[];timeLeft=MATCH;spawn=0}
 function drop(){const r=Math.random();items.push({x:30+Math.random()*(W-60),y:-30,s:2+level*.55+Math.random()*1.6,t:r<.62?'d':r<.8?'s':r<.9?'r':'h'})}
-function draw(){x.clearRect(0,0,W,H);x.font='34px serif';x.textAlign='center';
+function basket(p){x.fillStyle='#b7791f';x.beginPath();x.moveTo(p.x-52,H-58);x.lineTo(p.x+52,H-58);x.lineTo(p.x+36,H-12);x.lineTo(p.x-36,H-12);x.closePath();x.fill();
+ x.fillStyle=p.color;x.fillRect(p.x-56,H-66,112,12);x.font='bold 15px system-ui';x.fillText(p.label,p.x,H-74)}
+function draw(){x.clearRect(0,0,W,H);x.textAlign='center';x.font='34px serif';
  for(const i of items){x.fillStyle=i.t=='d'?'#12b5a5':i.t=='s'?'#f2b705':i.t=='h'?'#e5486c':'#6b7280';x.fillText(i.t=='d'?'◆':i.t=='s'?'★':i.t=='h'?'❤':'●',i.x,i.y)}
- x.fillStyle='#b7791f';x.beginPath();x.moveTo(basket-52,H-58);x.lineTo(basket+52,H-58);x.lineTo(basket+36,H-12);x.lineTo(basket-36,H-12);x.closePath();x.fill();x.fillStyle='#0e9f8a';x.fillRect(basket-56,H-66,112,12);
- if(!playing){x.fillStyle='#173b35';x.font='bold 34px system-ui';x.fillText(score?'Game Over':'Diamond Catch',W/2,H/2-10);x.font='20px system-ui';x.fillText('Tap Play',W/2,H/2+30)}}
-function step(t){if(!playing||paused)return;const dt=Math.min(32,t-last||16);last=t;spawn-=dt;if(spawn<=0){drop();spawn=Math.max(280,750-level*55)}
+ basket(players[0]);if(mode!=='solo')basket(players[1]);
+ if(!playing){x.fillStyle='#173b35';x.font='bold 32px system-ui';
+  x.fillText(resultText||(mode==='online'?'Online Match':mode==='local'?'2 Players':'Diamond Catch'),W/2,H/2-12);
+  x.font='19px system-ui';x.fillText(resultText?'Tap Play / Start Match again':mode==='online'?'Create a room or join with a code':'Tap Play',W/2,H/2+28)}}
+function endMatch(){playing=false;const a=players[0].score,b=players[1].score;
+ resultText=a===b?'🤝 Draw '+a+' – '+b:(mode==='online'?((myIndex===0?a>b:b>a)?'🏆 You win ':'Friend wins '):(a>b?'🏆 Player 1 wins ':'🏆 Player 2 wins '))+a+' – '+b;
+ $('start').textContent=mode==='online'?(isHost?'▶ Rematch':'Waiting for host…'):'▶ Play Again';
+ $('start').disabled=mode==='online'&&!isHost;beep(990);draw();hud();
+ if(mode==='online'&&isHost&&conn&&conn.open)conn.send({t:'state',items,players:players.map(p=>({x:p.x,score:p.score})),timeLeft,level,playing:false,resultText})}
+function step(t){if(!playing||paused)return;const dt=Math.min(32,t-last||16);last=t;
+ if(mode==='online'&&!isHost){ /* guest renders host state; basket sent on move */ draw();requestAnimationFrame(step);return }
+ if(mode!=='solo'){timeLeft-=dt/1000;if(timeLeft<=0){timeLeft=0;hud();endMatch();return}}
+ spawn-=dt;if(spawn<=0){drop();spawn=Math.max(280,750-level*55)}
  for(const i of items)i.y+=i.s*dt/16;
- items=items.filter(i=>{if(i.y>H-70&&Math.abs(i.x-basket)<58){if(i.t=='r'){lives--;beep(160)}else if(i.t=='h'){lives=Math.min(5,lives+1);beep(880)}else{score+=i.t=='s'?25:10;beep(i.t=='s'?990:660)}level=1+Math.floor(score/100);hud();return false}
-  if(i.y>H+30){if(i.t=='d'||i.t=='s'){lives--;hud()}return false}return true});
- draw();if(lives<=0){playing=false;if(score>best){best=score;localStorage.setItem('dc-best',best)}hud();draw();$('start').textContent='▶ Play Again';return}
+ const active=mode==='solo'?[players[0]]:players;
+ items=items.filter(i=>{for(const p of active){if(i.y>H-70&&i.y<H-20&&Math.abs(i.x-p.x)<58){
+   if(i.t=='r'){if(mode==='solo')lives--;else p.score=Math.max(0,p.score-10);beep(160)}
+   else if(i.t=='h'){if(mode==='solo')lives=Math.min(5,lives+1);else p.score+=15;beep(880)}
+   else{p.score+=i.t=='s'?25:10;beep(i.t=='s'?990:660)}
+   level=1+Math.floor(Math.max(players[0].score,players[1].score)/100);hud();return false}}
+  if(i.y>H+30){if(mode==='solo'&&(i.t=='d'||i.t=='s')){lives--;hud()}return false}return true});
+ draw();hud();
+ if(mode==='online'&&isHost&&conn&&conn.open&&t-lastSend>50){lastSend=t;
+  conn.send({t:'state',items,players:players.map(p=>({x:p.x,score:p.score})),timeLeft,level,playing:true,resultText:''})}
+ if(mode==='solo'&&lives<=0){playing=false;resultText='Game Over — '+players[0].score;
+  if(players[0].score>best){best=players[0].score;localStorage.setItem('dc-best',best)}
+  $('start').textContent='▶ Play Again';draw();hud();return}
  requestAnimationFrame(step)}
-$('start').onclick=()=>{reset();playing=true;paused=false;last=0;$('start').textContent='↻ Restart';requestAnimationFrame(step)};
-$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';if(!paused){last=0;requestAnimationFrame(step)}};
+function startGame(){reset();resultText='';playing=true;paused=false;last=0;
+ $('start').textContent=mode==='solo'?'↻ Restart':'↻ Restart Match';draw();hud();requestAnimationFrame(step);
+ if(mode==='online'&&isHost&&conn&&conn.open)conn.send({t:'start'})}
+$('start').onclick=()=>{if(mode==='online'&&(!connected||!isHost))return;startGame()};
+$('pause').onclick=e=>{if(mode==='online')return;paused=!paused;e.target.textContent=paused?'Resume':'Pause';if(!paused){last=0;requestAnimationFrame(step)}};
 $('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='Sound: '+(soundOn?'On':'Off')};
-function move(e){const r=cv.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);basket=Math.max(56,Math.min(W-56,(cx-r.left)*W/r.width));if(!playing)draw()}
-cv.addEventListener('pointermove',move);cv.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});
-addEventListener('keydown',e=>{if(e.key=='ArrowLeft')basket=Math.max(56,basket-26);if(e.key=='ArrowRight')basket=Math.min(W-56,basket+26);if(!playing)draw()});
+/* movement */
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ if(mode==='solo'){if(e.key=='ArrowLeft')players[0].x=Math.max(56,players[0].x-26);if(e.key=='ArrowRight')players[0].x=Math.min(W-56,players[0].x+26)}
+ else if(mode==='local'){if(e.key.toLowerCase()=='a')players[0].x=Math.max(56,players[0].x-26);if(e.key.toLowerCase()=='d')players[0].x=Math.min(W-56,players[0].x+26);
+  if(e.key=='ArrowLeft')players[1].x=Math.max(56,players[1].x-26);if(e.key=='ArrowRight')players[1].x=Math.min(W-56,players[1].x+26)}
+ else{if(e.key=='ArrowLeft'||e.key.toLowerCase()=='a')moveMine(players[myIndex].x-26);if(e.key=='ArrowRight'||e.key.toLowerCase()=='d')moveMine(players[myIndex].x+26)}
+ if(!playing)draw()});
+function moveMine(nx){players[myIndex].x=Math.max(56,Math.min(W-56,nx));
+ if(mode==='online'&&conn&&conn.open&&!isHost)conn.send({t:'move',x:players[1].x});if(!playing)draw()}
+function pointer(e){const r=cv.getBoundingClientRect(),pts=e.touches?[...e.touches]:[e];
+ for(const pt of pts){const gx=(pt.clientX-r.left)*W/r.width;
+  if(mode==='solo')players[0].x=Math.max(56,Math.min(W-56,gx));
+  else if(mode==='local'){const p=gx<W/2?players[0]:players[1];p.x=Math.max(56,Math.min(W-56,gx))}
+  else moveMine(gx)}
+ if(!playing)draw()}
+cv.addEventListener('pointermove',pointer);cv.addEventListener('pointerdown',pointer);
+cv.addEventListener('touchmove',e=>{e.preventDefault();pointer(e)},{passive:false});
+/* online — PeerJS cloud broker + direct WebRTC data channel */
+function status(s){$('netStatus').textContent=s}
+function peerId(code){return 'diamond-catch-'+code.toLowerCase()}
+function wireConn(c){conn=c;c.on('open',()=>{connected=true;
+  status(isHost?'✅ Friend connected! Tap Start Match.':'✅ Connected! Waiting for host to start…');
+  $('start').textContent=isHost?'▶ Start Match':'Waiting for host…';$('start').disabled=!isHost;hud();draw()});
+ c.on('data',d=>{if(!d)return;
+  if(d.t==='move'&&isHost){players[1].x=Math.max(56,Math.min(W-56,d.x))}
+  if(d.t==='start'&&!isHost){reset();resultText='';playing=true;last=0;$('start').textContent='Match running…';requestAnimationFrame(step)}
+  if(d.t==='state'&&!isHost){items=d.items||[];players[0].x=d.players[0].x;players[0].score=d.players[0].score;
+   players[1].score=d.players[1].score;timeLeft=d.timeLeft;level=d.level;resultText=d.resultText||'';
+   if(d.playing&&!playing){playing=true;last=0;requestAnimationFrame(step)}
+   if(!d.playing&&playing){playing=false;$('start').textContent='Waiting for host…'}
+   hud();draw()}});
+ c.on('close',()=>{connected=false;playing=false;status('Friend disconnected. Create or join a room again.');$('start').disabled=true;draw()});
+ c.on('error',e=>status('Connection error: '+(e&&e.type||'try again')))}
+function makePeer(id){if(typeof Peer==='undefined'){status('Online library could not load — check internet and reload. Same-device mode still works.');return null}
+ if(peer)try{peer.destroy()}catch(e){}
+ peer=id?new Peer(id):new Peer();
+ peer.on('error',e=>{if(e.type==='unavailable-id'){status('That room code was taken — tap Create Room again.')}
+  else if(e.type==='peer-unavailable'){status('Room not found. Check the code — host must create the room first.')}
+  else status('Network error: '+e.type+'. Check internet and try again.')});
+ return peer}
+$('createRoom').onclick=()=>{isHost=true;myIndex=0;connected=false;
+ roomCode=Array.from({length:6},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
+ status('Creating room…');const p=makePeer(peerId(roomCode));if(!p)return;
+ p.on('open',()=>{$('roomCode').textContent=roomCode;$('copyLink').hidden=false;$('shareRoom').hidden=false;
+  status('Room ready. Share code '+roomCode+' or the invite link. Waiting for friend…')});
+ p.on('connection',wireConn)};
+$('joinRoom').onclick=()=>{const code=$('joinCode').value.trim().toUpperCase();
+ if(code.length!==6){status('Enter the 6-letter room code from your friend.');return}
+ isHost=false;myIndex=1;connected=false;roomCode=code;status('Joining room '+code+'…');
+ const p=makePeer();if(!p)return;
+ p.on('open',()=>wireConn(p.connect(peerId(code),{reliable:true})))};
+function inviteLink(){return location.origin+location.pathname+'?room='+roomCode}
+$('copyLink').onclick=async()=>{await navigator.clipboard.writeText(inviteLink());status('Invite link copied — send it to your friend.')};
+$('shareRoom').onclick=async()=>{const d={title:'Diamond Catch Multiplayer',text:'Play Diamond Catch with me! Room code: '+roomCode,url:inviteLink()};
+ if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(inviteLink());status('Invite link copied.')}};
+const qRoom=new URLSearchParams(location.search).get('room');
+if(qRoom){setMode('online');$('joinCode').value=qRoom.toUpperCase();status('Invite received — tap Join Room to play.')}else setMode('solo');
+/* install + share */
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true}};
-$('share').onclick=async()=>{const d={title:'Diamond Catch',text:'Play Diamond Catch free — catch diamonds, avoid rocks!',url:location.href};if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Link copied')}};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');draw();hud();
+$('share').onclick=async()=>{const d={title:'Diamond Catch Multiplayer',text:'Play Diamond Catch free — solo, 2 players, or online with a friend!',url:location.href};
+ if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Link copied')}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+draw();hud();
 </script></body></html>
