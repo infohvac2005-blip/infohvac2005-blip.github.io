@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invite • Online Events • Gifts • Free Apps for Android & iPhone</title>
+<meta name="description" content="Invite everyone: free online events every week, free gifts, advertising showcase, smart earning tools and free apps that work on Android and iPhone.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/invite/">
+<meta property="og:title" content="Invite • Events • Gifts • Free Apps"><meta property="og:description" content="Free online events, free gifts, books, films, food, decor and apps for Android and iPhone. Invite your friends!"><meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><link rel="apple-touch-icon" href="icon.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:linear-gradient(135deg,#fff7ed,#ecfdf5,#fff1f2);color:#123}
+header,main,footer{max-width:1120px;margin:auto;padding:18px}nav a{margin-right:12px;color:#0f766e;font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(120deg,#fff,#ccfbf1,#ffedd5);border-radius:24px;padding:30px;box-shadow:0 8px 30px #0001;text-align:center}
+h1{font-size:clamp(32px,6vw,52px);margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 22px #0001}.card h3{margin-top:4px}
+.btn{display:inline-block;background:#0f766e;color:#fff!important;text-decoration:none;padding:11px 16px;border-radius:999px;font-weight:800;border:0;cursor:pointer;margin:4px 2px}
+.btn.alt{background:#f59e0b}.btn.pink{background:#e11d48}.btn.light{background:#ccfbf1;color:#065f46!important}
+h2.sec{font-size:30px;margin:34px 0 4px}.note{background:#fffbeb;border:1px solid #fde68a;padding:16px;border-radius:16px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0;font:inherit}
+.badge{display:inline-block;background:#fef3c7;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
+#count{font-size:22px;font-weight:800;color:#b45309}.small{font-size:13px;color:#475569}
+</style></head><body>
+<header><nav><a href="/">Home</a><a href="/sites/">All Sites</a><a href="/library/">Library</a><a href="/films/">Films</a><a href="/food/">Online Restaurant</a><a href="/home-decor/">Home Decor</a><a href="/apps/">Apps</a><a href="/earn/">Earn</a><a href="/register/">Register</a><a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></nav>
+<div class="hero"><div>🎉 INVITE EVERYONE • ادعُ الجميع</div>
+<h1>Invite • Events • Gifts</h1>
+<p><b>Free online events every week, free gifts, books, films, food, decor and free apps — for Android and iPhone.</b><br>فعاليات مجانية على الإنترنت، هدايا مجانية، وتطبيقات مجانية للأندرويد والآيفون</p>
+<p><button class="btn pink" onclick="shareInvite()">📣 Invite Friends</button>
+<button class="btn" id="installBtn" onclick="installApp()">📱 Install Free App</button>
+<a class="btn alt" href="#events">🎟️ This Week's Events</a>
+<a class="btn light" href="#gifts">🎁 Free Gifts</a></p>
+<p id="count"></p><p class="small" id="installHint">Works on Android and iPhone — no store, no payment.</p></div></header>
+<main>
+
+<h2 class="sec" id="invite">📣 Invite All People</h2>
+<p>One tap invites your friends and family to everything: library, films, restaurant, decor, apps and events.</p>
+<div class="grid">
+<article class="card"><h3>💬 WhatsApp</h3><p>Send the invitation to your groups and family.</p><a class="btn" id="waShare" target="_blank" rel="noopener">Invite on WhatsApp</a></article>
+<article class="card"><h3>📘 Facebook</h3><p>Share it on your timeline and in groups.</p><a class="btn" id="fbShare" target="_blank" rel="noopener">Share on Facebook</a></article>
+<article class="card"><h3>✈️ Telegram</h3><p>Send it to your channels and contacts.</p><a class="btn" id="tgShare" target="_blank" rel="noopener">Share on Telegram</a></article>
+<article class="card"><h3>𝕏 X / Twitter</h3><p>Post the invitation for everyone.</p><a class="btn" id="xShare" target="_blank" rel="noopener">Share on X</a></article>
+<article class="card"><h3>🔗 Copy Invitation</h3><p>Copy the text and paste it anywhere.</p><button class="btn alt" onclick="copyInvite()">Copy Invitation</button><p class="small" id="copyMsg"></p></article>
+<article class="card"><h3>📝 Register Free</h3><p>Create your free account for events, gifts and apps.</p><a class="btn pink" href="/register/">Register</a></article>
+</div>
+
+<h2 class="sec" id="events">🎟️ Online Events — Every Week</h2>
+<p>All times <b>Asia/Riyadh</b>. Tap <b>Join</b> to save your place on this device, and <b>Add to Calendar</b> so you never miss it.</p>
+<div class="grid" id="eventGrid"></div>
+<p class="note">Events are online and free. Join from the linked page at the event time. Places saved here are on your device only.</p>
+
+<h2 class="sec" id="gifts">🎁 Online Gifts — Free for Everyone</h2>
+<p>Send a free gift to someone you love: a book, a recipe, a film or an app. No payment, no card.</p>
+<div class="grid">
+<article class="card"><span class="badge">FREE BOOKS</span><h3>📚 78,017 World Books</h3><p>Physics, chemistry, engineering, medicine, history and more — read free.</p><a class="btn" href="/library/world-books/">Open Gift</a><button class="btn light" onclick="shareGift('78,017 free world books','https://infohvac2005-blip.github.io/library/world-books/')">Send as Gift</button></article>
+<article class="card"><span class="badge">FREE STORIES</span><h3>🌙 6 Story Books</h3><p>Short English story books, free to read and share.</p><a class="btn" href="/library/stories/">Open Gift</a><button class="btn light" onclick="shareGift('6 free story books','https://infohvac2005-blip.github.io/library/stories/')">Send as Gift</button></article>
+<article class="card"><span class="badge">FREE RECIPES</span><h3>🍽️ 60 World Meals</h3><p>Step-by-step recipes with calories, Arabic and English.</p><a class="btn" href="/food/">Open Gift</a><button class="btn light" onclick="shareGift('60 free world recipes','https://infohvac2005-blip.github.io/food/')">Send as Gift</button></article>
+<article class="card"><span class="badge">FREE FILMS</span><h3>🎬 Films & Stories</h3><p>Watch films and story videos for the family.</p><a class="btn" href="/films/">Open Gift</a><button class="btn light" onclick="shareGift('Free films and stories','https://infohvac2005-blip.github.io/films/')">Send as Gift</button></article>
+<article class="card"><span class="badge">FREE APPS</span><h3>📱 8 Small Apps</h3><p>Translator, math helper, units, HVAC, timer, notes and more.</p><a class="btn" href="/apps/small/">Open Gift</a><button class="btn light" onclick="shareGift('8 free small apps','https://infohvac2005-blip.github.io/apps/small/')">Send as Gift</button></article>
+<article class="card"><span class="badge">GIFT BOOKS</span><h3>💝 Books to Buy & Gift</h3><p>Colouring, planners, stories and cookbooks from $4.99.</p><a class="btn pink" href="https://ko-fi.com/starslibrary/shop">Gift Shop</a></article>
+</div>
+
+<h2 class="sec" id="apps">📱 Free Apps — Android & iPhone</h2>
+<p>Every app works on <b>both systems</b>. Install once, open from your home screen like a normal app.</p>
+<div class="grid">
+<article class="card"><h3>🤖 Android</h3><p>1. Open this page in Chrome.<br>2. Tap <b>Install Free App</b> above — or menu ⋮ → <b>Install app</b>.<br>3. The icon appears on your home screen.</p></article>
+<article class="card"><h3>🍎 iPhone / iPad</h3><p>1. Open this page in Safari.<br>2. Tap <b>Share</b> ⬆️ → <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b> — done.</p></article>
+<article class="card"><h3>🌍 Translator</h3><p>English phrases in Arabic, Spanish, French, German — with voice.</p><a class="btn" href="/apps/small/translate/">Open App</a></article>
+<article class="card"><h3>🧮 Math Helper</h3><p>Calculator, fractions, equations step by step.</p><a class="btn" href="/apps/small/math/">Open App</a></article>
+<article class="card"><h3>❄️ HVAC Helper</h3><p>Cooling tons, BTU, duct velocity, Ohm's law.</p><a class="btn" href="/apps/small/hvac/">Open App</a></article>
+<article class="card"><h3>📚 Library App</h3><p>All book fields in one app.</p><a class="btn" href="/apps/library/">Open App</a></article>
+<article class="card"><h3>🎬 Films App</h3><p>Films and book series in one app.</p><a class="btn" href="/apps/films/">Open App</a></article>
+<article class="card"><h3>🛠️ All Apps</h3><p>Books, MEP, units, timer, notes, password, BMI and more.</p><a class="btn alt" href="/apps/">All Free Apps</a></article>
+</div>
+<p class="note">Honest note: these are installable web apps (PWA) that work on Android and iPhone from the browser. Native Play Store / App Store versions need developer accounts later.</p>
+
+<h2 class="sec" id="ads">📢 Advertising — Everything in One Place</h2>
+<div class="grid">
+<article class="card"><h3>📚 Books Shop</h3><p>10 books + cookbooks in 5 languages.</p><a class="btn" href="https://ko-fi.com/starslibrary/shop">Shop Books</a></article>
+<article class="card"><h3>🍽️ Online Restaurant</h3><p>Restaurants and home cooks: register, publish dishes with price, sell by city.</p><a class="btn" href="/food/#/sell">Sell Your Food</a></article>
+<article class="card"><h3>🏠 Home Decor</h3><p>18 interior scenes and 24 materials with images.</p><a class="btn" href="/home-decor/">See Decor</a></article>
+<article class="card"><h3>🔌 Electronics & Robots</h3><p>Boards, sensors, motors and robot parts.</p><a class="btn" href="/electronics/#shop">Shop Parts</a><p class="small">Affiliate link</p></article>
+<article class="card"><h3>🏗️ MEP & HVAC Services</h3><p>HVAC, fire fighting, plumbing, electrical and turnkey projects in Saudi Arabia.</p><a class="btn" href="https://wa.me/966535579502">WhatsApp Quote</a></article>
+<article class="card"><h3>🎬 YouTube</h3><p>Daily videos: dua, stories, engineering and films.</p><a class="btn" href="https://youtube.com/@HorizonContractingSA">Watch</a></article>
+</div>
+<article class="card"><h3>📣 Advertise Your Product</h3>
+<p>Write your product and city, copy the enquiry, and send it with your registration.</p>
+<input id="adName" placeholder="Your name / shop name"><input id="adProduct" placeholder="Product or service"><input id="adCity" placeholder="City">
+<button class="btn alt" onclick="copyAd()">Copy Advertising Enquiry</button> <a class="btn light" href="/register/">Register</a>
+<p class="small" id="adMsg"></p></article>
+
+<h2 class="sec" id="earn">💡 Smart Idea to Earn</h2>
+<div class="grid">
+<article class="card"><h3>📢 AdSense</h3><p>Every site earns from real visitors. Share pages, invite people, grow honestly.</p><a class="btn" href="/earn/">Earn Tools</a></article>
+<article class="card"><h3>📚 Sell Books</h3><p>Books and cookbooks on Ko-fi, paid by PayPal.</p><a class="btn" href="https://ko-fi.com/starslibrary/shop">Book Shop</a></article>
+<article class="card"><h3>♥ Donate Us</h3><p>Support the library, films and free apps.</p><a class="btn pink" href="https://ko-fi.com/starslibrary">Donate</a></article>
+<article class="card"><h3>🍽️ Sell Food</h3><p>Publish your dishes with photo and price, city by city.</p><a class="btn" href="/food/#/market">Food Market</a></article>
+<article class="card"><h3>🔌 Affiliate Shop</h3><p>Electronics and robot parts people need.</p><a class="btn" href="/electronics/#shop">Shop</a><p class="small">Affiliate link</p></article>
+<article class="card"><h3>👥 Invite = Grow</h3><p>Every invite brings real visitors to events, gifts, books and apps.</p><button class="btn alt" onclick="shareInvite()">Invite Now</button></article>
+</div>
+<p class="note">Honest earning only: real visitors, real sales, real donations. Never click your own ads. No income is guaranteed.</p>
+</main>
+<footer><p>◆ Invite • Events • Gifts • Free Apps — Android & iPhone</p>
+<p><a href="/sites/">All Sites</a> · <a href="/library/">Library</a> · <a href="/food/">Online Restaurant</a> · <a href="/apps/">Apps</a> · <a href="/earn/">Earn</a> · <a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></p></footer>
+<script>
+var PAGE='https://infohvac2005-blip.github.io/invite/';
+var INVITE='🎉 You are invited! Free online events every week, free gifts, 78,017 free books, 60 world recipes, films, home decor and free apps for Android & iPhone: '+PAGE;
+document.getElementById('waShare').href='https://wa.me/?text='+encodeURIComponent(INVITE);
+document.getElementById('fbShare').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(PAGE);
+document.getElementById('tgShare').href='https://t.me/share/url?url='+encodeURIComponent(PAGE)+'&text='+encodeURIComponent(INVITE);
+document.getElementById('xShare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(INVITE);
+function shareInvite(){if(navigator.share){navigator.share({title:'Invite • Events • Gifts',text:INVITE,url:PAGE})}else{copyInvite()}}
+function shareGift(name,url){var t='🎁 A free gift for you: '+name+' — '+url;if(navigator.share){navigator.share({title:name,text:t,url:url})}else if(navigator.clipboard){navigator.clipboard.writeText(t);alert('Gift link copied — send it to your friend!')}}
+function copyInvite(){if(navigator.clipboard){navigator.clipboard.writeText(INVITE).then(function(){document.getElementById('copyMsg').textContent='✅ Invitation copied!'})}}
+function copyAd(){var t='Advertising enquiry\nName: '+document.getElementById('adName').value+'\nProduct: '+document.getElementById('adProduct').value+'\nCity: '+document.getElementById('adCity').value+'\nPage: '+PAGE;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('adMsg').textContent='✅ Copied — send it after you register.'})}}
+var EVENTS=[
+{day:0,time:'20:00',icon:'🏗️',title:'MEP & HVAC Q&A (English)',desc:'Ask about HVAC, fire fighting, plumbing and electrical projects.',url:'/apps/mep/'},
+{day:1,time:'20:00',icon:'📚',title:'Library Reading Night',desc:'Physics, chemistry, engineering and history books — read together.',url:'/library/fields/'},
+{day:2,time:'20:00',icon:'🍽️',title:'Cook Together',desc:'One world meal step by step, Arabic and English.',url:'/food/'},
+{day:3,time:'20:00',icon:'💻',title:'Apps & Programming',desc:'Small apps, low-level programming and electronics.',url:'/apps/small/'},
+{day:4,time:'20:00',icon:'🎬',title:'Film Night',desc:'A family film and story videos.',url:'/films/'},
+{day:5,time:'06:00',icon:'🤲',title:'Morning Dua',desc:'Start the day with dua and wisdom.',url:'https://youtube.com/@HorizonContractingSA'},
+{day:6,time:'12:00',icon:'🏠',title:'Home Decor Ideas',desc:'Modern and classic interior scenes and materials.',url:'/home-decor/'}
+];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function nextDate(ev){var now=new Date();var p=ev.time.split(':');var d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1]);
+var add=(ev.day-d.getDay()+7)%7;if(add===0&&d<=now)add=7;d.setDate(d.getDate()+add);return d}
+var joined={};try{joined=JSON.parse(localStorage.getItem('invite-events-joined')||'{}')}catch(e){}
+var grid=document.getElementById('eventGrid');var soonest=null;
+EVENTS.slice().sort(function(a,b){return nextDate(a)-nextDate(b)}).forEach(function(ev){
+var d=nextDate(ev);if(!soonest)soonest={ev:ev,d:d};
+var c=document.createElement('article');c.className='card';
+c.innerHTML='<span class="badge">'+DAYS[ev.day]+' '+ev.time+' Riyadh</span><h3>'+ev.icon+' '+ev.title+'</h3><p>'+ev.desc+'</p><p class="small">Next: '+d.toLocaleDateString()+'</p>';
+var join=document.createElement('button');join.className='btn '+(joined[ev.title]?'light':'pink');
+join.textContent=joined[ev.title]?'✅ You Joined':'🎟️ Join Free';
+join.onclick=function(){joined[ev.title]=!joined[ev.title];localStorage.setItem('invite-events-joined',JSON.stringify(joined));location.reload()};
+var open=document.createElement('a');open.className='btn';open.href=ev.url;open.textContent='Open';
+var cal=document.createElement('button');cal.className='btn light';cal.textContent='📅 Calendar';
+cal.onclick=function(){var s=d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';var e=new Date(d.getTime()+3600000).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:'+s+'\r\nDTEND:'+e+'\r\nSUMMARY:'+ev.title+'\r\nDESCRIPTION:'+ev.desc+' '+PAGE+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='event.ics';a.click()};
+c.appendChild(join);c.appendChild(open);c.appendChild(cal);grid.appendChild(c)});
+function tick(){if(!soonest)return;var ms=soonest.d-new Date();if(ms<0)ms=0;
+var h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+document.getElementById('count').textContent='⏰ Next event: '+soonest.ev.icon+' '+soonest.ev.title+' in '+h+'h '+m+'m '+s+'s'}
+tick();setInterval(tick,1000);
+var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
+document.getElementById('installHint').textContent='Tap Install Free App — Android and iPhone both work.'});
+function installApp(){if(deferred){deferred.prompt()}else{
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+alert(ios?'iPhone: tap Share ⬆️ then Add to Home Screen.':'Android: open Chrome menu ⋮ then Install app / Add to Home screen. iPhone: Safari Share → Add to Home Screen.')}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script></body></html>
