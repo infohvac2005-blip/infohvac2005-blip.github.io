@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lighting, Water &amp; Waste cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f5ee"/><stop offset="1" stop-color="#ffeedd"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="120" fill="#ffffff" opacity="0.45"/><circle cx="730" cy="430" r="90" fill="#ffffff" opacity="0.35"/>
+<g fill="#ffffff" stroke="#d9b45b" stroke-width="5"><ellipse cx="625" cy="235" rx="130" ry="34"/><path d="M590 225 L515 160 L560 157 L640 215 Z"/><path d="M605 248 L535 305 L575 307 L650 255 Z"/><path d="M735 220 L785 170 L805 175 L765 230 Z"/></g>
+<g fill="#0f7a5c"><circle cx="575" cy="233" r="8"/><circle cx="610" cy="233" r="8"/><circle cx="645" cy="233" r="8"/></g>
+<text x="48" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="900" letter-spacing="3" fill="#0f7a5c">◆ DIAMOND</text>
+<text x="48" y="150" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="bold" fill="#17352b"><tspan x="48" dy="0">Lighting, Water &amp;</tspan><tspan x="48" dy="52">Waste</tspan></text>
+<rect x="48" y="330" width="430" height="64" rx="32" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/>
+<text x="72" y="371" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="bold" fill="#17352b">🧳 Cabin, Cargo &amp; Ground Operations</text>
+<text x="48" y="452" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#47665a">Nav lights · Landing lights · Water tanks · Vacuum t</text>
+</svg>

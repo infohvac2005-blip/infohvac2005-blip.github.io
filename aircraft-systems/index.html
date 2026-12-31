@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aircraft Systems — Engines, Avionics &amp; Hydraulics | Diamond</title>
+<meta name="description" content="Free Diamond platform for aircraft systems: jet engines, airframe, flight controls, avionics, fuel, hydraulics, landing gear, ECS and safety — 24 systems in 6 categories with cover images, free lawful books and examples.">
+<meta name="theme-color" content="#dff5e9">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta property="og:title" content="Aircraft Systems | Diamond">
+<meta property="og:image" content="https://infohvac2005-blip.github.io/aircraft-systems/banner.svg">
+<meta property="og:description" content="24 aircraft systems in 6 categories with cover images, books and examples. Free to learn.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;background:#fffaf0;color:#17352b;line-height:1.55}
+a{color:#0f7a5c}.bannerimg{width:100%;display:block}
+.banner{background:linear-gradient(135deg,#fff7df,#dff5e9 60%,#fff3cf);border-bottom:3px solid #d9b45b;padding:18px;text-align:center}
+.banner h1{margin:4px 0;font-size:clamp(28px,5vw,44px)}.sub{color:#47665a;max-width:860px;margin:6px auto}
+.btn{display:inline-block;background:#0f7a5c;color:#fff!important;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;margin:4px 2px;font-size:15px}
+.btn.gold{background:#d9b45b;color:#17352b!important}.btn.light{background:#e7f5ee;color:#0f7a5c!important}
+nav{position:sticky;top:0;background:#fffdf6ee;border-bottom:1px solid #ead9a8;padding:10px;text-align:center;z-index:5}
+nav a{margin:0 8px;font-weight:700;text-decoration:none}
+.layout{max-width:1280px;margin:auto;padding:18px;display:grid;grid-template-columns:280px 1fr;gap:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+aside{position:sticky;top:64px;align-self:start;background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:16px}
+@media(max-width:900px){aside{position:static}}
+aside ul{margin:4px 0 12px;padding-left:18px}aside a{text-decoration:none}
+.side-cat{margin-bottom:8px}
+section{margin:30px 0}h2{font-size:28px;margin:0 0 6px}.sub2{color:#47665a;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:16px;box-shadow:0 4px 18px #0001}
+.coverimg{width:100%;border-radius:12px;border:2px solid #d9b45b;display:block}
+.icon{font-size:36px;margin-top:10px}.card h3{margin:4px 0}
+.tag{display:inline-block;background:#e7f5ee;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.example{background:#fff7df;border-radius:12px;padding:10px}
+.cover{background:linear-gradient(160deg,#dff5e9,#fff3cf);border:2px solid #d9b45b;border-radius:12px;padding:16px;min-height:140px}
+.cover .brand{color:#0f7a5c;font-weight:900;letter-spacing:1px;font-size:12px}
+.chip{background:#fff;border:2px solid #d9b45b;border-radius:999px;padding:8px 14px;margin:4px;cursor:pointer;font-weight:700;color:#17352b}
+.chip.on{background:#0f7a5c;color:#fff;border-color:#0f7a5c}
+input{width:100%;padding:12px;border:2px solid #ead9a8;border-radius:12px;font-size:16px;margin:10px 0}
+.donate-mini{font-size:15px;background:#e7f5ee;border-radius:999px;padding:4px 12px;text-decoration:none;vertical-align:middle}
+.float-donate{position:fixed;right:16px;bottom:16px;z-index:9;box-shadow:0 6px 20px #0003}
+footer{text-align:center;padding:28px 18px;color:#47665a;border-top:1px solid #ead9a8}
+.hidden{display:none!important}
+</style></head><body>
+<img class="bannerimg" src="banner.svg" alt="Diamond Aircraft Systems banner — engines, airframe, avionics, hydraulics and safety">
+<header class="banner">
+<h1>✈️ Aircraft Systems</h1>
+<p class="sub">24 systems in 6 categories — every system with a cover image, key parts and a real example. Free lawful books from FAA and NASA. Learn step by step, from scratch.</p>
+<a class="btn gold" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a>
+<a class="btn" href="#systems">Browse Systems</a>
+<a class="btn light" href="https://infohvac2005-blip.github.io/library/fields/">Diamond Library</a>
+<a class="btn light" href="https://infohvac2005-blip.github.io/apps/">Diamond Apps</a>
+<button class="btn light" id="shareBtn">Share</button>
+<button class="btn light" id="installBtn" hidden>Install App</button>
+</header>
+<nav><a href="#systems">Systems</a><a href="#books">Books</a><a href="#path">Learning Path</a><a href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></nav>
+<div class="layout">
+<aside>
+<h3>Categories</h3>
+<div class="side-cat"><a href="#propulsion"><strong>🚀 Propulsion &amp; Engines</strong> <span>(4)</span></a><ul><li><a href="#turbofan-jet-engine">Turbofan Jet Engine</a></li><li><a href="#turboprop-piston">Turboprop &amp; Piston Engines</a></li><li><a href="#apu">Auxiliary Power Unit (APU)</a></li><li><a href="#propellers-thrust-reversers">Propellers &amp; Thrust Reversers</a></li></ul></div><div class="side-cat"><a href="#airframe-controls"><strong>🪽 Airframe &amp; Flight Controls</strong> <span>(4)</span></a><ul><li><a href="#airframe-structure">Airframe Structure</a></li><li><a href="#wings-aerodynamics">Wings &amp; Aerodynamics</a></li><li><a href="#primary-flight-controls">Primary Flight Controls</a></li><li><a href="#flaps-slats-spoilers">Flaps, Slats &amp; Spoilers</a></li></ul></div><div class="side-cat"><a href="#electrical-avionics"><strong>📡 Electrical &amp; Avionics</strong> <span>(4)</span></a><ul><li><a href="#electrical-power">Electrical Power System</a></li><li><a href="#avionics-instruments">Avionics &amp; Instruments</a></li><li><a href="#navigation-communication">Navigation &amp; Communication</a></li><li><a href="#autopilot-fms">Autopilot &amp; Flight Management</a></li></ul></div><div class="side-cat"><a href="#fuel-hydraulics-gear"><strong>⛽ Fuel, Hydraulics &amp; Landing Gear</strong> <span>(4)</span></a><ul><li><a href="#fuel-system">Fuel System</a></li><li><a href="#hydraulics">Hydraulic System</a></li><li><a href="#landing-gear-brakes">Landing Gear &amp; Brakes</a></li><li><a href="#pneumatics">Pneumatic / Bleed Air System</a></li></ul></div><div class="side-cat"><a href="#environmental-safety"><strong>🌡️ Environmental &amp; Safety Systems</strong> <span>(4)</span></a><ul><li><a href="#air-conditioning-pressurization">Air Conditioning &amp; Pressurization</a></li><li><a href="#oxygen-system">Oxygen System</a></li><li><a href="#ice-rain-protection">Ice &amp; Rain Protection</a></li><li><a href="#fire-protection">Fire Detection &amp; Extinguishing</a></li></ul></div><div class="side-cat"><a href="#cabin-ground"><strong>🧳 Cabin, Cargo &amp; Ground Operations</strong> <span>(4)</span></a><ul><li><a href="#cabin-systems">Cabin Systems</a></li><li><a href="#doors-emergency">Doors &amp; Emergency Equipment</a></li><li><a href="#lighting-water-waste">Lighting, Water &amp; Waste</a></li><li><a href="#maintenance-ground">Maintenance &amp; Ground Servicing</a></li></ul></div>
+<p><a class="btn gold" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a></p>
+<p class="sub2">Donations through Ko-fi — PayPal is connected there. Thank you for supporting free learning.</p>
+<p><a href="https://infohvac2005-blip.github.io/library/">Library</a> · <a href="https://infohvac2005-blip.github.io/films/">Films</a> · <a href="https://infohvac2005-blip.github.io/low-level-programming/">Low-Level Programming</a></p>
+</aside>
+<main id="systems">
+<input id="q" type="search" placeholder="Search systems… engine, hydraulics, oxygen, brakes">
+<div id="chips"><button class="chip on" data-f="all">All · 24</button><button class="chip" data-f="propulsion">🚀 Propulsion &amp; Engines · 4</button><button class="chip" data-f="airframe-controls">🪽 Airframe &amp; Flight Controls · 4</button><button class="chip" data-f="electrical-avionics">📡 Electrical &amp; Avionics · 4</button><button class="chip" data-f="fuel-hydraulics-gear">⛽ Fuel, Hydraulics &amp; Landing Gear · 4</button><button class="chip" data-f="environmental-safety">🌡️ Environmental &amp; Safety Systems · 4</button><button class="chip" data-f="cabin-ground">🧳 Cabin, Cargo &amp; Ground Operations · 4</button></div>
+<section class="cat" id="propulsion" data-cat="propulsion"><h2>🚀 Propulsion &amp; Engines <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">How the aircraft makes thrust and power.</p><div class="grid"><article class="card" id="turbofan-jet-engine" data-cat="propulsion" data-search="turbofan jet engine fan, compressor, combustor and turbine turn fuel and air into thrust. most air bypasses the core for quiet, efficient push. fan · compressor · combustor · turbine · nozzle">
+<img class="coverimg" src="covers/turbofan-jet-engine.svg" alt="Turbofan Jet Engine cover image" loading="lazy">
+<div class="icon">🌀</div><h3>Turbofan Jet Engine</h3><p>Fan, compressor, combustor and turbine turn fuel and air into thrust. Most air bypasses the core for quiet, efficient push.</p>
+<p><span class="tag">Fan · Compressor · Combustor · Turbine · Nozzle</span></p>
+<p class="example"><strong>Example:</strong> Follow one gulp of air: inlet → fan → compressor → burner → turbine → nozzle.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="turboprop-piston" data-cat="propulsion" data-search="turboprop &amp; piston engines turboprops drive a propeller with a gas turbine; piston engines burn fuel in cylinders like a car engine, built for altitude. propeller · gearbox · cylinders · magnetos · carburettor / injection">
+<img class="coverimg" src="covers/turboprop-piston.svg" alt="Turboprop &amp; Piston Engines cover image" loading="lazy">
+<div class="icon">⚙️</div><h3>Turboprop &amp; Piston Engines</h3><p>Turboprops drive a propeller with a gas turbine; piston engines burn fuel in cylinders like a car engine, built for altitude.</p>
+<p><span class="tag">Propeller · Gearbox · Cylinders · Magnetos · Carburettor / Injection</span></p>
+<p class="example"><strong>Example:</strong> Compare thrust: propeller moves much air slowly; jet moves less air fast.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="apu" data-cat="propulsion" data-search="auxiliary power unit (apu) a small turbine in the tail that gives electrical power and bleed air on the ground, and starts the main engines. apu turbine · generator · bleed valve · intake door">
+<img class="coverimg" src="covers/apu.svg" alt="Auxiliary Power Unit (APU) cover image" loading="lazy">
+<div class="icon">🔋</div><h3>Auxiliary Power Unit (APU)</h3><p>A small turbine in the tail that gives electrical power and bleed air on the ground, and starts the main engines.</p>
+<p><span class="tag">APU turbine · Generator · Bleed valve · Intake door</span></p>
+<p class="example"><strong>Example:</strong> At the gate: APU power on → cabin lights and air → engine start air.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="propellers-thrust-reversers" data-cat="propulsion" data-search="propellers &amp; thrust reversers propellers pull or push the aircraft; thrust reversers redirect jet exhaust forward to help slow down after landing. blades · pitch control · governor · reverser doors">
+<img class="coverimg" src="covers/propellers-thrust-reversers.svg" alt="Propellers &amp; Thrust Reversers cover image" loading="lazy">
+<div class="icon">🛬</div><h3>Propellers &amp; Thrust Reversers</h3><p>Propellers pull or push the aircraft; thrust reversers redirect jet exhaust forward to help slow down after landing.</p>
+<p><span class="tag">Blades · Pitch control · Governor · Reverser doors</span></p>
+<p class="example"><strong>Example:</strong> On landing: reversers open, exhaust deflects forward, brakes do less work.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section><section class="cat" id="airframe-controls" data-cat="airframe-controls"><h2>🪽 Airframe &amp; Flight Controls <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">Structure, wings and the surfaces that steer the aircraft.</p><div class="grid"><article class="card" id="airframe-structure" data-cat="airframe-controls" data-search="airframe structure fuselage, frames, stringers and skin carry loads and cabin pressure safely, flight after flight. fuselage · frames · stringers · skin · bulkheads">
+<img class="coverimg" src="covers/airframe-structure.svg" alt="Airframe Structure cover image" loading="lazy">
+<div class="icon">🏗️</div><h3>Airframe Structure</h3><p>Fuselage, frames, stringers and skin carry loads and cabin pressure safely, flight after flight.</p>
+<p><span class="tag">Fuselage · Frames · Stringers · Skin · Bulkheads</span></p>
+<p class="example"><strong>Example:</strong> Pressurised cabin pushes out; frames and skin share the load like a balloon with ribs.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="wings-aerodynamics" data-cat="airframe-controls" data-search="wings &amp; aerodynamics wing shape and angle make lift. four forces — lift, weight, thrust, drag — decide every moment of flight. airfoil · lift · drag · stall · winglets">
+<img class="coverimg" src="covers/wings-aerodynamics.svg" alt="Wings &amp; Aerodynamics cover image" loading="lazy">
+<div class="icon">🪽</div><h3>Wings &amp; Aerodynamics</h3><p>Wing shape and angle make lift. Four forces — lift, weight, thrust, drag — decide every moment of flight.</p>
+<p><span class="tag">Airfoil · Lift · Drag · Stall · Winglets</span></p>
+<p class="example"><strong>Example:</strong> Increase angle of attack: lift rises, then stalls — nose drops to recover.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="primary-flight-controls" data-cat="airframe-controls" data-search="primary flight controls ailerons roll, elevator pitches, rudder yaws. cables, rods or fly-by-wire carry the pilot&#x27;s command. ailerons · elevator · rudder · trim">
+<img class="coverimg" src="covers/primary-flight-controls.svg" alt="Primary Flight Controls cover image" loading="lazy">
+<div class="icon">🎮</div><h3>Primary Flight Controls</h3><p>Ailerons roll, elevator pitches, rudder yaws. Cables, rods or fly-by-wire carry the pilot&#x27;s command.</p>
+<p><span class="tag">Ailerons · Elevator · Rudder · Trim</span></p>
+<p class="example"><strong>Example:</strong> Turn left: ailerons roll the wing, rudder keeps the nose coordinated.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="flaps-slats-spoilers" data-cat="airframe-controls" data-search="flaps, slats &amp; spoilers high-lift devices let the wing fly slowly for take-off and landing; spoilers dump lift and add drag. flaps · slats · spoilers · actuators">
+<img class="coverimg" src="covers/flaps-slats-spoilers.svg" alt="Flaps, Slats &amp; Spoilers cover image" loading="lazy">
+<div class="icon">🦋</div><h3>Flaps, Slats &amp; Spoilers</h3><p>High-lift devices let the wing fly slowly for take-off and landing; spoilers dump lift and add drag.</p>
+<p><span class="tag">Flaps · Slats · Spoilers · Actuators</span></p>
+<p class="example"><strong>Example:</strong> Before landing: flaps down → slower approach → shorter runway needed.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section><section class="cat" id="electrical-avionics" data-cat="electrical-avionics"><h2>📡 Electrical &amp; Avionics <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">Power, instruments, navigation and automation.</p><div class="grid"><article class="card" id="electrical-power" data-cat="electrical-avionics" data-search="electrical power system engine generators, apu and batteries feed buses that power lights, pumps, avionics and heaters. generators · batteries · buses · inverters · circuit breakers">
+<img class="coverimg" src="covers/electrical-power.svg" alt="Electrical Power System cover image" loading="lazy">
+<div class="icon">⚡</div><h3>Electrical Power System</h3><p>Engine generators, APU and batteries feed buses that power lights, pumps, avionics and heaters.</p>
+<p><span class="tag">Generators · Batteries · Buses · Inverters · Circuit breakers</span></p>
+<p class="example"><strong>Example:</strong> One generator fails: bus ties close and the other generator carries the load.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="avionics-instruments" data-cat="electrical-avionics" data-search="avionics &amp; instruments attitude, speed, altitude and heading instruments — glass displays fed by sensors and air data. pfd · air data · gyros · pitot-static">
+<img class="coverimg" src="covers/avionics-instruments.svg" alt="Avionics &amp; Instruments cover image" loading="lazy">
+<div class="icon">🧭</div><h3>Avionics &amp; Instruments</h3><p>Attitude, speed, altitude and heading instruments — glass displays fed by sensors and air data.</p>
+<p><span class="tag">PFD · Air data · Gyros · Pitot-static</span></p>
+<p class="example"><strong>Example:</strong> Pitot tube senses ram air; static port senses outside pressure; difference = speed.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="navigation-communication" data-cat="electrical-avionics" data-search="navigation &amp; communication gps, radio navigation, transponder and voice radios keep the aircraft found, separated and in contact. gps · vor / ils · transponder · vhf radio">
+<img class="coverimg" src="covers/navigation-communication.svg" alt="Navigation &amp; Communication cover image" loading="lazy">
+<div class="icon">📻</div><h3>Navigation &amp; Communication</h3><p>GPS, radio navigation, transponder and voice radios keep the aircraft found, separated and in contact.</p>
+<p><span class="tag">GPS · VOR / ILS · Transponder · VHF radio</span></p>
+<p class="example"><strong>Example:</strong> ILS beams guide the aircraft down the runway centreline in low cloud.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="autopilot-fms" data-cat="electrical-avionics" data-search="autopilot &amp; flight management autopilot holds heading, altitude and route; the flight management system plans fuel, route and descent. autopilot · fms · flight director · autothrottle">
+<img class="coverimg" src="covers/autopilot-fms.svg" alt="Autopilot &amp; Flight Management cover image" loading="lazy">
+<div class="icon">🤖</div><h3>Autopilot &amp; Flight Management</h3><p>Autopilot holds heading, altitude and route; the flight management system plans fuel, route and descent.</p>
+<p><span class="tag">Autopilot · FMS · Flight director · Autothrottle</span></p>
+<p class="example"><strong>Example:</strong> Pilot selects altitude; autopilot pitches and trims smoothly to capture it.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section><section class="cat" id="fuel-hydraulics-gear" data-cat="fuel-hydraulics-gear"><h2>⛽ Fuel, Hydraulics &amp; Landing Gear <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">The strong systems that move, stop and feed the aircraft.</p><div class="grid"><article class="card" id="fuel-system" data-cat="fuel-hydraulics-gear" data-search="fuel system tanks in the wings, pumps, valves and gauges deliver clean fuel to engines and apu at every attitude. tanks · boost pumps · crossfeed · filters · gauges">
+<img class="coverimg" src="covers/fuel-system.svg" alt="Fuel System cover image" loading="lazy">
+<div class="icon">⛽</div><h3>Fuel System</h3><p>Tanks in the wings, pumps, valves and gauges deliver clean fuel to engines and APU at every attitude.</p>
+<p><span class="tag">Tanks · Boost pumps · Crossfeed · Filters · Gauges</span></p>
+<p class="example"><strong>Example:</strong> One tank empties faster: crossfeed valve opens to balance both engines.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="hydraulics" data-cat="fuel-hydraulics-gear" data-search="hydraulic system pressurised fluid moves landing gear, flaps, brakes and flight controls with great force. pumps · reservoir · accumulator · actuators">
+<img class="coverimg" src="covers/hydraulics.svg" alt="Hydraulic System cover image" loading="lazy">
+<div class="icon">💪</div><h3>Hydraulic System</h3><p>Pressurised fluid moves landing gear, flaps, brakes and flight controls with great force.</p>
+<p><span class="tag">Pumps · Reservoir · Accumulator · Actuators</span></p>
+<p class="example"><strong>Example:</strong> Small pilot input opens a valve; hydraulic pressure does the heavy moving.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="landing-gear-brakes" data-cat="fuel-hydraulics-gear" data-search="landing gear &amp; brakes gear absorbs landing impact; brakes, anti-skid and nose-wheel steering stop and taxi the aircraft. shock struts · wheels · brakes · anti-skid · steering">
+<img class="coverimg" src="covers/landing-gear-brakes.svg" alt="Landing Gear &amp; Brakes cover image" loading="lazy">
+<div class="icon">🛞</div><h3>Landing Gear &amp; Brakes</h3><p>Gear absorbs landing impact; brakes, anti-skid and nose-wheel steering stop and taxi the aircraft.</p>
+<p><span class="tag">Shock struts · Wheels · Brakes · Anti-skid · Steering</span></p>
+<p class="example"><strong>Example:</strong> Touchdown: strut compresses, spoilers dump lift, brakes and reversers slow you.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="pneumatics" data-cat="fuel-hydraulics-gear" data-search="pneumatic / bleed air system hot compressed air from engines or apu runs air conditioning, wing anti-ice and engine starting. bleed valves · ducts · precoolers · packs">
+<img class="coverimg" src="covers/pneumatics.svg" alt="Pneumatic / Bleed Air System cover image" loading="lazy">
+<div class="icon">💨</div><h3>Pneumatic / Bleed Air System</h3><p>Hot compressed air from engines or APU runs air conditioning, wing anti-ice and engine starting.</p>
+<p><span class="tag">Bleed valves · Ducts · Precoolers · Packs</span></p>
+<p class="example"><strong>Example:</strong> Bleed air is cooled and conditioned before it ever reaches the cabin.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section><section class="cat" id="environmental-safety" data-cat="environmental-safety"><h2>🌡️ Environmental &amp; Safety Systems <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">Comfort, breathing, ice protection and fire safety.</p><div class="grid"><article class="card" id="air-conditioning-pressurization" data-cat="environmental-safety" data-search="air conditioning &amp; pressurization packs cool bleed air; outflow valves control cabin pressure so people breathe comfortably at altitude. packs · heat exchangers · outflow valve · controllers">
+<img class="coverimg" src="covers/air-conditioning-pressurization.svg" alt="Air Conditioning &amp; Pressurization cover image" loading="lazy">
+<div class="icon">❄️</div><h3>Air Conditioning &amp; Pressurization</h3><p>Packs cool bleed air; outflow valves control cabin pressure so people breathe comfortably at altitude.</p>
+<p><span class="tag">Packs · Heat exchangers · Outflow valve · Controllers</span></p>
+<p class="example"><strong>Example:</strong> At 35,000 ft outside, cabin stays near 6,000–8,000 ft pressure altitude.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="oxygen-system" data-cat="environmental-safety" data-search="oxygen system crew and passenger oxygen for emergencies and high-altitude flight, with masks that drop automatically. bottles · masks · regulators · chemical generators">
+<img class="coverimg" src="covers/oxygen-system.svg" alt="Oxygen System cover image" loading="lazy">
+<div class="icon">🫁</div><h3>Oxygen System</h3><p>Crew and passenger oxygen for emergencies and high-altitude flight, with masks that drop automatically.</p>
+<p><span class="tag">Bottles · Masks · Regulators · Chemical generators</span></p>
+<p class="example"><strong>Example:</strong> Cabin pressure drops: masks drop, pilot descends to breathable air.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="ice-rain-protection" data-cat="environmental-safety" data-search="ice &amp; rain protection hot bleed air, electric heat and fluids keep wings, engines and windshields free of dangerous ice. wing anti-ice · engine anti-ice · pitot heat · wipers">
+<img class="coverimg" src="covers/ice-rain-protection.svg" alt="Ice &amp; Rain Protection cover image" loading="lazy">
+<div class="icon">🧊</div><h3>Ice &amp; Rain Protection</h3><p>Hot bleed air, electric heat and fluids keep wings, engines and windshields free of dangerous ice.</p>
+<p><span class="tag">Wing anti-ice · Engine anti-ice · Pitot heat · Wipers</span></p>
+<p class="example"><strong>Example:</strong> Ice changes wing shape and adds weight — protection keeps lift clean.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="fire-protection" data-cat="environmental-safety" data-search="fire detection &amp; extinguishing sensors watch engines, apu and cargo holds; extinguisher bottles flood the zone to kill fire. detectors · bottles · fire handles · cargo suppression">
+<img class="coverimg" src="covers/fire-protection.svg" alt="Fire Detection &amp; Extinguishing cover image" loading="lazy">
+<div class="icon">🧯</div><h3>Fire Detection &amp; Extinguishing</h3><p>Sensors watch engines, APU and cargo holds; extinguisher bottles flood the zone to kill fire.</p>
+<p><span class="tag">Detectors · Bottles · Fire handles · Cargo suppression</span></p>
+<p class="example"><strong>Example:</strong> Warning sounds: crew pulls fire handle, fuel and hydraulics shut off, bottle fires.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section><section class="cat" id="cabin-ground" data-cat="cabin-ground"><h2>🧳 Cabin, Cargo &amp; Ground Operations <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2><p class="sub2">Doors, lights, water, cargo and servicing on the ground.</p><div class="grid"><article class="card" id="cabin-systems" data-cat="cabin-ground" data-search="cabin systems seats, galleys, entertainment, call buttons and cabin lighting — comfort and safety for every passenger. seats · galleys · ife · cabin lights · pa">
+<img class="coverimg" src="covers/cabin-systems.svg" alt="Cabin Systems cover image" loading="lazy">
+<div class="icon">💺</div><h3>Cabin Systems</h3><p>Seats, galleys, entertainment, call buttons and cabin lighting — comfort and safety for every passenger.</p>
+<p><span class="tag">Seats · Galleys · IFE · Cabin lights · PA</span></p>
+<p class="example"><strong>Example:</strong> Crew panel dims lights for take-off and landing so eyes adjust to outside.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="doors-emergency" data-cat="cabin-ground" data-search="doors &amp; emergency equipment plug doors seal with pressure; slides, rafts, life vests and exits evacuate everyone fast. doors · slides · life vests · emergency lights">
+<img class="coverimg" src="covers/doors-emergency.svg" alt="Doors &amp; Emergency Equipment cover image" loading="lazy">
+<div class="icon">🚪</div><h3>Doors &amp; Emergency Equipment</h3><p>Plug doors seal with pressure; slides, rafts, life vests and exits evacuate everyone fast.</p>
+<p><span class="tag">Doors · Slides · Life vests · Emergency lights</span></p>
+<p class="example"><strong>Example:</strong> Door armed: opening it inflates the slide automatically for evacuation.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="lighting-water-waste" data-cat="cabin-ground" data-search="lighting, water &amp; waste navigation and landing lights make the aircraft seen; potable water and vacuum toilets serve the cabin. nav lights · landing lights · water tanks · vacuum toilets">
+<img class="coverimg" src="covers/lighting-water-waste.svg" alt="Lighting, Water &amp; Waste cover image" loading="lazy">
+<div class="icon">💡</div><h3>Lighting, Water &amp; Waste</h3><p>Navigation and landing lights make the aircraft seen; potable water and vacuum toilets serve the cabin.</p>
+<p><span class="tag">Nav lights · Landing lights · Water tanks · Vacuum toilets</span></p>
+<p class="example"><strong>Example:</strong> Red left, green right, white tail — other pilots read your direction at night.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card" id="maintenance-ground" data-cat="cabin-ground" data-search="maintenance &amp; ground servicing licensed engineers inspect, fuel, tow and service the aircraft. only approved people and parts fly. inspections · fuelling · towing · ground power · logbooks">
+<img class="coverimg" src="covers/maintenance-ground.svg" alt="Maintenance &amp; Ground Servicing cover image" loading="lazy">
+<div class="icon">🔧</div><h3>Maintenance &amp; Ground Servicing</h3><p>Licensed engineers inspect, fuel, tow and service the aircraft. Only approved people and parts fly.</p>
+<p><span class="tag">Inspections · Fuelling · Towing · Ground power · Logbooks</span></p>
+<p class="example"><strong>Example:</strong> Every flight: walk-around check, logbook signed, then departure.</p>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section>
+<section id="books"><h2>📚 Free Books &amp; Official Sources <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2>
+<p class="sub2">Lawful free sources only — FAA handbooks and NASA. Real aircraft work needs licensed engineers and approved manuals; this platform is for learning.</p>
+<div class="grid"><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>AMT Handbook — General (FAA-H-8083-30)</h3><p>FAA · Free lawful source</p></div><p>Mathematics, physics, electricity, materials, inspection and ground operations — the foundation for every system.</p><a class="btn" href="https://www.faa.gov/mechanics/become/Mechanic_Certificate_Testing_Certification" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>AMT Handbook — Airframe (FAA-H-8083-31)</h3><p>FAA · Free lawful source</p></div><p>Structures, hydraulics, landing gear, fuel, electrical, instruments, cabin and environmental systems.</p><a class="btn" href="https://www.faa.gov/mechanics/become/Mechanic_Certificate_Testing_Certification" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>AMT Handbook — Powerplant (FAA-H-8083-32)</h3><p>FAA · Free lawful source</p></div><p>Piston and turbine engines, fuel, ignition, lubrication, propellers and engine fire protection.</p><a class="btn" href="https://www.faa.gov/mechanics/become/Mechanic_Certificate_Testing_Certification" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>Pilot&#x27;s Handbook of Aeronautical Knowledge</h3><p>FAA · Free lawful source</p></div><p>Aerodynamics, flight controls, instruments, weather and aircraft performance for pilots.</p><a class="btn" href="https://www.faa.gov/mechanics/become/Mechanic_Certificate_Testing_Certification" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>Turbojet Engine — How It Works</h3><p>NASA Glenn · Free lawful source</p></div><p>NASA animation and explanation: inlet, compressor, burner, turbine and nozzle, step by step.</p><a class="btn" href="https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/Animation/turbtyp/ettt.html" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article><article class="card"><div class="cover"><span class="brand">◆ DIAMOND</span><h3>Diamond Library — Engineering &amp; Mechanical</h3><p>Diamond · Free lawful source</p></div><p>Free engineering, mechanical, power and control books with covers, organised by field.</p><a class="btn" href="https://infohvac2005-blip.github.io/library/fields/" target="_blank" rel="noopener">Read free</a> <a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></article></div></section>
+<section id="path"><h2>🛤️ Learning Path — From Scratch <a class="donate-mini" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate</a></h2>
+<div class="card"><ol>
+<li><strong>Forces of flight</strong> — lift, weight, thrust, drag (Wings &amp; Aerodynamics).</li>
+<li><strong>Engines</strong> — turbofan, turboprop, APU: follow the air and fuel.</li>
+<li><strong>Controls</strong> — ailerons, elevator, rudder, flaps and spoilers.</li>
+<li><strong>Power &amp; avionics</strong> — generators, instruments, navigation, autopilot.</li>
+<li><strong>Strong systems</strong> — fuel, hydraulics, landing gear and brakes.</li>
+<li><strong>Comfort &amp; safety</strong> — pressurization, oxygen, ice and fire protection.</li>
+<li><strong>Read the FAA handbooks</strong> — General, then Airframe, then Powerplant.</li>
+</ol></div></section>
+</main></div>
+<footer>◆ DIAMOND · Aircraft Systems · Free learning for everyone<br>
+<a class="btn gold" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a>
+<a class="btn light" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Ko-fi</a>
+<p>Education only — aircraft maintenance and operation require licensed crew, engineers and approved manuals.</p></footer>
+<a class="btn gold float-donate" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a>
+<script>
+const q=document.getElementById('q');let filter='all';
+function apply(){const s=q.value.toLowerCase();document.querySelectorAll('article.card[data-cat]').forEach(c=>{const ok=(filter==='all'||c.dataset.cat===filter)&&(!s||c.dataset.search.includes(s));c.classList.toggle('hidden',!ok)});document.querySelectorAll('section.cat').forEach(sec=>{const any=[...sec.querySelectorAll('article.card')].some(c=>!c.classList.contains('hidden'));sec.classList.toggle('hidden',!any)})}
+q.addEventListener('input',apply);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');filter=ch.dataset.f;apply()}));
+document.getElementById('shareBtn').addEventListener('click',async()=>{const d={title:document.title,url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(location.href);alert('Link copied')}});
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('installBtn').hidden=false});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
