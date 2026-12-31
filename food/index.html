@@ -280,4 +280,165 @@ nav3();
 })();
 
 </script>
+<script>
+// Online Restaurant — books for sale (5 languages), daily subscription, profile-photo comments
+(function(){
+const BT={
+en:{books:'📚 Books',sub:'🔔 Subscribe',booksH:'📚 Online Restaurant Books',booksP:'Our world cookbook in five languages — 60 meals, 20 breakfast, 20 lunch and 20 dinner, from 31 countries, with all ingredients, calories and step-by-step cooking. Buy the PDF book on our Ko-fi shop and cook offline anywhere.',
+buy:'🛒 Buy on Ko-fi shop',pages:'pages',recipes:'60 recipes',freeRead:'Read free on this site',
+subH:'🔔 Subscribe — a new meal every day',subP:'Tap subscribe and get a new meal idea every day: breakfast, lunch or dinner from hotels, global restaurants and homes around the world.',
+today:'🍽️ New meal today',tomorrow:'Tomorrow',cook:'Cook step by step →',email:'Email address',mealPref:'I want',allMeals:'All meals',time:'Daily time',
+subBtn:'🔔 Subscribe free',subbed:'✓ Subscribed — new meal every day',unsub:'Unsubscribe',notify:'Enable phone notifications',
+note:'Subscription is saved on this device. Email delivery starts when the server is connected — no password, card or ID is asked. You can unsubscribe any time.',
+photo:'Profile photo',addPhoto:'📷 Add / change profile photo',photoNote:'Your photo shows beside your comments. Saved on this device only.',
+commentPhoto:'Your profile photo shows with your comment.',langName:'English'},
+ar:{books:'📚 الكتب',sub:'🔔 اشترك',booksH:'📚 كتب مطعم أونلاين',booksP:'كتاب وصفات العالم بخمس لغات — ٦٠ وجبة: ٢٠ فطورًا و٢٠ غداءً و٢٠ عشاءً من ٣١ بلدًا، بكل المكونات والسعرات وطريقة التحضير خطوة بخطوة. اشترِ الكتاب PDF من متجرنا على Ko-fi واطبخ في أي مكان بدون إنترنت.',
+buy:'🛒 اشترِ من متجر Ko-fi',pages:'صفحة',recipes:'٦٠ وصفة',freeRead:'اقرأ مجانًا في هذا الموقع',
+subH:'🔔 اشترك — وجبة جديدة كل يوم',subP:'اضغط اشترك وستصلك فكرة وجبة جديدة كل يوم: فطور أو غداء أو عشاء من الفنادق والمطاعم العالمية والبيوت حول العالم.',
+today:'🍽️ وجبة اليوم الجديدة',tomorrow:'غدًا',cook:'اطبخ خطوة بخطوة ←',email:'البريد الإلكتروني',mealPref:'أريد',allMeals:'كل الوجبات',time:'وقت كل يوم',
+subBtn:'🔔 اشترك مجانًا',subbed:'✓ مشترك — وجبة جديدة كل يوم',unsub:'إلغاء الاشتراك',notify:'فعّل إشعارات الهاتف',
+note:'الاشتراك محفوظ على هذا الجهاز. إرسال البريد يبدأ عند توصيل الخادم — لا نطلب كلمة مرور أو بطاقة أو هوية. يمكنك إلغاء الاشتراك في أي وقت.',
+photo:'صورة الملف',addPhoto:'📷 أضف / غيّر صورة الملف',photoNote:'تظهر صورتك بجانب تعليقاتك. محفوظة على هذا الجهاز فقط.',
+commentPhoto:'تظهر صورة ملفك مع تعليقك.',langName:'العربية'},
+es:{books:'📚 Libros',sub:'🔔 Suscribirse',booksH:'📚 Libros Online Restaurant',booksP:'Nuestro libro de cocina mundial en cinco idiomas: 60 platos de 31 países, ingredientes, calorías y paso a paso. Compra el PDF en nuestra tienda Ko-fi.',
+buy:'🛒 Comprar en Ko-fi',pages:'páginas',recipes:'60 recetas',freeRead:'Leer gratis aquí',
+subH:'🔔 Suscríbete — un plato nuevo cada día',subP:'Un plato nuevo cada día: desayuno, almuerzo o cena del mundo.',
+today:'🍽️ Plato nuevo de hoy',tomorrow:'Mañana',cook:'Cocinar paso a paso →',email:'Correo electrónico',mealPref:'Quiero',allMeals:'Todas',time:'Hora diaria',
+subBtn:'🔔 Suscribirse gratis',subbed:'✓ Suscrito — plato nuevo cada día',unsub:'Cancelar suscripción',notify:'Activar notificaciones',
+note:'La suscripción se guarda en este dispositivo. Sin contraseña ni tarjeta.',photo:'Foto de perfil',addPhoto:'📷 Añadir / cambiar foto',photoNote:'Tu foto aparece junto a tus comentarios. Solo en este dispositivo.',commentPhoto:'Tu foto de perfil aparece con tu comentario.',langName:'Español'},
+fr:{books:'📚 Livres',sub:"🔔 S'abonner",booksH:'📚 Livres Online Restaurant',booksP:'Notre livre de cuisine du monde en cinq langues : 60 plats de 31 pays, ingrédients, calories et étape par étape. Achetez le PDF sur notre boutique Ko-fi.',
+buy:'🛒 Acheter sur Ko-fi',pages:'pages',recipes:'60 recettes',freeRead:'Lire gratuitement ici',
+subH:"🔔 Abonnez-vous — un nouveau plat chaque jour",subP:'Un nouveau plat chaque jour : petit-déjeuner, déjeuner ou dîner du monde.',
+today:"🍽️ Nouveau plat d'aujourd'hui",tomorrow:'Demain',cook:'Cuisiner étape par étape →',email:'Adresse e-mail',mealPref:'Je veux',allMeals:'Tous',time:'Heure quotidienne',
+subBtn:"🔔 S'abonner gratuitement",subbed:'✓ Abonné — nouveau plat chaque jour',unsub:'Se désabonner',notify:'Activer les notifications',
+note:"L'abonnement est enregistré sur cet appareil. Sans mot de passe ni carte.",photo:'Photo de profil',addPhoto:'📷 Ajouter / changer la photo',photoNote:'Votre photo apparaît à côté de vos commentaires. Sur cet appareil seulement.',commentPhoto:'Votre photo de profil apparaît avec votre commentaire.',langName:'Français'},
+de:{books:'📚 Bücher',sub:'🔔 Abonnieren',booksH:'📚 Online-Restaurant-Bücher',booksP:'Unser Weltkochbuch in fünf Sprachen: 60 Gerichte aus 31 Ländern, Zutaten, Kalorien und Schritt für Schritt. Kaufen Sie das PDF in unserem Ko-fi-Shop.',
+buy:'🛒 Bei Ko-fi kaufen',pages:'Seiten',recipes:'60 Rezepte',freeRead:'Hier kostenlos lesen',
+subH:'🔔 Abonnieren — jeden Tag ein neues Gericht',subP:'Jeden Tag ein neues Gericht: Frühstück, Mittag- oder Abendessen aus aller Welt.',
+today:'🍽️ Neues Gericht heute',tomorrow:'Morgen',cook:'Schritt für Schritt kochen →',email:'E-Mail-Adresse',mealPref:'Ich möchte',allMeals:'Alle',time:'Tägliche Uhrzeit',
+subBtn:'🔔 Kostenlos abonnieren',subbed:'✓ Abonniert — jeden Tag neu',unsub:'Abbestellen',notify:'Benachrichtigungen aktivieren',
+note:'Das Abo wird auf diesem Gerät gespeichert. Kein Passwort, keine Karte.',photo:'Profilfoto',addPhoto:'📷 Foto hinzufügen / ändern',photoNote:'Ihr Foto erscheint neben Ihren Kommentaren. Nur auf diesem Gerät.',commentPhoto:'Ihr Profilfoto erscheint mit Ihrem Kommentar.',langName:'Deutsch'}};
+const L4=()=>BT[typeof lang!=='undefined'?lang:'en']||BT.en;
+const E4=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SHOP='https://ko-fi.com/starslibrary/shop';
+const BOOKS=[
+ {code:'en',flag:'🇬🇧',name:'English',title:'World Cookbook — 60 Meals',price:'$6.99',img:'img/chicken-biryani.svg'},
+ {code:'ar',flag:'🇸🇦',name:'العربية',title:'كتاب وصفات العالم — ٦٠ وجبة',price:'$6.99',img:'img/egyptian-koshari.svg'},
+ {code:'es',flag:'🇪🇸',name:'Español',title:'Libro de cocina mundial — 60 platos',price:'$5.99',img:'img/spanish-chicken-paella.svg'},
+ {code:'fr',flag:'🇫🇷',name:'Français',title:'Livre de cuisine du monde — 60 plats',price:'$5.99',img:'img/french-ratatouille.svg'},
+ {code:'de',flag:'🇩🇪',name:'Deutsch',title:'Weltkochbuch — 60 Gerichte',price:'$5.99',img:'img/german-beef-rouladen.svg'}];
+function booksPage(){const t=L4();
+ app.innerHTML=`<section class="hero"><h1>${t.booksH}</h1><p>${t.booksP}</p></section>
+ <div class="grid">${BOOKS.map(b=>`<article class="card"><img src="${b.img}" alt="${E4(b.title)}" loading="lazy"><div class="b">
+ <h3>${b.flag} ${E4(b.name)}</h3><p style="font-weight:800">${E4(b.title)}</p>
+ <div class="meta"><span>📖 69 ${t.pages}</span><span>🍽️ ${t.recipes}</span><span>🌍 31</span></div>
+ <p style="font-size:26px;font-weight:900;color:#ff7a59;margin:8px 0">${b.price}</p>
+ <p><a class="btn coral" href="${SHOP}" target="_blank" rel="noopener">${t.buy}</a></p>
+ <p><a href="#/">${t.freeRead} →</a></p></div></article>`).join('')}</div>
+ <div class="panel" style="margin-inline-start:0"><p>♥ <a href="${SHOP}" target="_blank" rel="noopener">Ko-fi Shop</a> · <a href="#/subscribe">${t.sub}</a></p></div>`;
+ window.scrollTo(0,0)}
+function dailyMeal(offset){const now=new Date();const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const sub=store.get('daily-sub',null);let list=R;
+ if(sub&&sub.meal&&sub.meal!=='All')list=R.filter(r=>r.meal===sub.meal);
+ return list[(day+(offset||0))%list.length]}
+function subPage(){const t=L4();const sub=store.get('daily-sub',null);const today=dailyMeal(0),tom=dailyMeal(1);
+ const tt=r=>lang==='ar'?r.title_ar:r.title;
+ app.innerHTML=`<section class="hero"><h1>${t.subH}</h1><p>${t.subP}</p></section>
+ <div class="grid">
+ <article class="card"><img src="${today.img}" alt="${E4(tt(today))}"><div class="b"><h3>${t.today}</h3>
+ <p style="font-weight:800;font-size:20px">${E4(tt(today))}</p><div class="meta"><span>${E4(today.meal)}</span><span>🌍 ${E4(lang==='ar'?today.country_ar:today.country)}</span><span>🔥 ${today.kcal}</span></div>
+ <p><a class="btn coral" href="#/recipe/${today.id}">${t.cook}</a></p></div></article>
+ <article class="card"><img src="${tom.img}" alt="${E4(tt(tom))}"><div class="b"><h3>${t.tomorrow}</h3>
+ <p style="font-weight:800;font-size:20px">${E4(tt(tom))}</p><div class="meta"><span>${E4(tom.meal)}</span><span>🌍 ${E4(lang==='ar'?tom.country_ar:tom.country)}</span><span>🔥 ${tom.kcal}</span></div>
+ <p><a class="btn light" href="#/recipe/${tom.id}">${t.cook}</a></p></div></article></div>
+ <div class="panel"><h2>${sub?t.subbed:t.subBtn}</h2>
+ <label>${t.email}</label><input id="subEmail" type="email" value="${sub?E4(sub.email):''}" placeholder="you@example.com">
+ <label>${t.mealPref}</label><select id="subMeal"><option value="All">${t.allMeals}</option>${['Breakfast','Lunch','Dinner'].map(m=>`<option ${sub&&sub.meal===m?'selected':''}>${m}</option>`).join('')}</select>
+ <label>${t.time}</label><input id="subTime" type="time" value="${sub?E4(sub.time||'07:00'):'07:00'}">
+ <p><button class="btn coral" onclick="doSubscribe()">${sub?t.subbed:t.subBtn}</button>
+ <button class="btn light" onclick="enableNotify()">${t.notify}</button>
+ ${sub?`<button class="btn light" onclick="doUnsubscribe()">${t.unsub}</button>`:''}</p>
+ <small>${t.note}</small></div>`;
+ window.scrollTo(0,0)}
+window.doSubscribe=()=>{const email=document.getElementById('subEmail').value.trim();
+ if(!email.includes('@')){alert(L4().email);return}
+ store.set('daily-sub',{email,meal:document.getElementById('subMeal').value,time:document.getElementById('subTime').value,lang:typeof lang!=='undefined'?lang:'en',since:new Date().toLocaleDateString()});
+ nav4();subPage()};
+window.doUnsubscribe=()=>{localStorage.removeItem('onlinerestaurant-daily-sub');nav4();subPage()};
+window.enableNotify=()=>{if(!('Notification' in window)){alert(L4().notify);return}
+ Notification.requestPermission().then(p=>{if(p==='granted'){const r=dailyMeal(0);
+  new Notification('🍽️ Online Restaurant',{body:(lang==='ar'?r.title_ar:r.title)+' — '+L4().today,icon:'icon.svg'})}})};
+// ---- profile photo + comment avatars ----
+function profilePhoto(){try{return localStorage.getItem('or-profile-photo')||''}catch(e){return ''}}
+function initialsOf(name){return String(name||'G').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'G'}
+function avatarHTML(name,photo,size){size=size||48;
+ if(photo)return `<img src="${photo}" alt="${E4(name)}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid #bfe8d8">`;
+ let h=0;for(const c of String(name))h=(h*31+c.charCodeAt(0))%360;
+ return `<span style="width:${size}px;height:${size}px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:${Math.round(size*0.4)}px;background:hsl(${h},65%,45%)">${E4(initialsOf(name))}</span>`}
+window.setProfilePhoto=input=>{const f=input.files&&input.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;
+  const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+  try{localStorage.setItem('or-profile-photo',c.toDataURL('image/jpeg',0.82))}catch(e){}
+  URL.revokeObjectURL(img.src);render()};
+ img.src=URL.createObjectURL(f)};
+function enhanceComments(){const u=(typeof user==='function')?user():null;const myPhoto=profilePhoto();
+ document.querySelectorAll('.comment').forEach(el=>{if(el.dataset.avatar)return;el.dataset.avatar='1';
+  const name=(el.querySelector('b')||{}).textContent||'Guest';
+  const photo=(u&&name===u.name)?myPhoto:'';
+  el.style.display='flex';el.style.gap='12px';el.style.alignItems='flex-start';
+  const body=document.createElement('div');body.innerHTML=el.innerHTML;el.innerHTML='';
+  el.insertAdjacentHTML('beforeend',avatarHTML(name,photo,48));el.appendChild(body)});
+ const ctext=document.getElementById('ctext');
+ if(ctext&&!document.getElementById('commentPhotoRow')){const t=L4();const nameEl=document.getElementById('cname');
+  const row=document.createElement('div');row.id='commentPhotoRow';
+  row.style.cssText='display:flex;gap:12px;align-items:center;margin:10px 0';
+  row.innerHTML=avatarHTML(u?u.name:(nameEl?nameEl.value:'Guest'),myPhoto,52)+
+   `<div><label style="font-weight:800">${t.addPhoto}</label><br><input type="file" accept="image/*" onchange="setProfilePhoto(this)"><br><small>${t.commentPhoto}</small></div>`;
+  ctext.parentNode.insertBefore(row,ctext)}
+ const av=document.querySelector('.panel .avatar');
+ if(av&&!document.getElementById('profilePhotoRow')){const t=L4();
+  if(myPhoto)av.innerHTML=`<img src="${myPhoto}" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover">`;
+  const row=document.createElement('p');row.id='profilePhotoRow';
+  row.innerHTML=`<label style="font-weight:800">${t.addPhoto}</label><br><input type="file" accept="image/*" onchange="setProfilePhoto(this)"><br><small>${t.photoNote}</small>`;
+  av.parentNode.parentNode.insertBefore(row,av.parentNode.nextSibling)}}
+// store the commenter's profile photo with the comment
+const prevAddComment=window.addComment;
+window.addComment=id=>{const nameEl=document.getElementById('cname'),textEl=document.getElementById('ctext');
+ const name=(nameEl.value.trim()||'Guest'),text=textEl.value.trim();if(!text)return;
+ const u=(typeof user==='function')?user():null;const photo=profilePhoto();
+ const c=store.get('comments-'+id,[]);
+ c.unshift({name,text,when:new Date().toLocaleDateString(),photo:(photo&&(!u||name===u.name))?photo:''});
+ store.set('comments-'+id,c);render()};
+function enhanceStoredPhotos(){ // comments saved with a photo: swap initials avatar for the photo
+ const h=location.hash||'';if(!h.startsWith('#/recipe/'))return;
+ const list=store.get('comments-'+h.slice(9),[]);const els=document.querySelectorAll('.comment');
+ list.forEach((c,i)=>{if(c.photo&&els[i]){const first=els[i].firstElementChild;
+  if(first&&first.tagName!=='IMG')first.outerHTML=avatarHTML(c.name,c.photo,48)}})}
+function nav4(){const n=document.querySelector('nav');if(!n)return;const t=L4();
+ let b=document.getElementById('booksNav');
+ if(!b){b=document.createElement('a');b.id='booksNav';b.href='#/books';
+  const reg=n.querySelector('[data-i="register"]');n.insertBefore(b,reg)}
+ b.textContent=t.books;
+ let s=document.getElementById('subNav');
+ if(!s){s=document.createElement('a');s.id='subNav';s.href='#/subscribe';
+  s.style.cssText='background:#ff7a59;color:#fff;border-radius:999px';
+  const don=n.querySelector('.donate');n.insertBefore(s,don)}
+ s.textContent=store.get('daily-sub',null)?'🔔✓':t.sub;
+ let bell=document.getElementById('dailyBell');
+ if(!bell){bell=document.createElement('a');bell.id='dailyBell';bell.href='#/subscribe';
+  bell.setAttribute('aria-label',t.sub);
+  bell.style.cssText='position:fixed;inset-inline-end:16px;bottom:170px;z-index:30;width:58px;height:58px;border-radius:50%;background:#ff7a59;color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+  document.body.appendChild(bell)}
+ bell.textContent=store.get('daily-sub',null)?'🔔✓':'🔔';bell.title=t.sub}
+const prevRender4=window.render;
+window.render=function(){nav4();const h=location.hash||'#/';
+ if(h==='#/books'){booksPage();if(typeof suggestions==='function')suggestions()}
+ else if(h==='#/subscribe'){subPage();if(typeof suggestions==='function')suggestions()}
+ else if(prevRender4)prevRender4();
+ nav4();enhanceComments();enhanceStoredPhotos()};
+addEventListener('hashchange',()=>window.render());
+nav4();
+if((location.hash||'')==='#/books'||(location.hash||'')==='#/subscribe')window.render();
+})();
+</script>
 </body></html>
