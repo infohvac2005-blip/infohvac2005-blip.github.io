@@ -2,7 +2,7 @@
 
 > Three Arabic/English sites: engineering contracting, life articles and Islamic stories, children products/DIY/food/game.
 
-## هورايزون للمقاولات | Horizon Contracting
+## Diamond | Diamond
 موقع هندسي للمقاولات وMEP وHVAC في السعودية: مقالات وحاسبات ومقارنات وأدوات AutoCAD. Engineering & contracting in Saudi Arabia.
 
 - [هورايزون | Horizon — مقاولات وكهروميكانيك وتكييف وتصميم في السعودية](https://infohvac2005-blip.github.io/): Construction, MEP, HVAC, firefighting, DALI smart lighting, interior/exterior design and villa finishing across Saudi Arabia. WhatsApp quota
@@ -17,7 +17,7 @@
 - [غرفة مضخات الحريق: قائمة فحص للتشغيل والصيانة | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/fire-pump-room-checklist.html): فحص غرفة مضخات الحريق: المضخة الرئيسية والجوكي والديزل، الضغوط، الصمامات، الخزان، والاختبار الأسبوعي والسنوي.
 - [أنظمة مكافحة الحريق: مضخات ورشاشات وإنذار وFM200 | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/firefighting-system-guide.html): النظام المتكامل يجمع مصدر مياه ومضخات ورشاشات وهيدرنت وإنذار وطفايات واختبار وصيانة دورية.
 - [حساب حمل التكييف HVAC: الأساسيات قبل اختيار المكيف | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/hvac-load-calculation-basics.html): كيف يُحسب حمل التبريد للغرفة أو الفيلا: المساحة والعزل والزجاج والاتجاه والأشخاص والأجهزة، ولماذا التخمين يكلفك كهرباء وراحة.
-- [مقالات هندسية | هورايزون للمقاولات — تكييف وكهروميكانيك وتصميم](https://infohvac2005-blip.github.io/blog/index.html): مقالات هندسية فقط: تكييف HVAC، كهروميكانيك MEP، تصميم وتشطيب، أمن وحريق، غازات طبية، طاقة شمسية، صناعة وخامات في السعودية
+- [مقالات هندسية | Diamond — تكييف وكهروميكانيك وتصميم](https://infohvac2005-blip.github.io/blog/index.html): مقالات هندسية فقط: تكييف HVAC، كهروميكانيك MEP، تصميم وتشطيب، أمن وحريق، غازات طبية، طاقة شمسية، صناعة وخامات في السعودية
 - [شبكة الغازات الطبية MGPS في المستشفيات: المكونات والاختبار | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/medical-gas-mgps.html): تشمل محطة الغاز والمانيفولد والأنابيب وصمامات العزل وصناديق الإنذار والمخارج والاختبار والتوثيق.
 - [توريد المواد الخام من الصين: كيف تطلب بأمان؟ | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/raw-materials-china-sourcing.html): حدد المواصفة والكمية والتغليف والفحص والشحن قبل الدفع، واطلب عرضا مكتوبا وعينة عند الحاجة.
 - [كيف تخفض فاتورة الكهرباء في السعودية؟ خطوات عملية | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/save-electricity-bill-saudi.html): توفير الكهرباء: مكيف، عزل، إضاءة، وأجهزة، بدون وعود وهمية
@@ -37,7 +37,7 @@
 - [حساب حجم منظومة الطاقة الشمسية | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/calc-solar-pv.html): حساب حجم منظومة الطاقة الشمسية Solar PV Sizing: معادلة وحاسبة تفاعلية ومثال محلول وخطوات تحقق من هورايزون Horizon
 - [تشريح ومقارنة أنظمة التكييف وMEP — 12 ملصقًا | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/comparison-patterns.html): 12 مقارنة مصورة بالأجزاء والمزايا: مخفي أم VRF، سبليت أم شباك، باكج أم تشيلر، AHU أم FCU، إنفرتر، كاسيت، هواء نقي، مضخة حريق، رشاشات، شمسي، 
 - [كل المجالات الهندسية والحاسبات | هورايزون Horizon](https://infohvac2005-blip.github.io/engineering/index.html): 10 مجالات هندسية و10 حاسبات تفاعلية ومكتبة AutoCAD LISP للمدني وMEP من هورايزون Horizon
-- [هورايزون | Horizon — كل الروابط | All Links](https://infohvac2005-blip.github.io/links.html): هورايزون للمقاولات: مقاولات، كهروميكانيك MEP، تكييف HVAC، تصميم وتشطيب في السعودية. واتساب ويوتيوب وإنستغرام وكل حساباتنا.
+- [هورايزون | Horizon — كل الروابط | All Links](https://infohvac2005-blip.github.io/links.html): Diamond: مقاولات، كهروميكانيك MEP، تكييف HVAC، تصميم وتشطيب في السعودية. واتساب ويوتيوب وإنستغرام وكل حساباتنا.
 - [مكتبة AutoCAD LISP للمدني وMEP — مجانية | هورايزون Horizon](https://infohvac2005-blip.github.io/lisp/index.html): 14 روتين AutoLISP أصلي مجاني للمدني وMEP: أطوال مساحات إحداثيات دكت CFM كابلات ميول رشاشات — هورايزون Horizon
 - [سياسة الخصوصية | هورايزون Horizon](https://infohvac2005-blip.github.io/privacy.html): سياسة الخصوصية
 - [الشروط | هورايزون Horizon](https://infohvac2005-blip.github.io/terms.html): الشروط
@@ -322,11 +322,12 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 > English books and products for international readers. Engineering and contracting services are in Saudi Arabia. No reviews or ratings are claimed.
 
 - [All Sites index](https://infohvac2005-blip.github.io/sites/): Every site linked in one organised index.
-- [Stars Library](https://infohvac2005-blip.github.io/library/): English books, story books, colouring books and planners.
+- [Stars Library — Diamond](https://infohvac2005-blip.github.io/library/): English books, story books, colouring books and planners.
 - [New Books](https://infohvac2005-blip.github.io/library/new-books-2026-12-30/): Home Organisation Planner, Islamic Geometric Colouring Book, The Lantern Keeper's Apprentice.
+- [New Books 31 Dec 2026](https://infohvac2005-blip.github.io/library/new-books-2026-12-31/): Daily Gratitude Journal, Learn English: Everyday Phrases, The Clockmaker's Daughter — Stars Library — Diamond.
 - [Arts for Everyone](https://infohvac2005-blip.github.io/library/arts-book/): Beginner art book in English, buy on Ko-fi.
 - [Story Books](https://infohvac2005-blip.github.io/library/stories/): Six original English story books to read.
-- [Stars Films](https://infohvac2005-blip.github.io/films/): Original short films and book series.
+- [Stars Films — Diamond](https://infohvac2005-blip.github.io/films/): Original short films and book series.
 - [Videos](https://infohvac2005-blip.github.io/videos/): Video catalogue.
 - [Digital Store](https://infohvac2005-blip.github.io/digital-store/): Digital books and learning products.
 - [Products](https://infohvac2005-blip.github.io/resell/): Product catalogue with direct source links.
