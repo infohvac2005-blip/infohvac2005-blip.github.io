@@ -1,0 +1,18 @@
+{
+  "name": "Diamond Books \u2014 Diamond",
+  "short_name": "Books",
+  "description": "Diamond Books app",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#dff5e9",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

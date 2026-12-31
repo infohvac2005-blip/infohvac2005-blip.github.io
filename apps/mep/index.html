@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond MEP — Diamond</title><meta name="description" content="HVAC, fire fighting, plumbing, electrical and turnkey construction — Saudi Arabia."><meta name="theme-color" content="#dff5e9">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="Diamond MEP — Diamond"><meta property="og:description" content="HVAC, fire fighting, plumbing, electrical and turnkey construction — Saudi Arabia.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#fffaf0;color:#17352b}header{background:linear-gradient(135deg,#fff7df,#dff5e9);padding:28px 18px;text-align:center;border-bottom:3px solid #d9b45b}h1{margin:6px 0;font-size:34px}.sub{color:#47665a}main{max-width:1050px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:18px;box-shadow:0 4px 18px #0001}.icon{font-size:42px}.btn{display:inline-block;background:#0f7a5c;color:#fff!important;padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;margin:4px 2px}.btn.gold{background:#d9b45b;color:#17352b!important}.btn.light{background:#e7f5ee;color:#0f7a5c!important}input,select{width:100%;padding:12px;border:1px solid #c9d8d0;border-radius:12px;margin:6px 0 12px;font-size:16px}label{font-weight:700}footer{text-align:center;padding:26px;color:#47665a}.tag{display:inline-block;background:#e7f5ee;border-radius:999px;padding:4px 10px;margin:2px;font-size:13px}.result{background:#fff7df;border-radius:14px;padding:14px;font-size:18px}</style></head><body>
+<header><div style="font-size:44px">◆</div><h1>Diamond MEP</h1><p class="sub">HVAC, fire fighting, plumbing, electrical and turnkey construction — Saudi Arabia.</p>
+<button class="btn gold" id="install" hidden>Install App — Free</button>
+<a class="btn" href="https://ko-fi.com/starslibrary">♥ Donate Us</a>
+<button class="btn light" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button>
+</header><main><div class="grid">
+<article class="card"><div class="icon">❄️</div><h2>HVAC</h2><p>Air conditioning, chillers, ducts and pumps.</p></article>
+<article class="card"><div class="icon">🔥</div><h2>Fire Fighting</h2><p>Pumps, hose reels, sprinklers and alarm.</p></article>
+<article class="card"><div class="icon">⚡</div><h2>Electrical & Plumbing</h2><p>Power, lighting, water and drainage.</p></article>
+<article class="card"><div class="icon">🏗️</div><h2>Turnkey Construction</h2><p>Civil, finishing and MEP together in Saudi Arabia.</p></article></div>
+<section class="card" style="margin-top:16px"><h2>Free MEP Calculators</h2>
+<label>Room area (m²)</label><input id="area" type="number" value="100">
+<label>Cooling estimate</label><select id="load"><option value="120">Normal room — 120 W/m²</option><option value="160">Hot / many people — 160 W/m²</option><option value="200">Kitchen / server — 200 W/m²</option></select>
+<div class="result" id="cool"></div>
+<label style="display:block;margin-top:16px">Air flow (m³/h)</label><input id="flow" type="number" value="3600">
+<label>Duct width (mm)</label><input id="w" type="number" value="600">
+<label>Duct height (mm)</label><input id="h" type="number" value="300">
+<div class="result" id="duct"></div>
+<p>Quick estimate only. Final design needs a site survey and full heat-load calculation.</p>
+<p><a class="btn" href="https://wa.me/966535579502">WhatsApp — Request a Quotation</a></p></section>
+<script>
+function calc(){let kw=area.value*load.value/1000;cool.textContent='Cooling ≈ '+kw.toFixed(1)+' kW · '+(kw/3.517).toFixed(1)+' tons · '+Math.round(kw*3412).toLocaleString()+' BTU/h';
+let v=(flow.value/3600)/((w.value/1000)*(h.value/1000));duct.textContent='Duct velocity ≈ '+v.toFixed(1)+' m/s'}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=calc);calc();
+</script></main>
+<footer>Diamond · Free apps · <a href="https://infohvac2005-blip.github.io/apps/">All Diamond Apps</a> · <a href="https://infohvac2005-blip.github.io/sites/">All Sites</a></footer>
+<script>
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').hidden=false});
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

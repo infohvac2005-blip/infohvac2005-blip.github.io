@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Films — Diamond</title><meta name="description" content="Films and stories — watch free."><meta name="theme-color" content="#dff5e9">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="Diamond Films — Diamond"><meta property="og:description" content="Films and stories — watch free.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#fffaf0;color:#17352b}header{background:linear-gradient(135deg,#fff7df,#dff5e9);padding:28px 18px;text-align:center;border-bottom:3px solid #d9b45b}h1{margin:6px 0;font-size:34px}.sub{color:#47665a}main{max-width:1050px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:18px;box-shadow:0 4px 18px #0001}.icon{font-size:42px}.btn{display:inline-block;background:#0f7a5c;color:#fff!important;padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;margin:4px 2px}.btn.gold{background:#d9b45b;color:#17352b!important}.btn.light{background:#e7f5ee;color:#0f7a5c!important}input,select{width:100%;padding:12px;border:1px solid #c9d8d0;border-radius:12px;margin:6px 0 12px;font-size:16px}label{font-weight:700}footer{text-align:center;padding:26px;color:#47665a}.tag{display:inline-block;background:#e7f5ee;border-radius:999px;padding:4px 10px;margin:2px;font-size:13px}.result{background:#fff7df;border-radius:14px;padding:14px;font-size:18px}</style></head><body>
+<header><div style="font-size:44px">◆</div><h1>Diamond Films</h1><p class="sub">Films and stories — watch free.</p>
+<button class="btn gold" id="install" hidden>Install App — Free</button>
+<a class="btn" href="https://ko-fi.com/starslibrary">♥ Donate Us</a>
+<button class="btn light" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button>
+</header><main><div class="grid">
+<article class="card"><div class="icon">🎬</div><h2>Watch Films</h2><p>Original Diamond films and stories.</p><a class="btn" href="https://infohvac2005-blip.github.io/films/">Open Films</a></article>
+<article class="card"><div class="icon">📚</div><h2>Book Series Films</h2><p>Classic books planned as film series.</p><a class="btn" href="https://infohvac2005-blip.github.io/films/book-series/">Open Series</a></article>
+<article class="card"><div class="icon">▶️</div><h2>YouTube</h2><p>New videos every day.</p><a class="btn gold" href="https://www.youtube.com/@HorizonContractingSA">Watch on YouTube</a></article></div></main>
+<footer>Diamond · Free apps · <a href="https://infohvac2005-blip.github.io/apps/">All Diamond Apps</a> · <a href="https://infohvac2005-blip.github.io/sites/">All Sites</a></footer>
+<script>
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').hidden=false});
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
