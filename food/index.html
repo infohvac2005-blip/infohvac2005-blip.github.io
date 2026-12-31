@@ -322,18 +322,18 @@ const L4=()=>BT[typeof lang!=='undefined'?lang:'en']||BT.en;
 const E4=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SHOP='https://ko-fi.com/starslibrary/shop';
 const BOOKS=[
- {code:'en',flag:'🇬🇧',name:'English',title:'World Cookbook — 60 Meals',price:'$6.99',img:'img/chicken-biryani.svg'},
- {code:'ar',flag:'🇸🇦',name:'العربية',title:'كتاب وصفات العالم — ٦٠ وجبة',price:'$6.99',img:'img/egyptian-koshari.svg'},
- {code:'es',flag:'🇪🇸',name:'Español',title:'Libro de cocina mundial — 60 platos',price:'$5.99',img:'img/spanish-chicken-paella.svg'},
- {code:'fr',flag:'🇫🇷',name:'Français',title:'Livre de cuisine du monde — 60 plats',price:'$5.99',img:'img/french-ratatouille.svg'},
- {code:'de',flag:'🇩🇪',name:'Deutsch',title:'Weltkochbuch — 60 Gerichte',price:'$5.99',img:'img/german-beef-rouladen.svg'}];
+ {code:'en',url:'https://ko-fi.com/s/f707203089',flag:'🇬🇧',name:'English',title:'World Cookbook — 60 Meals',price:'$6.99',img:'img/chicken-biryani.svg'},
+ {code:'ar',url:'https://ko-fi.com/s/fc40970879',flag:'🇸🇦',name:'العربية',title:'كتاب وصفات العالم — ٦٠ وجبة',price:'$6.99',img:'img/egyptian-koshari.svg'},
+ {code:'es',url:'https://ko-fi.com/s/97f4d3f004',flag:'🇪🇸',name:'Español',title:'Libro de cocina mundial — 60 platos',price:'$5.99',img:'img/spanish-chicken-paella.svg'},
+ {code:'fr',url:'https://ko-fi.com/s/8080ee646b',flag:'🇫🇷',name:'Français',title:'Livre de cuisine du monde — 60 plats',price:'$5.99',img:'img/french-ratatouille.svg'},
+ {code:'de',url:'https://ko-fi.com/s/182b36f6ae',flag:'🇩🇪',name:'Deutsch',title:'Weltkochbuch — 60 Gerichte',price:'$5.99',img:'img/german-beef-rouladen.svg'}];
 function booksPage(){const t=L4();
  app.innerHTML=`<section class="hero"><h1>${t.booksH}</h1><p>${t.booksP}</p></section>
  <div class="grid">${BOOKS.map(b=>`<article class="card"><img src="${b.img}" alt="${E4(b.title)}" loading="lazy"><div class="b">
  <h3>${b.flag} ${E4(b.name)}</h3><p style="font-weight:800">${E4(b.title)}</p>
  <div class="meta"><span>📖 69 ${t.pages}</span><span>🍽️ ${t.recipes}</span><span>🌍 31</span></div>
  <p style="font-size:26px;font-weight:900;color:#ff7a59;margin:8px 0">${b.price}</p>
- <p><a class="btn coral" href="${SHOP}" target="_blank" rel="noopener">${t.buy}</a></p>
+ <p><a class="btn coral" href="${b.url}" target="_blank" rel="noopener">${t.buy}</a></p>
  <p><a href="#/">${t.freeRead} →</a></p></div></article>`).join('')}</div>
  <div class="panel" style="margin-inline-start:0"><p>♥ <a href="${SHOP}" target="_blank" rel="noopener">Ko-fi Shop</a> · <a href="#/subscribe">${t.sub}</a></p></div>`;
  window.scrollTo(0,0)}
