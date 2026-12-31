@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI & Age — Diamond</title><meta name="description" content="BMI & Age free small app by Diamond">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#fff7ed,#ecfdf5);color:#17352b}
+header{background:#fffdf7;border-bottom:3px solid #f2c14e;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header b{font-size:22px;color:#0f766e}header a{color:#b45309;text-decoration:none;font-weight:600}
+main{max-width:900px;margin:auto;padding:20px}h1{color:#0f766e}.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #a7f3d0;border-radius:10px;font-size:16px}
+button{background:#0f766e;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px}
+button.alt{background:#f59e0b}.out{font-size:20px;font-weight:700;background:#ecfdf5;padding:14px;border-radius:10px;min-height:28px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.app{background:#fff;border-radius:16px;padding:20px;border:1px solid #fde68a;text-decoration:none;color:#17352b}
+.app h2{color:#0f766e;margin:6px 0}.big{font-size:42px}footer{text-align:center;padding:24px}</style></head><body>
+<header><b>◆ DIAMOND</b><a href="../">Small Apps</a><a href="../../">Apps</a><a href="../../../library/">Library</a><a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></header>
+<main><h1>BMI & Age</h1><div class="card"><h2>BMI</h2><input id="kg" type="number" placeholder="Weight kg"><input id="cm" type="number" placeholder="Height cm"><button onclick="bmi()">Calculate</button><div class="out" id="o1"></div><p>General information only, not medical advice.</p></div>
+<div class="card"><h2>Age</h2><input id="dob" type="date"><button onclick="age()">Calculate age</button><div class="out" id="o2"></div></div></main><footer>Diamond — free small apps for everyone<br><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button></footer>
+<script>function bmi(){let b=kg.value/((cm.value/100)**2);o1.textContent='BMI = '+b.toFixed(1)+' ('+(b<18.5?'underweight':b<25?'healthy range':b<30?'overweight':'obese range')+')'}
+function age(){let d=new Date(dob.value),n=new Date(),y=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))y--;o2.textContent='Age = '+y+' years'}</script></body></html>

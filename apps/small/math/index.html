@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Helper — Diamond</title><meta name="description" content="Math Helper free small app by Diamond">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#fff7ed,#ecfdf5);color:#17352b}
+header{background:#fffdf7;border-bottom:3px solid #f2c14e;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header b{font-size:22px;color:#0f766e}header a{color:#b45309;text-decoration:none;font-weight:600}
+main{max-width:900px;margin:auto;padding:20px}h1{color:#0f766e}.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #a7f3d0;border-radius:10px;font-size:16px}
+button{background:#0f766e;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px}
+button.alt{background:#f59e0b}.out{font-size:20px;font-weight:700;background:#ecfdf5;padding:14px;border-radius:10px;min-height:28px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.app{background:#fff;border-radius:16px;padding:20px;border:1px solid #fde68a;text-decoration:none;color:#17352b}
+.app h2{color:#0f766e;margin:6px 0}.big{font-size:42px}footer{text-align:center;padding:24px}</style></head><body>
+<header><b>◆ DIAMOND</b><a href="../">Small Apps</a><a href="../../">Apps</a><a href="../../../library/">Library</a><a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></header>
+<main><h1>Math Helper</h1><div class="card"><h2>Calculator</h2><input id="expr" placeholder="e.g. 25*4+10"><button onclick="calc()">= Calculate</button><div class="out" id="o1"></div></div>
+<div class="card"><h2>Percentage</h2><input id="pa" type="number" placeholder="Percent %"><input id="pb" type="number" placeholder="Of number"><button onclick="pct()">Calculate</button><div class="out" id="o2"></div></div>
+<div class="card"><h2>Simplify fraction</h2><input id="fn" type="number" placeholder="Numerator"><input id="fd" type="number" placeholder="Denominator"><button onclick="frac()">Simplify</button><div class="out" id="o3"></div></div>
+<div class="card"><h2>Solve ax + b = c</h2><input id="a" type="number" placeholder="a"><input id="b" type="number" placeholder="b"><input id="c" type="number" placeholder="c"><button onclick="eq()">Solve step by step</button><div class="out" id="o4"></div></div>
+<div class="card"><h2>Multiplication table</h2><input id="tn" type="number" value="7"><button onclick="tab()">Show table</button><div class="out" id="o5"></div></div></main><footer>Diamond — free small apps for everyone<br><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button></footer>
+<script>function calc(){try{if(!/^[0-9+\-*/.() ]+$/.test(expr.value))throw 0;o1.textContent=expr.value+' = '+Function('return('+expr.value+')')()}catch(e){o1.textContent='Type numbers and + - * / only'}}
+function pct(){o2.textContent=pa.value+'% of '+pb.value+' = '+(pa.value/100*pb.value)}
+function gcd(x,y){return y?gcd(y,x%y):x}function frac(){let g=gcd(Math.abs(fn.value),Math.abs(fd.value));o3.textContent=fn.value+'/'+fd.value+' = '+(fn.value/g)+'/'+(fd.value/g)}
+function eq(){let x=(c.value-b.value)/a.value;o4.textContent=a.value+'x + '+b.value+' = '+c.value+'\n'+a.value+'x = '+(c.value-b.value)+'\nx = '+x}
+function tab(){o5.textContent=Array.from({length:12},(_,i)=>tn.value+' × '+(i+1)+' = '+tn.value*(i+1)).join('\n')}</script></body></html>

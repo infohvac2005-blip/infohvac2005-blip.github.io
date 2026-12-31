@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Converter — Diamond</title><meta name="description" content="Unit Converter free small app by Diamond">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#fff7ed,#ecfdf5);color:#17352b}
+header{background:#fffdf7;border-bottom:3px solid #f2c14e;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header b{font-size:22px;color:#0f766e}header a{color:#b45309;text-decoration:none;font-weight:600}
+main{max-width:900px;margin:auto;padding:20px}h1{color:#0f766e}.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #a7f3d0;border-radius:10px;font-size:16px}
+button{background:#0f766e;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px}
+button.alt{background:#f59e0b}.out{font-size:20px;font-weight:700;background:#ecfdf5;padding:14px;border-radius:10px;min-height:28px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.app{background:#fff;border-radius:16px;padding:20px;border:1px solid #fde68a;text-decoration:none;color:#17352b}
+.app h2{color:#0f766e;margin:6px 0}.big{font-size:42px}footer{text-align:center;padding:24px}</style></head><body>
+<header><b>◆ DIAMOND</b><a href="../">Small Apps</a><a href="../../">Apps</a><a href="../../../library/">Library</a><a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></header>
+<main><h1>Unit Converter</h1><div class="card"><input id="v" type="number" value="1"><select id="u">
+<option value="mft">Metres → Feet</option><option value="ftm">Feet → Metres</option><option value="kmmi">Kilometres → Miles</option><option value="kgLb">Kilograms → Pounds</option><option value="lbKg">Pounds → Kilograms</option><option value="cF">Celsius → Fahrenheit</option><option value="fC">Fahrenheit → Celsius</option><option value="m2ft2">m² → ft²</option><option value="lGal">Litres → Gallons</option><option value="kmhMph">km/h → mph</option></select>
+<button onclick="cv()">Convert</button><div class="out" id="o"></div></div></main><footer>Diamond — free small apps for everyone<br><button onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button></footer>
+<script>function cv(){let x=+v.value,r={mft:x*3.28084,ftm:x/3.28084,kmmi:x*0.621371,kgLb:x*2.20462,lbKg:x/2.20462,cF:x*9/5+32,fC:(x-32)*5/9,m2ft2:x*10.7639,lGal:x*0.264172,kmhMph:x*0.621371}[u.value];o.textContent=x+' → '+r.toFixed(4)}cv()</script></body></html>
