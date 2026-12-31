@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low-Level Programming — Assembly, C &amp; Embedded | Diamond</title>
+<meta name="description" content="Free Diamond platform for low-level programming: Assembly x86, ARM and RISC-V, C, embedded systems and microcontrollers — with images, free lawful books, video courses and worked code examples.">
+<meta name="theme-color" content="#dff5e9">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta property="og:title" content="Low-Level Programming — Assembly, C & Embedded | Diamond">
+<meta property="og:description" content="Assembly, C and embedded systems with images, books, videos and examples. Free to learn.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,system-ui,Arial,sans-serif;background:#fffaf0;color:#17352b;line-height:1.55}
+a{color:#0f7a5c}.banner{background:linear-gradient(135deg,#fff7df,#dff5e9 60%,#fff3cf);border-bottom:3px solid #d9b45b;padding:26px 18px 10px;text-align:center}
+.banner h1{margin:4px 0;font-size:clamp(28px,5vw,44px)}.sub{color:#47665a;max-width:820px;margin:6px auto}
+.btn{display:inline-block;background:#0f7a5c;color:#fff!important;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;margin:4px 2px;font-size:15px}
+.btn.gold{background:#d9b45b;color:#17352b!important}.btn.light{background:#e7f5ee;color:#0f7a5c!important}
+nav{position:sticky;top:0;background:#fffdf6ee;border-bottom:1px solid #ead9a8;padding:10px;text-align:center;z-index:5}
+nav a{margin:0 8px;font-weight:700;text-decoration:none}
+main{max-width:1120px;margin:auto;padding:18px}section{margin:34px 0}h2{font-size:28px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:18px;box-shadow:0 4px 18px #0001}
+.icon{font-size:40px}.tag{display:inline-block;background:#e7f5ee;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px;font-weight:600}
+.cover{background:linear-gradient(160deg,#dff5e9,#fff3cf);border:2px solid #d9b45b;border-radius:12px;padding:16px;min-height:150px;display:flex;flex-direction:column}
+.cover .brand{color:#0f7a5c;font-weight:900;letter-spacing:1px;font-size:12px}.cover h3{margin:12px 0 4px;font-size:20px;line-height:1.25}.cover p{margin:0;color:#47665a}
+pre{background:#f2fbf5;color:#17352b;border:1px solid #c9d8d0;border-radius:14px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}
+code{font-family:Consolas,Menlo,monospace}.inline{background:#e7f5ee;padding:1px 6px;border-radius:6px}
+input,select{width:100%;padding:12px;border:1px solid #c9d8d0;border-radius:12px;margin:6px 0 12px;font-size:16px}
+label{font-weight:700}.result{background:#fff7df;border:1px solid #ead9a8;border-radius:14px;padding:14px;font-size:18px;word-break:break-all}
+figure{margin:0;background:#fff;border:1px solid #ead9a8;border-radius:18px;padding:14px}figcaption{color:#47665a;text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th,td{padding:10px;border-bottom:1px solid #eef3f0;text-align:left}th{background:#e7f5ee}
+footer{text-align:center;padding:28px;color:#47665a}.steps{counter-reset:s}.steps li{margin:8px 0}
+</style></head><body>
+
+<header class="banner">
+<div style="font-size:42px">◆</div>
+<h1>Low-Level Programming</h1>
+<p class="sub"><strong>Assembly · C · Embedded Systems</strong><br>
+Learn how the machine really works — registers, memory, pointers and microcontrollers — with images, free lawful books, video courses and worked examples, step by step.</p>
+<button class="btn gold" id="install" hidden>Install App — Free</button>
+<a class="btn" href="https://ko-fi.com/starslibrary">♥ Donate Us</a>
+<button class="btn light" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href)">Share</button>
+<svg viewBox="0 0 960 240" role="img" aria-label="CPU, memory and microcontroller diagram" style="max-width:960px;width:100%;height:auto;margin-top:10px">
+<rect x="30" y="45" width="250" height="150" rx="18" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/>
+<text x="155" y="82" text-anchor="middle" font-size="24" font-weight="bold" fill="#17352b">CPU</text>
+<text x="155" y="112" text-anchor="middle" font-size="16" fill="#47665a">registers · ALU · control</text>
+<text x="155" y="142" text-anchor="middle" font-size="16" fill="#0f7a5c" font-family="monospace">mov rax, 42</text>
+<text x="155" y="168" text-anchor="middle" font-size="16" fill="#0f7a5c" font-family="monospace">add rax, 8</text>
+<path d="M280 120 H400" stroke="#0f7a5c" stroke-width="4" marker-end="url(#a)"/>
+<rect x="410" y="45" width="250" height="150" rx="18" fill="#ffffff" stroke="#d9b45b" stroke-width="3"/>
+<text x="535" y="82" text-anchor="middle" font-size="24" font-weight="bold" fill="#17352b">MEMORY</text>
+<text x="535" y="112" text-anchor="middle" font-size="16" fill="#47665a">stack · heap · data · code</text>
+<text x="535" y="142" text-anchor="middle" font-size="16" fill="#0f7a5c" font-family="monospace">0x7ffd…  address</text>
+<text x="535" y="168" text-anchor="middle" font-size="16" fill="#0f7a5c" font-family="monospace">*ptr = value</text>
+<path d="M660 120 H780" stroke="#0f7a5c" stroke-width="4" marker-end="url(#a)"/>
+<rect x="790" y="45" width="150" height="150" rx="18" fill="#dff5e9" stroke="#0f7a5c" stroke-width="3"/>
+<text x="865" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#17352b">MCU</text>
+<text x="865" y="112" text-anchor="middle" font-size="15" fill="#47665a">GPIO · ADC</text>
+<text x="865" y="136" text-anchor="middle" font-size="15" fill="#47665a">UART · PWM</text>
+<circle cx="865" cy="168" r="12" fill="#d9b45b"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#0f7a5c"/></marker></defs>
+</svg>
+</header>
+
+<nav>
+<a href="#languages">Languages</a><a href="#images">Images</a><a href="#books">Books</a><a href="#videos">Videos</a><a href="#examples">Examples</a><a href="#tools">Tools</a><a href="../library/programming/">Programming Library</a><a href="../apps/">Diamond Apps</a>
+</nav>
+
+<main>
+<label for="q">Search this platform</label>
+<input id="q" placeholder="Assembly, ARM, C pointers, STM32, GPIO, RISC-V, books, videos…">
+
+<section id="languages"><h2>Languages — from machine code to embedded C</h2>
+<p>Start at the top and go down, or start with C and look under it. Every card is searchable.</p>
+<div class="grid">
+<article class="card item" data-name="machine code binary hex instructions cpu opcode"><div class="icon">🔢</div><h3>Machine Code</h3><p>The numbers the CPU executes: binary and hexadecimal opcodes. Every program ends here.</p><span class="tag">Binary</span><span class="tag">Hex</span><span class="tag">Opcodes</span></article>
+<article class="card item" data-name="assembly x86 x86-64 nasm intel registers stack"><div class="icon">⚙️</div><h3>Assembly — x86-64</h3><p>Registers <span class="inline">rax rbx rcx</span>, the stack, jumps and system calls on PC and Linux.</p><span class="tag">NASM</span><span class="tag">GAS</span><span class="tag">Linux</span></article>
+<article class="card item" data-name="assembly arm cortex-m thumb microcontroller stm32"><div class="icon">🦾</div><h3>Assembly — ARM</h3><p>Cortex-M Thumb assembly inside phones and microcontrollers: load, store, branch.</p><span class="tag">Cortex-M</span><span class="tag">STM32</span><span class="tag">Thumb</span></article>
+<article class="card item" data-name="risc-v assembly open isa registers"><div class="icon">🧭</div><h3>Assembly — RISC-V</h3><p>The open instruction set: clean, small and perfect for learning how a CPU thinks.</p><span class="tag">Open ISA</span><span class="tag">32 registers</span></article>
+<article class="card item" data-name="c programming pointers memory malloc structs"><div class="icon">🎯</div><h3>C</h3><p>Pointers, memory, structs and bits. The language of operating systems and firmware.</p><span class="tag">Pointers</span><span class="tag">Memory</span><span class="tag">GCC</span></article>
+<article class="card item" data-name="embedded c microcontroller gpio adc uart pwm interrupts avr stm32 arduino bare metal"><div class="icon">🔌</div><h3>Embedded C</h3><p>Bare-metal firmware: GPIO, timers, ADC, UART, PWM and interrupts — no operating system.</p><span class="tag">GPIO</span><span class="tag">Interrupts</span><span class="tag">Bare metal</span></article>
+<article class="card item" data-name="c++ embedded systems firmware"><div class="icon">🧩</div><h3>C++ for Embedded</h3><p>Classes and templates with zero-cost abstractions, used carefully on small devices.</p><span class="tag">Firmware</span><span class="tag">Drivers</span></article>
+<article class="card item" data-name="rust embedded no_std cortex-m safety"><div class="icon">🦀</div><h3>Rust — Embedded</h3><p><span class="inline">no_std</span> Rust on Cortex-M: memory safety without a garbage collector.</p><span class="tag">no_std</span><span class="tag">Cortex-M</span></article>
+<article class="card item" data-name="verilog vhdl fpga hardware description logic gates"><div class="icon">🔷</div><h3>Verilog / VHDL</h3><p>Describe hardware itself for FPGA and chips — below assembly, at the gate level.</p><span class="tag">FPGA</span><span class="tag">Logic gates</span></article>
+</div></section>
+
+<section id="images"><h2>Images — see the machine</h2>
+<div class="grid">
+<figure class="item" data-name="cpu registers alu control unit image diagram">
+<svg viewBox="0 0 400 260" style="width:100%"><rect x="60" y="30" width="280" height="200" rx="16" fill="#fff7df" stroke="#d9b45b" stroke-width="3"/><text x="200" y="62" text-anchor="middle" font-weight="bold" font-size="20" fill="#17352b">Inside the CPU</text><rect x="85" y="85" width="105" height="55" rx="10" fill="#dff5e9"/><text x="137" y="118" text-anchor="middle" fill="#17352b">Registers</text><rect x="210" y="85" width="105" height="55" rx="10" fill="#dff5e9"/><text x="262" y="118" text-anchor="middle" fill="#17352b">ALU</text><rect x="85" y="155" width="105" height="55" rx="10" fill="#fff"/><text x="137" y="188" text-anchor="middle" fill="#17352b">Control</text><rect x="210" y="155" width="105" height="55" rx="10" fill="#fff"/><text x="262" y="188" text-anchor="middle" fill="#17352b">Cache</text></svg>
+<figcaption>Registers hold values, the ALU calculates, control decides, cache keeps data close.</figcaption></figure>
+
+<figure class="item" data-name="memory map stack heap data code image diagram pointers">
+<svg viewBox="0 0 400 260" style="width:100%"><rect x="110" y="15" width="180" height="42" fill="#dff5e9" stroke="#0f7a5c"/><text x="200" y="42" text-anchor="middle" fill="#17352b">Stack ↓ locals</text><rect x="110" y="70" width="180" height="42" fill="#fff7df" stroke="#d9b45b"/><text x="200" y="97" text-anchor="middle" fill="#17352b">Heap ↑ malloc</text><rect x="110" y="125" width="180" height="42" fill="#fff" stroke="#d9b45b"/><text x="200" y="152" text-anchor="middle" fill="#17352b">Data / BSS globals</text><rect x="110" y="180" width="180" height="42" fill="#e7f5ee" stroke="#0f7a5c"/><text x="200" y="207" text-anchor="middle" fill="#17352b">Code (text)</text><text x="200" y="245" text-anchor="middle" fill="#47665a">low address → high address</text></svg>
+<figcaption>Memory map of a C program. A pointer is simply an address in this map.</figcaption></figure>
+
+<figure class="item" data-name="microcontroller board gpio led sensor motor embedded image diagram">
+<svg viewBox="0 0 400 260" style="width:100%"><rect x="70" y="45" width="260" height="170" rx="16" fill="#dff5e9" stroke="#0f7a5c" stroke-width="3"/><rect x="160" y="95" width="80" height="70" rx="8" fill="#fff7df" stroke="#d9b45b"/><text x="200" y="135" text-anchor="middle" fill="#17352b" font-size="14">MCU</text><circle cx="105" cy="80" r="11" fill="#d9b45b"/><text x="105" y="112" text-anchor="middle" font-size="13" fill="#17352b">LED</text><circle cx="295" cy="80" r="11" fill="#fff" stroke="#0f7a5c"/><text x="295" y="112" text-anchor="middle" font-size="13" fill="#17352b">Sensor</text><text x="105" y="195" text-anchor="middle" font-size="13" fill="#17352b">GPIO out</text><text x="295" y="195" text-anchor="middle" font-size="13" fill="#17352b">ADC in</text><path d="M116 80 H160 M240 80 H284 M105 150 V180 M295 150 V180" stroke="#0f7a5c" stroke-width="3"/></svg>
+<figcaption>Embedded board: the chip reads sensors (ADC) and drives outputs (GPIO, PWM).</figcaption></figure>
+</div></section>
+
+<section id="books"><h2>Books — free and lawful</h2>
+<p>Every book below is free from its author, university or open licence. Read at the source; no pirated copies.</p>
+<div class="grid">
+<article class="card item" data-name="dive into systems c assembly architecture book"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Dive into Systems</h3><p>Matthews · Newhall · Webb</p></div><p>C, x86/ARM assembly, architecture, OS and parallel computing. Free online textbook.</p><a class="btn" href="https://diveintosystems.org/">Read free</a></article>
+<article class="card item" data-name="programming from the ground up assembly linux book bartlett"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Programming from the Ground Up</h3><p>Jonathan Bartlett · GFDL</p></div><p>Learn programming through x86 assembly on Linux, from first principles.</p><a class="btn" href="https://archive.org/stream/ost-computer-science-programminggroundup-0-9/ProgrammingGroundUp-0-9_djvu.txt">Read free</a></article>
+<article class="card item" data-name="pc assembly language carter nasm book"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>PC Assembly Language</h3><p>Paul A. Carter · CC BY-NC-SA</p></div><p>NASM assembly and interfacing assembly with C, with many examples.</p><a class="btn" href="https://freecomputerbooks.com/PC-Assembly-Language.html">Read free</a></article>
+<article class="card item" data-name="beej guide c programming book pointers"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Beej's Guide to C</h3><p>Brian “Beej” Hall</p></div><p>Friendly, complete C: pointers, memory, files and the standard library.</p><a class="btn" href="https://www.beej.us/guide/bgc/">Read free</a></article>
+<article class="card item" data-name="modern c gustedt book c17 c23"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Modern C</h3><p>Jens Gustedt · CC BY-NC-ND</p></div><p>C as written today, by a member of the C standards committee.</p><a class="btn" href="https://gustedt.gitlabpages.inria.fr/modern-c/">Read free</a></article>
+<article class="card item" data-name="operating systems three easy pieces ostep book"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Operating Systems: Three Easy Pieces</h3><p>Arpaci-Dusseau</p></div><p>Processes, memory, concurrency and file systems — free chapters online.</p><a class="btn" href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Read free</a></article>
+<article class="card item" data-name="embedded rust book cortex-m bare metal"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>The Embedded Rust Book</h3><p>Rust Embedded WG · CC BY-SA</p></div><p>Bare-metal Rust on ARM Cortex-M microcontrollers, step by step.</p><a class="btn" href="https://docs.rust-embedded.org/book/print.html">Read free</a></article>
+<article class="card item" data-name="embedded systems shape the world valvano arm book lectures labs"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>Embedded Systems — UT Austin</h3><p>Valvano · Yerraballi</p></div><p>Lecture slides, lab manual and videos: assembly first, then C on ARM.</p><a class="btn" href="https://users.ece.utexas.edu/~valvano/arm/lecturesmsp432.html">Open free</a></article>
+<article class="card item" data-name="mit 6004 computation structures notes assembly architecture"><div class="cover"><span class="brand">◆ DIAMOND BOOKS</span><h3>MIT 6.004 Computation Structures</h3><p>MIT OpenCourseWare</p></div><p>Digital systems, assembly, pipelining, caches and virtual memory.</p><a class="btn" href="https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/">Open free</a></article>
+</div>
+<p>More in the <a href="../library/programming/">Diamond Programming Library</a> and <a href="../library/fields/#control-engineering">Control Engineering books</a>.</p>
+</section>
+
+<section id="videos"><h2>Videos — learn by watching, then doing</h2>
+<div class="grid">
+<article class="card item" data-name="mit 6004 lecture videos assembly cpu pipeline cache"><div class="icon">🎬</div><h3>MIT 6.004 Lecture Videos</h3><p>Short topic videos: assembly language, procedures, memory, pipelining, caches, virtual memory.</p><a class="btn" href="https://live.ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/lecture-videos/">Watch free</a></article>
+<article class="card item" data-name="ut austin embedded systems videos youtube playlists arm labs"><div class="icon">📺</div><h3>UT Austin Embedded Videos</h3><p>About 170 teaching videos in playlists matching the labs: ports, interrupts, ADC, FSMs.</p><a class="btn" href="https://users.ece.utexas.edu/~valvano/arm/lecturesmsp432.html">Watch free</a></article>
+<article class="card item" data-name="nand2tetris video course build computer coursera gates cpu assembler"><div class="icon">🧱</div><h3>Nand2Tetris — Build a Computer</h3><p>From one NAND gate to a CPU, assembler, compiler and OS. Video course, audit terms on Coursera.</p><a class="btn" href="https://www.coursera.org/learn/build-a-computer">Open course</a> <a class="btn light" href="https://www.nand2tetris.org/">Free materials</a></article>
+<article class="card item" data-name="nand2tetris part 2 compiler operating system video"><div class="icon">🛠️</div><h3>Nand2Tetris Part II</h3><p>Virtual machine, compiler and operating system — the software half of the machine.</p><a class="btn" href="https://www.coursera.org/learn/nand2tetris2">Open course</a></article>
+</div>
+<p>Honest note: video courses live on their own platforms; Diamond links you to the official source instead of copying videos.</p>
+</section>
+
+<section id="examples"><h2>Examples — read, run, change</h2>
+
+<h3>1) x86-64 Assembly — add two numbers (Linux, NASM)</h3>
+<pre><code>section .text
+global _start
+_start:
+    mov rax, 40        ; rax = 40
+    add rax, 2         ; rax = 42
+    mov rdi, rax       ; exit code = 42
+    mov rax, 60        ; syscall: exit
+    syscall
+; Build: nasm -f elf64 add.asm &amp;&amp; ld add.o -o add &amp;&amp; ./add; echo $?</code></pre>
+
+<h3>2) ARM Assembly — sum 1..10 (Cortex-M style)</h3>
+<pre><code>    movs r0, #0        @ sum = 0
+    movs r1, #1        @ i = 1
+loop:
+    adds r0, r0, r1    @ sum += i
+    adds r1, r1, #1    @ i++
+    cmp  r1, #11
+    blt  loop          @ repeat while i &lt; 11
+    @ r0 = 55</code></pre>
+
+<h3>3) C — pointers are addresses</h3>
+<pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int x = 42;
+    int *p = &amp;x;       // p holds the address of x
+    *p = 100;          // write through the pointer
+    printf("x = %d\n", x);   // x = 100
+    return 0;
+}
+// Build: gcc -Wall -Wextra ptr.c -o ptr &amp;&amp; ./ptr</code></pre>
+
+<h3>4) Embedded C — blink an LED by registers (bare metal idea)</h3>
+<pre><code>#include &lt;stdint.h&gt;
+// Example addresses differ per chip — always check your datasheet.
+#define GPIO_OUT  (*(volatile uint32_t *)0x40021014)
+#define LED_PIN   (1u &lt;&lt; 5)
+
+static void delay(volatile uint32_t n) { while (n--) { } }
+
+int main(void) {
+    for (;;) {
+        GPIO_OUT ^= LED_PIN;   // toggle LED
+        delay(500000);
+    }
+}</code></pre>
+<p>Safety: only wire hardware you understand, check voltage and current in the datasheet, and never connect mains electricity to a development board.</p>
+
+<h3>5) Bit operations — the embedded toolbox</h3>
+<table><tr><th>Goal</th><th>C code</th><th>Meaning</th></tr>
+<tr><td>Set bit 5</td><td><code>reg |= (1u &lt;&lt; 5);</code></td><td>Turn ON, keep others</td></tr>
+<tr><td>Clear bit 5</td><td><code>reg &amp;= ~(1u &lt;&lt; 5);</code></td><td>Turn OFF, keep others</td></tr>
+<tr><td>Toggle bit 5</td><td><code>reg ^= (1u &lt;&lt; 5);</code></td><td>Flip ON/OFF</td></tr>
+<tr><td>Test bit 5</td><td><code>if (reg &amp; (1u &lt;&lt; 5))</code></td><td>Is it ON?</td></tr></table>
+
+<h3>Your path — step by step</h3>
+<ol class="steps">
+<li><strong>Binary &amp; hex</strong> — use the converter below until it feels easy.</li>
+<li><strong>C basics</strong> — variables, loops, functions (Beej's Guide).</li>
+<li><strong>Pointers &amp; memory</strong> — stack, heap, <span class="inline">malloc/free</span>.</li>
+<li><strong>Assembly</strong> — read what the compiler made: <span class="inline">gcc -S -O2 file.c</span></li>
+<li><strong>Embedded</strong> — blink LED, read a button, then ADC, UART, timers, interrupts.</li>
+<li><strong>Systems</strong> — OSTEP + MIT 6.004 for OS and architecture depth.</li>
+</ol>
+</section>
+
+<section id="tools"><h2>Tools — try it now</h2>
+<div class="grid">
+<div class="card"><h3>🔢 Binary / Hex Converter</h3>
+<label for="num">Decimal number</label><input id="num" type="number" value="42">
+<div class="result" id="conv"></div></div>
+<div class="card"><h3>⚙️ Register Simulator</h3>
+<label for="a">rax =</label><input id="a" type="number" value="40">
+<label for="b">add</label><input id="b" type="number" value="2">
+<button class="btn" onclick="sim()">Execute: add rax, value</button>
+<div class="result" id="simout">rax = 40</div></div>
+<div class="card"><h3>💡 Bit Toggle</h3>
+<label for="reg">Register value (0–255)</label><input id="reg" type="number" value="0" min="0" max="255">
+<label for="bit">Bit (0–7)</label><input id="bit" type="number" value="5" min="0" max="7">
+<button class="btn" onclick="toggleBit()">Toggle bit</button>
+<div class="result" id="bitout">00000000</div></div>
+</div></section>
+
+<section><h2>Continue with Diamond</h2>
+<div class="grid">
+<article class="card"><div class="icon">📚</div><h3>Diamond Library</h3><p>All fields with covers — physics, chemistry, programming, engineering and more.</p><a class="btn" href="../library/">Open Library</a></article>
+<article class="card"><div class="icon">💻</div><h3>Programming Books</h3><p>45 free lawful books in many languages.</p><a class="btn" href="../library/programming/">Open</a></article>
+<article class="card"><div class="icon">📱</div><h3>Diamond Apps</h3><p>Free installable apps: Library, Films, Books, MEP.</p><a class="btn" href="../apps/">Open Apps</a></article>
+</div></section>
+</main>
+
+<footer>
+<p><a href="https://ko-fi.com/starslibrary">♥ Donate Us</a> · <a href="../library/">Library</a> · <a href="../films/">Films</a> · <a href="../sites/">All Sites</a></p>
+<p>Books and videos belong to their authors and universities and are linked at the official free source. Examples on this page are original Diamond teaching examples.</p>
+<p><strong>Diamond</strong></p>
+</footer>
+
+<script>
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const s=q.value.toLowerCase();document.querySelectorAll('.item').forEach(el=>{el.style.display=(!s||(el.dataset.name+' '+el.textContent).toLowerCase().includes(s))?'':'none'})});
+function conv(){let n=parseInt(document.getElementById('num').value||'0',10);if(isNaN(n))n=0;document.getElementById('conv').innerHTML='Decimal: '+n+'<br>Binary: '+(n>>>0).toString(2)+'<br>Hex: 0x'+(n>>>0).toString(16).toUpperCase()}
+document.getElementById('num').addEventListener('input',conv);conv();
+function sim(){let a=+document.getElementById('a').value||0,b=+document.getElementById('b').value||0;document.getElementById('simout').textContent='mov rax, '+a+'  →  add rax, '+b+'  →  rax = '+(a+b)}
+function showBits(v){document.getElementById('bitout').textContent=(v&255).toString(2).padStart(8,'0')+'  =  '+(v&255)+'  =  0x'+(v&255).toString(16).toUpperCase().padStart(2,'0')}
+function toggleBit(){let r=+document.getElementById('reg').value||0,bit=Math.min(7,Math.max(0,+document.getElementById('bit').value||0));r^=(1<<bit);document.getElementById('reg').value=r&255;showBits(r)}
+showBits(0);
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').hidden=false});
+document.getElementById('install').onclick=()=>{if(deferred)deferred.prompt()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
