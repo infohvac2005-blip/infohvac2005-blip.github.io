@@ -93,7 +93,7 @@ footer{padding:34px 4vw 50px;color:#999;border-top:1px solid #2b2b2b}footer a{co
 
 <header class="nav" id="nav">
 <a class="logo" href="#">★ STARS <span>FILMS</span></a>
-<nav><a href="#">Home</a><a href="#featured">Films</a><a href="#classic">Classic Films</a><a href="#rows">Series</a><a href="#kids">Kids</a><a href="#mylist">My List</a><a href="#register">Register</a></nav>
+<nav><a href="#">Home</a> · <a href="#featured">Films</a> · <a href="#classic">Classic Films</a> · <a href="#rows">Series</a> · <a href="#kids">Kids</a> · <a href="#mylist">My List</a> · <a href="#register">Register</a></nav>
 <div class="sp"></div>
 <input class="searchbox" id="q" placeholder="🔍 Search" oninput="searchAll()">
 <a class="avatar" href="#register" title="Register">⭐</a>
@@ -138,7 +138,7 @@ footer{padding:34px 4vw 50px;color:#999;border-top:1px solid #2b2b2b}footer a{co
 <button onclick="classicSort(this)">Sort: Old → New</button>
 </div>
 <div class="grid" id="classic-grid"></div>
-<div style="margin-top:16px;padding:14px;border:1px solid #666;border-radius:12px"><h3>Complete Arabic films — official free channels</h3><p class="desc" style="font-size:15px">Arabic feature classics are still in copyright, so they cannot be copied here. Watch complete Arabic films free and legal on the rights holders' own channels:</p><div class="btns"><a class="more" href="https://www.youtube.com/@ART_Aflam" target="_blank" rel="noopener">ART Aflam — complete Egyptian films</a><a class="more" href="https://www.youtube.com/@rotanaclassicchannel" target="_blank" rel="noopener">Rotana Classic — Arabic classics</a><a class="more" href="https://rotana.net" target="_blank" rel="noopener">Rotana</a></div></div>
+<div style="margin-top:16px;padding:14px;border:1px solid #666;border-radius:12px"><h3>Complete Arabic films — official free channels</h3><p class="desc" style="font-size:15px">Arabic feature classics are still in copyright, so they cannot be copied here. Watch complete Arabic films free and legal on the rights holders' own channels:</p><div class="btns"><a class="more" href="https://www.youtube.com/@ART_Aflam" target="_blank" rel="noopener">ART Aflam — complete Egyptian films</a> · <a class="more" href="https://www.youtube.com/@rotanaclassicchannel" target="_blank" rel="noopener">Rotana Classic — Arabic classics</a> · <a class="more" href="https://rotana.net" target="_blank" rel="noopener">Rotana</a></div></div>
 <p style="color:#aaa;font-size:13px">Public domain status can differ by country, and a newer music track or restoration can carry its own rights. Check the source item page before reusing a film. Older-viewer titles are marked on their cards.</p>
 </div></section>
 <div id="classic-player" role="dialog" aria-label="Film player"><div class="box">
@@ -274,7 +274,7 @@ renderClassic();
 </div></section>
 
 
-<footer>Stars Films — Diamond<br><br>
+<footer>Diamond<br><br>
 <a href="https://www.youtube.com/@HorizonContractingSA">YouTube Channel</a> &nbsp;•&nbsp; <a href="#register">Register</a>
 <p>Posters on this page are shots taken from the films.</p></footer>
 
@@ -360,7 +360,7 @@ function openDetail(i){
  `<div class="min"><div class="kicker">★ STARS FILMS</div><h2>${esc(c.t)}</h2>
  <div class="meta"><b>${c.url?'On YouTube':(c.st==='soon'?'Coming soon':'Ready to upload')}</b><span>${esc(c.topic)}</span>${c.kids?'<span>Kids</span>':''}</div>
  <p class="desc" style="font-size:17px;margin:16px 0">${explain(c)}</p>
- <div class="btns">${c.url?`<a class="play" href="${c.url}">▶ Play</a><a class="more" href="${c.url}">Download from YouTube</a>`:''}
+ <div class="btns">${c.url?`<a class="play" href="${c.url}">▶ Play</a> · <a class="more" href="${c.url}">Download from YouTube</a>`:''}
  <button class="more" onclick="toggleList('${c.t.replace(/'/g,'')}',this)">${inList?'✓ In My List':'＋ My List'}</button>
  <button class="more" onclick="share('${c.t.replace(/'/g,'')}')">Share</button></div></div>`;
  document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';

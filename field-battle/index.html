@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Field Battle — Tractor Territory Game | معركة الحقل</title>
+<title>Field Battle — Tractor Territory Game</title>
 <meta name="description" content="Drive your tractor, leave a trail, close the loop and claim the biggest field. Free browser game with bots, leaderboard and garage.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
 <style>
@@ -23,44 +23,44 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #146b14}.colors{displ
 <div class="panel" id="board"><h3>🏆 Farmers Rating</h3><div id="rows"></div></div>
 <div class="panel" id="help">Move: mouse / finger / WASD / arrows<br>Leave your land, draw a trail, return to claim it.<br>Cut a rival trail to stop them. Protect yours!</div>
 <div id="msg"></div>
-<div id="menu"><div class="card"><div style="font-size:54px">🚜🌾</div><h1>FIELD <span>BATTLE</span></h1><div class="ar">معركة الحقل</div>
-<p>Drive your tractor, plow a trail and sow the biggest field!<br>اقطع خط المنافس واحمِ أرضك واصعد في الترتيب</p>
-<input id="name" maxlength="16" placeholder="Your name | اسمك" value="Farmer">
+<div id="menu"><div class="card"><div style="font-size:54px">🚜🌾</div><h1>FIELD <span>BATTLE</span></h1>
+<p>Drive your tractor, plow a trail and sow the biggest field!</p>
+<input id="name" maxlength="16" placeholder="Your name" value="Farmer">
 <div><b>Garage — tractor color</b><div class="colors" id="colors"></div></div>
-<button id="play">▶ PLAY | العب</button>
+<button id="play">▶ PLAY</button>
 <div class="small">Free in your browser — play vs bots, no download.<br>Daily bonus +10 coins on this device.</div></div></div></div>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W,H,DPR;
-function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+function rs{DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs;
 const N=110,R=N/2,own=new Int8Array(N*N),trail=new Int8Array(N*N);
 const COL=['#e53935','#1e88e5','#fdd835','#8e24aa','#fb8c00','#00acc1','#43a047','#ec407a'];
 const NAMES=['You','Omar','Sara','Yusuf','Layla','Karim','Nour','Adam'];
 let players=[],running=false,tEnd=0,coins=+localStorage.getItem('fb_coins')||0,myColor=0,keys={},pointer=null;
-const today=new Date().toDateString();if(localStorage.getItem('fb_day')!==today){coins+=10;localStorage.setItem('fb_day',today);localStorage.setItem('fb_coins',coins)}
+const today=new Date.toDateString;if(localStorage.getItem('fb_day')!==today){coins+=10;localStorage.setItem('fb_day',today);localStorage.setItem('fb_coins',coins)}
 document.getElementById('coins').textContent=coins;
-const colorsEl=document.getElementById('colors');COL.forEach((c,i)=>{let d=document.createElement('div');d.className='sw'+(i==0?' on':'');d.style.background=c;d.onclick=()=>{myColor=i;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));d.classList.add('on')};colorsEl.appendChild(d)});
+const colorsEl=document.getElementById('colors');COL.forEach((c,i)=>{let d=document.createElement('div');d.className='sw'+(i==0?' on':'');d.style.background=c;d.onclick==>{myColor=i;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));d.classList.add('on')};colorsEl.appendChild(d)});
 const idx=(x,y)=>y*N+x,inside=(x,y)=>{let dx=x-R+.5,dy=y-R+.5;return dx*dx+dy*dy<R*R};
 function claim(id){ // flood fill outside; unreached inside = claimed
  const seen=new Uint8Array(N*N),q=[];for(let i=0;i<N;i++){q.push(i,i+(N-1)*N,i*N,i*N+N-1)}
- while(q.length){let p=q.pop();if(seen[p])continue;let x=p%N,y=(p/N)|0;if(!inside(x,y)||own[p]===id||trail[p]===id)continue;seen[p]=1;
-  if(x>0)q.push(p-1);if(x<N-1)q.push(p+1);if(y>0)q.push(p-N);if(y<N-1)q.push(p+N)}
+ while(q.length){let p=q.pop;if(seen[p])continue;let x=p%N,y=(p/N)|0;if(!inside(x,y)||own[p]===id||trail[p]===id)continue;seen[p]=1;
+ if(x>0)q.push(p-1);if(x<N-1)q.push(p+1);if(y>0)q.push(p-N);if(y<N-1)q.push(p+N)}
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let p=idx(x,y);if(inside(x,y)&&!seen[p])own[p]=id;if(trail[p]===id)trail[p]=0}}
 function spawn(i){let a=i/8*Math.PI*2,x=R+Math.cos(a)*34,y=R+Math.sin(a)*34;
  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let X=Math.round(x+dx),Y=Math.round(y+dy);if(inside(X,Y))own[idx(X,Y)]=i+1}
- return{id:i+1,name:i==0?(document.getElementById('name').value||'Farmer'):NAMES[i],color:i==0?COL[myColor]:COL[i],x,y,ang:a+Math.PI/2,speed:i==0?17:13+Math.random()*4,alive:true,out:false,think:0}}
-function start(){own.fill(0);trail.fill(0);players=[];for(let i=0;i<8;i++)players.push(spawn(i));
- document.getElementById('menu').style.display='none';running=true;tEnd=Date.now()+5*60*1000;msg('Sow 95% of the field! 🌾')}
-function msg(t,ms=2200){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',ms)}
+ return{id:i+1,name:i==0?(document.getElementById('name').value||'Farmer'):NAMES[i],color:i==0?COL[myColor]:COL[i],x,y,ang:a+Math.PI/2,speed:i==0?17:13+Math.random*4,alive:true,out:false,think:0}}
+function start{own.fill(0);trail.fill(0);players=[];for(let i=0;i<8;i++)players.push(spawn(i));
+ document.getElementById('menu').style.display='none';running=true;tEnd=Date.now+5*60*1000;msg('Sow 95% of the field! 🌾')}
+function msg(t,ms=2200){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(=>m.style.display='none',ms)}
 function kill(p,by){if(!p.alive)return;p.alive=false;for(let i=0;i<N*N;i++){if(trail[i]===p.id)trail[i]=0}
- if(p.id===1){running=false;msg('You were cut! 😵 Tap PLAY to return',4000);setTimeout(()=>document.getElementById('menu').style.display='flex',1600)}
+ if(p.id===1){running=false;msg('You were cut! 😵 Tap PLAY to return',4000);setTimeout(=>document.getElementById('menu').style.display='flex',1600)}
  else msg(by&&by.id===1?'You cut '+p.name+'! +50 🪙':p.name+' is out!');
  if(by&&by.id===1){coins+=50;localStorage.setItem('fb_coins',coins);document.getElementById('coins').textContent=coins}
- setTimeout(()=>{if(running||p.id!==1){let s=spawn(p.id-1);Object.assign(p,s)}},3500)}
+ setTimeout(=>{if(running||p.id!==1){let s=spawn(p.id-1);Object.assign(p,s)}},3500)}
 function step(p,dt){if(!p.alive)return;
  if(p.id!==1){p.think-=dt;let dx=p.x-R,dy=p.y-R,d=Math.hypot(dx,dy);
-  if(p.think<=0){p.think=.4+Math.random()*.8;let home=Math.atan2(R-p.y,R-p.x);
-   p.ang=(p.out&&Math.random()<.55)?home+ (Math.random()-.5)*1.2:p.ang+(Math.random()-.5)*1.6}
-  if(d>R-7)p.ang=Math.atan2(R-p.y,R-p.x)}
+ if(p.think<=0){p.think=.4+Math.random*.8;let home=Math.atan2(R-p.y,R-p.x);
+ p.ang=(p.out&&Math.random<.55)?home+ (Math.random-.5)*1.2:p.ang+(Math.random-.5)*1.6}
+ if(d>R-7)p.ang=Math.atan2(R-p.y,R-p.x)}
  p.x+=Math.cos(p.ang)*p.speed*dt;p.y+=Math.sin(p.ang)*p.speed*dt;
  let gx=Math.floor(p.x),gy=Math.floor(p.y);
  if(!inside(gx,gy)){p.x-=Math.cos(p.ang)*p.speed*dt;p.y-=Math.sin(p.ang)*p.speed*dt;p.ang+=2.4;return}
@@ -69,37 +69,37 @@ function step(p,dt){if(!p.alive)return;
  if(t===p.id&&p.out){kill(p,p);return}
  if(own[cell]===p.id){if(p.out){p.out=false;claim(p.id);if(p.id===1)msg('Land claimed! 🌾',1200)}}
  else{p.out=true;trail[cell]=p.id}}
-addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+addEventListener('keydown',e=>keys[e.key.toLowerCase]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase]=0);
 cv.addEventListener('pointermove',e=>pointer={x:e.clientX,y:e.clientY});
 cv.addEventListener('pointerdown',e=>pointer={x:e.clientX,y:e.clientY});
-function scores(){let c=Array(9).fill(0),tot=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(inside(x,y)){tot++;c[own[idx(x,y)]]++}
+function scores{let c=Array(9).fill(0),tot=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(inside(x,y)){tot++;c[own[idx(x,y)]]++}
  return players.map(p=>({p,pct:c[p.id]/tot*100})).sort((a,b)=>b.pct-a.pct)}
-let last=performance.now();
+let last=performance.now;
 function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;
  if(running){let me=players[0];
-  let vx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),vy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
-  if(vx||vy)me.ang=Math.atan2(vy,vx);
-  else if(pointer){let dx=pointer.x-W/2,dy=pointer.y-H/2;if(Math.hypot(dx,dy)>24)me.ang=Math.atan2(dy,dx)}
-  players.forEach(p=>step(p,dt));
-  let left=Math.max(0,tEnd-Date.now());document.getElementById('time').textContent=((left/60000)|0)+':'+String(((left/1000)|0)%60).padStart(2,'0');
-  if(left<=0){running=false;let s=scores();msg('🏆 Winner: '+s[0].p.name+' '+s[0].pct.toFixed(1)+'%',5000);setTimeout(()=>document.getElementById('menu').style.display='flex',2500)}
+ let vx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),vy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ if(vx||vy)me.ang=Math.atan2(vy,vx);
+ else if(pointer){let dx=pointer.x-W/2,dy=pointer.y-H/2;if(Math.hypot(dx,dy)>24)me.ang=Math.atan2(dy,dx)}
+ players.forEach(p=>step(p,dt));
+ let left=Math.max(0,tEnd-Date.now);document.getElementById('time').textContent=((left/60000)|0)+':'+String(((left/1000)|0)%60).padStart(2,'0');
+ if(left<=0){running=false;let s=scores;msg('🏆 Winner: '+s[0].p.name+' '+s[0].pct.toFixed(1)+'%',5000);setTimeout(=>document.getElementById('menu').style.display='flex',2500)}
  }
- draw();requestAnimationFrame(frame)}
-function draw(){ctx.fillStyle='#bfe8ff';ctx.fillRect(0,0,W,H);
+ draw;requestAnimationFrame(frame)}
+function draw{ctx.fillStyle='#bfe8ff';ctx.fillRect(0,0,W,H);
  let me=players[0]||{x:R,y:R},scale=Math.min(W,H)/52,cx=W/2,cy=H/2;
  // field
- ctx.beginPath();ctx.arc(cx+(R-me.x)*scale,cy+(R-me.y)*scale,R*scale,0,7);ctx.fillStyle='#8ed081';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#fff';ctx.stroke();
+ ctx.beginPath;ctx.arc(cx+(R-me.x)*scale,cy+(R-me.y)*scale,R*scale,0,7);ctx.fillStyle='#8ed081';ctx.fill;ctx.lineWidth=8;ctx.strokeStyle='#fff';ctx.stroke;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let p=idx(x,y),o=own[p],t=trail[p];if(!o&&!t)continue;
-  let sx=cx+(x-me.x)*scale,sy=cy+(y-me.y)*scale;if(sx<-scale||sy<-scale||sx>W||sy>H)continue;
-  ctx.fillStyle=t?players[t-1].color+'88':players[o-1].color;ctx.globalAlpha=t?.75:.88;ctx.fillRect(sx,sy,scale+1,scale+1);ctx.globalAlpha=1}
+ let sx=cx+(x-me.x)*scale,sy=cy+(y-me.y)*scale;if(sx<-scale||sy<-scale||sx>W||sy>H)continue;
+ ctx.fillStyle=t?players[t-1].color+'88':players[o-1].color;ctx.globalAlpha=t?.75:.88;ctx.fillRect(sx,sy,scale+1,scale+1);ctx.globalAlpha=1}
  players.forEach(p=>{if(!p.alive)return;let sx=cx+(p.x-me.x)*scale,sy=cy+(p.y-me.y)*scale;
-  ctx.save();ctx.translate(sx,sy);ctx.rotate(p.ang);ctx.font=(scale*1.7)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('🚜',0,0);ctx.restore();
-  ctx.font='bold 13px Segoe UI';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=3;
-  ctx.strokeText(p.name,sx,sy-scale*1.25);ctx.fillText(p.name,sx,sy-scale*1.25)});
- if(players.length){let s=scores();document.getElementById('pct').textContent=(s.find(x=>x.p.id===1)?.pct||0).toFixed(1)+'%';
-  document.getElementById('rows').innerHTML=s.map((x,i)=>`<div><span>${i+1}. <i class="dot" style="background:${x.p.color}"></i>${x.p.name}</span><b>${x.pct.toFixed(1)}%</b></div>`).join('')}}
+ ctx.save;ctx.translate(sx,sy);ctx.rotate(p.ang);ctx.font=(scale*1.7)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('🚜',0,0);ctx.restore;
+ ctx.font='bold 13px Segoe UI';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=3;
+ ctx.strokeText(p.name,sx,sy-scale*1.25);ctx.fillText(p.name,sx,sy-scale*1.25)});
+ if(players.length){let s=scores;document.getElementById('pct').textContent=(s.find(x=>x.p.id===1)?.pct||0).toFixed(1)+'%';
+ document.getElementById('rows').innerHTML=s.map((x,i)=>`<div><span>${i+1}. <i class="dot" style="background:${x.p.color}"></i>${x.p.name}</span><b>${x.pct.toFixed(1)}%</b></div>`).join('')}}
 document.getElementById('play').onclick=start;
 // attract mode behind menu
 own.fill(0);for(let i=0;i<8;i++)players.push(spawn(i));requestAnimationFrame(frame);
-</script></body></html>
+</script><footer style="text-align:center;padding:14px">Diamond</footer></body></html>

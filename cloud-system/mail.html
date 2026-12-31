@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloud Mail | بريدك باسمك</title><meta name="description" content="Cloud Mail — inbox, folders, compose and search. Mail with your own name. Basic 1 year free.">
+<title>Cloud Mail</title><meta name="description" content="Cloud Mail — inbox, folders, compose and search. Mail with your own name. Basic 1 year free.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f5f5f5;color:#242424}
@@ -37,30 +37,29 @@
 .compose textarea{height:180px;resize:vertical}.cfoot{padding:12px 16px;display:flex;gap:8px}
 @media(max-width:900px){.layout{grid-template-columns:1fr;height:auto}.folders{display:flex;overflow:auto}.folder{white-space:nowrap}.box{width:auto}.list,.read{min-height:300px}.search{display:none}}
 </style></head><body>
-<header class="top"><div class="logo">☁️ Cloud Mail <span>| بريدك باسمك</span></div>
-<div class="search">🔍 <input id="q" placeholder="Search mail / ابحث في البريد" oninput="render()"></div>
+<header class="top"><div class="logo">☁️ Cloud Mail <span></span></div>
+<div class="search">🔍 <input id="q" placeholder="Search mail" oninput="render"></div>
 <div class="avatar">C</div></header>
-<div class="bar"><button class="btn" onclick="openCompose()">✉️ New mail / رسالة جديدة</button>
+<div class="bar"><button class="btn" onclick="openCompose">✉️ New mail</button>
 <button class="btn ghost" onclick="act('reply')">↩ Reply</button><button class="btn ghost" onclick="act('archive')">🗄 Archive</button>
 <button class="btn ghost" onclick="act('trash')">🗑 Delete</button><button class="btn ghost" onclick="act('star')">⭐ Star</button>
-<a href="./" style="color:#0f6cbd;font-weight:700;text-decoration:none">Cloud System</a>
-<a href="https://wa.me/966535579502?text=Cloud%20Mail%20Basic%201%20year%20free" style="color:#0f6cbd;font-weight:700;text-decoration:none">🎁 Basic 1 Year FREE — Order</a></div>
+<a href="./" style="color:#0f6cbd;font-weight:700;text-decoration:none">Cloud System</a> · <a href="https://wa.me/966535579502?text=Cloud%20Mail%20Basic%201%20year%20free" style="color:#0f6cbd;font-weight:700;text-decoration:none">🎁 Basic 1 Year FREE — Order</a></div>
 <main class="layout">
 <aside class="folders">
-<select class="box" id="mailbox" onchange="render()"><option>info@your-name</option><option>sales@your-name</option><option>support@your-name</option></select>
+<select class="box" id="mailbox" onchange="render"><option>info@your-name</option><option>sales@your-name</option><option>support@your-name</option></select>
 <div id="folders"></div>
-<div class="note">🎁 <b>Basic 1 year free</b><br>ثم 99 SAR/year prepaid<br>Mail + website + panel</div>
+<div class="note">🎁 <b>Basic 1 year free</b> 99 SAR/year prepaid<br>Mail + website + panel</div>
 </aside>
 <section class="list"><div class="listhead" id="listhead">Inbox</div><div id="msgs"></div></section>
 <section class="read" id="reader"></section>
 </main>
-<div class="compose" id="compose"><div class="chead"><span>New message / رسالة جديدة</span><span style="cursor:pointer" onclick="closeCompose()">✕</span></div>
-<input id="to" placeholder="To / إلى"><input id="subject" placeholder="Subject / الموضوع"><textarea id="text" placeholder="Write your message… / اكتب رسالتك…"></textarea>
-<div class="cfoot"><button class="btn" onclick="send()">Send / إرسال</button><button class="btn ghost" onclick="saveDraft()">Save draft</button></div></div>
+<div class="compose" id="compose"><div class="chead"><span>New message</span><span style="cursor:pointer" onclick="closeCompose">✕</span></div>
+<input id="to" placeholder="To"><input id="subject" placeholder="Subject"><textarea id="text" placeholder="Write your message……"></textarea>
+<div class="cfoot"><button class="btn" onclick="send">Send</button><button class="btn ghost" onclick="saveDraft">Save draft</button></div></div>
 <script>
 let folder='Inbox',sel=0;
 let data=JSON.parse(localStorage.getItem('cloudmail')||'null')||[
-{f:'Inbox',from:'Cloud Mail',email:'welcome@cloud-mail',subj:'Welcome to your mailbox 🎉',time:'09:00',unread:1,star:1,body:'Welcome!\n\nYour mailbox is ready: info@your-name\n\nInbox, folders, compose and search — familiar and easy.\n\nمرحباً بك! بريدك جاهز باسمك.\n\nBasic plan: 1 year free, then 99 SAR/year prepaid.'},
+{f:'Inbox',from:'Cloud Mail',email:'welcome@cloud-mail',subj:'Welcome to your mailbox 🎉',time:'09:00',unread:1,star:1,body:'Welcome!\n\nYour mailbox is ready: info@your-name\n\nInbox, folders, compose and search — familiar and easy.\n\n.\n\nBasic plan: 1 year free, then 99 SAR/year prepaid.'},
 {f:'Inbox',from:'Sales Team',email:'sales@your-name',subj:'New customer enquiry',time:'08:30',unread:1,body:'Hello,\n\nA new customer asked about prices.\n\nReply from here, or forward to sales@your-name.'},
 {f:'Inbox',from:'Support',email:'support@your-name',subj:'Your website is online 🌐',time:'Yesterday',unread:0,body:'Your website and mail are online.\n\nSSL, anti-spam SPF / DKIM / DMARC, and backup are active in the server plan.'},
 {f:'Sent',from:'Me',email:'info@your-name',subj:'Quotation sent',time:'Yesterday',unread:0,body:'Thank you. Please find our quotation attached in the real mailbox after activation.'},
@@ -69,20 +68,20 @@ let data=JSON.parse(localStorage.getItem('cloudmail')||'null')||[
 {f:'Trash',from:'Old Mail',email:'old@your-name',subj:'Old message',time:'Sun',unread:0,body:'Deleted message.'}];
 const names=['Inbox','Sent','Drafts','Archive','Spam','Trash'];
 const icons={Inbox:'📥',Sent:'📤',Drafts:'📝',Archive:'🗄',Spam:'🚫',Trash:'🗑'};
-function save(){localStorage.setItem('cloudmail',JSON.stringify(data))}
-function render(){
- document.getElementById('folders').innerHTML=names.map(n=>`<div class="folder ${n==folder?'on':''}" onclick="folder='${n}';sel=0;render()"><span>${icons[n]} ${n}</span><span class="count">${data.filter(m=>m.f==n&&m.unread).length||''}</span></div>`).join('');
- let q=document.getElementById('q').value.toLowerCase();
- let list=data.map((m,i)=>({...m,i})).filter(m=>m.f==folder&&(!q||(m.from+m.subj+m.body).toLowerCase().includes(q)));
- document.getElementById('listhead').textContent=folder+' · '+document.getElementById('mailbox').value;
- document.getElementById('msgs').innerHTML=list.length?list.map(m=>`<div class="msg ${m.unread?'unread':''} ${m.i==sel?'on':''}" onclick="sel=${m.i};data[sel].unread=0;save();render()"><div class="from"><span>${m.star?'⭐ ':''}${m.from}</span><span class="time">${m.time}</span></div><div class="subj">${m.subj}</div><div class="prev">${m.body}</div></div>`).join(''):'<p style="padding:20px;color:#616161">No mail here.</p>';
+function save{localStorage.setItem('cloudmail',JSON.stringify(data))}
+function render{
+ document.getElementById('folders').innerHTML=names.map(n=>`<div class="folder ${n==folder?'on':''}" onclick="folder='${n}';sel=0;render"><span>${icons[n]} ${n}</span><span class="count">${data.filter(m=>m.f==n&&m.unread).length||''}</span></div>`).join('');
+ let q=document.getElementById('q').value.toLowerCase;
+ let list=data.map((m,i)=>({...m,i})).filter(m=>m.f==folder&&(!q||(m.from+m.subj+m.body).toLowerCase.includes(q)));
+ document.getElementById('listhead').textContent=folder+''+document.getElementById('mailbox').value;
+ document.getElementById('msgs').innerHTML=list.length?list.map(m=>`<div class="msg ${m.unread?'unread':''} ${m.i==sel?'on':''}" onclick="sel=${m.i};data[sel].unread=0;save;render"><div class="from"><span>${m.star?'⭐ ':''}${m.from}</span><span class="time">${m.time}</span></div><div class="subj">${m.subj}</div><div class="prev">${m.body}</div></div>`).join(''):'<p style="padding:20px;color:#616161">No mail here.</p>';
  let m=data[sel]&&data[sel].f==folder?data[sel]:list[0]; if(m)sel=m.i;
- document.getElementById('reader').innerHTML=m?`<h1>${m.subj}</h1><div class="meta"><div class="face">${m.from[0]}</div><div><b>${m.from}</b><br><span style="color:#616161">${m.email} · ${m.time}</span></div></div><div class="body">${m.body}</div><div class="actions"><button class="btn" onclick="act('reply')">↩ Reply / رد</button><button class="btn ghost" onclick="act('star')">⭐ Star</button><button class="btn ghost" onclick="act('trash')">🗑 Delete</button></div><div class="note">Demo mailbox on your device. Real mailboxes <b>info@ / sales@ / support@</b> with your virtual domain are activated after payment on the Linux server. No fake mail claimed live.</div>`:'<h1>Select a message</h1>';
+ document.getElementById('reader').innerHTML=m?`<h1>${m.subj}</h1><div class="meta"><div class="face">${m.from[0]}</div><div><b>${m.from}</b><br><span style="color:#616161">${m.email} · ${m.time}</span></div></div><div class="body">${m.body}</div><div class="actions"><button class="btn" onclick="act('reply')">↩ Reply</button><button class="btn ghost" onclick="act('star')">⭐ Star</button><button class="btn ghost" onclick="act('trash')">🗑 Delete</button></div><div class="note">Demo mailbox on your device. Real mailboxes <b>info@ / sales@ / support@</b> with your virtual domain are activated after payment on the Linux server. No fake mail claimed live.</div>`:'<h1>Select a message</h1>';
 }
-function openCompose(){document.getElementById('compose').classList.add('open')}
-function closeCompose(){document.getElementById('compose').classList.remove('open')}
-function send(){let to=document.getElementById('to').value||'customer';data.unshift({f:'Sent',from:'Me → '+to,email:document.getElementById('mailbox').value,subj:document.getElementById('subject').value||'(no subject)',time:'Now',unread:0,body:document.getElementById('text').value});save();closeCompose();folder='Sent';sel=0;render()}
-function saveDraft(){data.unshift({f:'Drafts',from:'Me',email:document.getElementById('mailbox').value,subj:document.getElementById('subject').value||'Draft',time:'Now',unread:0,body:document.getElementById('text').value});save();closeCompose();folder='Drafts';sel=0;render()}
-function act(a){let m=data[sel];if(!m)return;if(a=='reply'){openCompose();document.getElementById('to').value=m.email;document.getElementById('subject').value='Re: '+m.subj}if(a=='archive')m.f='Archive';if(a=='trash')m.f='Trash';if(a=='star')m.star=!m.star;save();render()}
-render();
-</script></body></html>
+function openCompose{document.getElementById('compose').classList.add('open')}
+function closeCompose{document.getElementById('compose').classList.remove('open')}
+function send{let to=document.getElementById('to').value||'customer';data.unshift({f:'Sent',from:'Me → '+to,email:document.getElementById('mailbox').value,subj:document.getElementById('subject').value||'(no subject)',time:'Now',unread:0,body:document.getElementById('text').value});save;closeCompose;folder='Sent';sel=0;render}
+function saveDraft{data.unshift({f:'Drafts',from:'Me',email:document.getElementById('mailbox').value,subj:document.getElementById('subject').value||'Draft',time:'Now',unread:0,body:document.getElementById('text').value});save;closeCompose;folder='Drafts';sel=0;render}
+function act(a){let m=data[sel];if(!m)return;if(a=='reply'){openCompose;document.getElementById('to').value=m.email;document.getElementById('subject').value='Re: '+m.subj}if(a=='archive')m.f='Archive';if(a=='trash')m.f='Trash';if(a=='star')m.star=!m.star;save;render}
+render;
+</script><footer style="text-align:center;padding:14px">Diamond</footer></body></html>

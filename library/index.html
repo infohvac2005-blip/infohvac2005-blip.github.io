@@ -60,7 +60,7 @@ footer{padding:26px 4vw;color:#6e6e73;text-align:center;font-size:14px;backgroun
 </style></head><body>
 <header class="top"><a class="logo" href="#"><b>★</b> Stars <span>Library</span></a>
 <div class="search"><input id="q" placeholder="Search books, authors, categories…" oninput="render()"><button onclick="render()">Search</button></div>
-<nav><a href="stories/">📚 Story Books</a><a href="#high-school">🎓 High School</a><a href="#free-library">78,017 Free Books</a><a href="#popular">Popular</a><a href="#catalog">Catalog</a><a href="#mybooks" onclick="showMy()">♥ My Books</a><a href="#register">Register</a></nav></header>
+<nav><a href="stories/">📚 Story Books</a> · <a href="#high-school">🎓 High School</a> · <a href="#free-library">78,017 Free Books</a> · <a href="#popular">Popular</a> · <a href="#catalog">Catalog</a> · <a href="#mybooks" onclick="showMy()">♥ My Books</a> · <a href="#register">Register</a></nav></header>
 <div class="sub" id="subnav"></div>
 <section class="hero"><h1>Popular Books &amp; New Releases</h1>
 <p>Browse our original books, world classics in the public domain, and free guides — with categories, ratings and full book details. Arabic + English.</p></section>
@@ -192,8 +192,7 @@ function pdRender(){if(!PD)return;const list=pdFiltered();
  <img loading="lazy" src="https://www.gutenberg.org/cache/epub/${b[0]}/pg${b[0]}.cover.medium.jpg" alt="${pdEsc(b[1])}" onerror="this.style.display='none'"></a>
  <div class="b"><h4>${pdEsc(b[1])}</h4><div class="meta">${pdEsc(b[2])}<br>${pdEsc(PD.cats[b[3]])}<br>${LANG[b[4]]||b[4]} · ${b[5].toLocaleString()} downloads</div>
  <div class="price">Free</div>
- <a class="btn" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}.epub3.images" target="_blank" rel="noopener">Download EPUB</a>
- <a class="btn alt" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}" target="_blank" rel="noopener">Read</a>
+ <a class="btn" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}.epub3.images" target="_blank" rel="noopener">Download EPUB</a> · <a class="btn alt" style="padding:9px 14px;font-size:14px" href="https://www.gutenberg.org/ebooks/${b[0]}" target="_blank" rel="noopener">Read</a>
  </div></div>`).join('')}
 </script>
 <section class="reg" id="register"><h2>Register Free</h2><p class="author">Save your name, ratings and My Books on your device.</p>
@@ -201,7 +200,7 @@ function pdRender(){if(!PD)return;const list=pdFiltered();
 <select id="rr"><option>Reader</option><option>Parent</option><option>Student</option><option>Teacher</option><option>Business</option></select>
 <label class="author"><input type="checkbox" id="rc"> I agree</label><br><button class="btn blue" onclick="register()">Register</button></div>
 <p id="regok" style="display:none"></p></section>
-<footer>Stars Library — Diamond — original books, public-domain classics and free guides. No pirated books.<br>
+<footer>Diamond — original books, public-domain classics and free guides. No pirated books.<br>
 <a href="https://infohvac2005-blip.github.io/films/">Stars Films</a> · <a href="https://infohvac2005-blip.github.io/little-stars/platform.html">Little Stars</a> · <a href="https://infohvac2005-blip.github.io/">Home</a></footer>
 <div class="modal" id="modal" onclick="if(event.target==this)closeM()"><div class="sheet" id="sheet"></div></div>
 <script>
@@ -212,7 +211,7 @@ const favs=new Set(JSON.parse(localStorage.getItem('stars_favs')||'[]'));
 const cats=["All",...new Set(BOOKS.map(b=>b.c))];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat${c=='All'?' on':''}" data-cat="${c}" onclick="setCat('${c}')"><span>${c}</span><span class="cnt">${c=='All'?BOOKS.length:BOOKS.filter(b=>b.c==c).length}</span></button>`).join('');
-document.getElementById('subnav').innerHTML=cats.slice(1).map(c=>`<a href="#catalog" onclick="setCat('${c}')">${c}</a>`).join('')+`<a href="#popular">Popular</a><a href="#register">Register Free</a>`;
+document.getElementById('subnav').innerHTML=cats.slice(1).map(c=>`<a href="#catalog" onclick="setCat('${c}')">${c}</a>`).join('')+`<a href="#popular">Popular</a> · <a href="#register">Register Free</a>`;
 document.getElementById('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-chip="${c}" onclick="setCat('${c}')">${c}</button>`).join(' ');
 function starStr(i){const r=ratings[BOOKS[i].t]||0;return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r)}
 function card(b){const i=BOOKS.indexOf(b);const r=ratings[b.t];
