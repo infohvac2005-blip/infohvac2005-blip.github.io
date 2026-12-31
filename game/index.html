@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Diamond Catch — Free Game App</title><meta name="description" content="Diamond Catch: a free game for Android and iPhone. Catch diamonds and stars, avoid rocks, beat your best score. Installable, works offline."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e9f8a"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta property="og:title" content="Diamond Catch — Free Game"><meta property="og:description" content="Catch diamonds, avoid rocks. Free game app for Android and iPhone."><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#fff7e8,#e6fff6 55%,#e8f6ff);color:#173b35;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;gap:8px}h1{margin:0;font-size:24px}.logo{color:#0e9f8a}nav a{margin:0 6px;color:#0b6e5f;font-weight:700;text-decoration:none}main{max-width:760px;margin:0 auto;padding:8px 14px 30px;text-align:center}.hud{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}.pill{background:#fff;border:2px solid #bfe9dd;border-radius:999px;padding:6px 14px;font-weight:800}canvas{width:min(94vw,520px);height:min(62vh,560px);background:linear-gradient(#dff6ff,#fffbe9);border:3px solid #0e9f8a;border-radius:20px;touch-action:none;box-shadow:0 12px 30px rgba(14,159,138,.18)}button{background:#0e9f8a;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:800;margin:6px;cursor:pointer}button.alt{background:#fff;color:#0b6e5f;border:2px solid #0e9f8a}.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.06)}footer{text-align:center;padding:18px;font-size:14px}footer a{color:#0b6e5f}</style></head>
+<body><header><h1>◆ <span class="logo">DIAMOND CATCH</span></h1><nav><a href="../apps/">Apps</a><a href="../library/">Library</a><a href="../invite/">Invite</a><a href="https://ko-fi.com/starslibrary">❤ Donate</a></nav></header>
+<main><p><b>Catch diamonds ◆ and stars ★. Avoid rocks ●.</b><br>Move with finger, mouse, or ← → keys.</p>
+<div class="hud"><span class="pill">Score <span id="score">0</span></span><span class="pill">Best <span id="best">0</span></span><span class="pill">Lives <span id="lives">3</span></span><span class="pill">Level <span id="level">1</span></span></div>
+<canvas id="cv" width="520" height="560" aria-label="Diamond Catch game"></canvas><br>
+<button id="start">▶ Play</button><button class="alt" id="pause">Pause</button><button class="alt" id="sound">Sound: On</button><button class="alt" id="install" hidden>📱 Install App</button><button class="alt" id="share">Share</button>
+<div class="card"><h2>How to play</h2><p>◆ Diamond = 10 points &nbsp; ★ Star = 25 points &nbsp; ❤ Heart = extra life<br>● Rock = lose a life. Every 100 points the level rises and falling speed increases. Game over at 0 lives — beat your best score!</p>
+<h2>Install on Android &amp; iPhone — free</h2><p><b>Android:</b> tap Install App, or Chrome menu ⋮ → Install app.<br><b>iPhone:</b> Safari Share ⬆ → Add to Home Screen.<br>Works offline after first load. No account, no permissions, score saved only on your device.</p>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="../register/">Register</a> · <a href="../earn/">More free apps &amp; books</a></p></div>
+</main><footer>◆ Diamond — Books • Films • Apps • Games<br><a href="https://ko-fi.com/starslibrary">Donate Us</a> · <a href="../sites/">All Sites</a></footer>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let W=520,H=560,playing=false,paused=false,soundOn=true,score=0,lives=3,level=1,items=[],basket=260,last=0,spawn=0,best=+localStorage.getItem('dc-best')||0;
+const $=id=>document.getElementById(id);$('best').textContent=best;
+function beep(f){if(!soundOn)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);o.stop(a.currentTime+.2)}catch(e){}}
+function hud(){$('score').textContent=score;$('lives').textContent=lives;$('level').textContent=level;$('best').textContent=best}
+function reset(){score=0;lives=3;level=1;items=[];basket=260;hud()}
+function drop(){const r=Math.random();items.push({x:30+Math.random()*(W-60),y:-30,s:2+level*.55+Math.random()*1.6,t:r<.62?'d':r<.8?'s':r<.9?'r':'h'})}
+function draw(){x.clearRect(0,0,W,H);x.font='34px serif';x.textAlign='center';
+ for(const i of items){x.fillStyle=i.t=='d'?'#12b5a5':i.t=='s'?'#f2b705':i.t=='h'?'#e5486c':'#6b7280';x.fillText(i.t=='d'?'◆':i.t=='s'?'★':i.t=='h'?'❤':'●',i.x,i.y)}
+ x.fillStyle='#b7791f';x.beginPath();x.moveTo(basket-52,H-58);x.lineTo(basket+52,H-58);x.lineTo(basket+36,H-12);x.lineTo(basket-36,H-12);x.closePath();x.fill();x.fillStyle='#0e9f8a';x.fillRect(basket-56,H-66,112,12);
+ if(!playing){x.fillStyle='#173b35';x.font='bold 34px system-ui';x.fillText(score?'Game Over':'Diamond Catch',W/2,H/2-10);x.font='20px system-ui';x.fillText('Tap Play',W/2,H/2+30)}}
+function step(t){if(!playing||paused)return;const dt=Math.min(32,t-last||16);last=t;spawn-=dt;if(spawn<=0){drop();spawn=Math.max(280,750-level*55)}
+ for(const i of items)i.y+=i.s*dt/16;
+ items=items.filter(i=>{if(i.y>H-70&&Math.abs(i.x-basket)<58){if(i.t=='r'){lives--;beep(160)}else if(i.t=='h'){lives=Math.min(5,lives+1);beep(880)}else{score+=i.t=='s'?25:10;beep(i.t=='s'?990:660)}level=1+Math.floor(score/100);hud();return false}
+  if(i.y>H+30){if(i.t=='d'||i.t=='s'){lives--;hud()}return false}return true});
+ draw();if(lives<=0){playing=false;if(score>best){best=score;localStorage.setItem('dc-best',best)}hud();draw();$('start').textContent='▶ Play Again';return}
+ requestAnimationFrame(step)}
+$('start').onclick=()=>{reset();playing=true;paused=false;last=0;$('start').textContent='↻ Restart';requestAnimationFrame(step)};
+$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';if(!paused){last=0;requestAnimationFrame(step)}};
+$('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='Sound: '+(soundOn?'On':'Off')};
+function move(e){const r=cv.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);basket=Math.max(56,Math.min(W-56,(cx-r.left)*W/r.width));if(!playing)draw()}
+cv.addEventListener('pointermove',move);cv.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')basket=Math.max(56,basket-26);if(e.key=='ArrowRight')basket=Math.min(W-56,basket+26);if(!playing)draw()});
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true}};
+$('share').onclick=async()=>{const d={title:'Diamond Catch',text:'Play Diamond Catch free — catch diamonds, avoid rocks!',url:location.href};if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Link copied')}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');draw();hud();
+</script></body></html>
