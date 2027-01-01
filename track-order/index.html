@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Your Order — Diamond | Step by Step</title>
+<meta name="description" content="Track your Diamond order step by step: enquiry, quotation, advance payment, production and packing, shipping, customs, delivery. Documents at each step, WhatsApp support.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/track-order/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial;background:#fff8ee;color:#234}
+header{position:sticky;top:0;background:#fff3e4;border-bottom:3px solid #f2a65a;padding:12px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;z-index:9}
+.logo{font-size:26px;font-weight:900;color:#0d8470}.logo span{color:#e2603a}
+.btn{background:#15917b;color:#fff!important;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:800;border:0;cursor:pointer;display:inline-block}
+.btn.alt{background:#e2603a}.btn.light{background:#fff;color:#0d8470!important;border:2px solid #15917b}
+main{padding:22px 4vw 50px;max-width:1100px;margin:auto}
+h1{font-size:clamp(32px,6vw,56px);margin:10px 0 6px;color:#0d8470}
+h2{color:#0d8470;font-size:30px;margin:34px 0 12px}
+.card{background:#fff;border:1px solid #f3d3ae;border-radius:20px;padding:20px;margin:14px 0}
+.note{background:#fff3e4;border:2px solid #f2a65a;border-radius:16px;padding:14px 16px}
+input,select,textarea{padding:12px;margin:5px;border:1px solid #ccc;border-radius:10px;font:inherit;max-width:100%}
+label{font-weight:700}
+.progress{height:16px;background:#ffe8d2;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#15917b;width:0;transition:width .4s}
+/* Step-by-step timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:27px;top:14px;bottom:14px;width:4px;background:#f3d3ae;border-radius:4px}
+.step{position:relative;padding:0 0 22px 76px}
+.step .num{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid #f2a65a;color:#e2603a;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:1}
+.step.done .num{background:#15917b;border-color:#15917b;color:#fff}
+.step.now .num{background:#e2603a;border-color:#e2603a;color:#fff;box-shadow:0 0 0 6px #ffe0d2}
+.step .box{background:#fff;border:1px solid #f3d3ae;border-radius:18px;padding:16px 18px}
+.step.now .box{border:2px solid #e2603a}
+.step h3{margin:0 0 4px;font-size:22px;color:#0d8470}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:900;background:#ffe8d2;color:#b34a24}
+.step.done .tag{background:#d9f2e7;color:#0d6e5c}.step.now .tag{background:#e2603a;color:#fff}
+.step p{margin:8px 0}.step ul{margin:6px 0;padding-left:20px}
+.docs{font-size:14px;background:#fff8ee;border-radius:12px;padding:10px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+footer{padding:28px 4vw;background:#fff3e4}
+@media(max-width:640px){.step{padding-left:66px}.step .num{width:50px;height:50px;font-size:20px}.timeline:before{left:23px}}
+</style></head><body>
+<header><div class="logo">DIAMOND <span>TRACK ORDER</span></div><div>
+<a class="btn" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a>
+<a class="btn" href="https://infohvac2005-blip.github.io/diamond/">Diamond</a>
+<button class="btn" onclick="sharePage()">Share</button></div></header>
+
+<main>
+<h1>Track Your Order 📦</h1>
+<p>Every order with us moves <b>step by step</b>. Below you see each step clear: what happens, what you do, and which documents you receive. We show the products and we can provide them — you follow your order from enquiry to delivery.</p>
+
+<div class="note"><b>Honest note:</b> this page is not a live shipping system. It shows the order steps and the order you saved <b>on this device only</b>. For your real, latest order status, send us your Order ID on WhatsApp and we reply with the current step and documents.</div>
+
+<section class="card" id="lookup">
+<h2 style="margin-top:0">Find My Order</h2>
+<label>Order ID<br><input id="oid" placeholder="e.g. DH-2027-001" size="24"></label>
+<label>Email or phone<br><input id="ocontact" placeholder="email or +966…" size="28"></label><br>
+<button class="btn" onclick="lookup()">Track Order</button>
+<button class="btn light" onclick="demo()">See Example</button>
+<a class="btn alt" id="waBtn" href="https://wa.me/966535579502" target="_blank" rel="noopener">WhatsApp Support</a>
+<div id="result"></div>
+</section>
+
+<section>
+<h2>Your Order — Step by Step</h2>
+<div class="progress"><div id="bar"></div></div>
+<p id="barText"><b>7 steps:</b> Enquiry → Quotation → Advance → Production → Shipping → Customs → Delivery</p>
+<ol class="timeline" id="timeline"></ol>
+</section>
+
+<section class="card" id="save">
+<h2 style="margin-top:0">Save My Order on This Device</h2>
+<p>Save your order here so this page shows your current step next time you open it on this phone or computer. Saved on this device only — nothing is sent anywhere.</p>
+<label>Order ID<br><input id="sid" placeholder="DH-2027-001" size="22"></label>
+<label>Email or phone<br><input id="scontact" placeholder="email or phone" size="26"></label>
+<label>Product<br><input id="sproduct" placeholder="e.g. Dried onion 20t" size="26"></label><br>
+<label>Current step<br><select id="sstep"></select></label>
+<label>Date<br><input id="sdate" type="date"></label><br>
+<button class="btn" onclick="saveOrder()">Save Order</button>
+<button class="btn light" onclick="clearOrder()">Remove Saved Order</button>
+<p id="saveMsg"></p>
+</section>
+
+<div class="grid">
+<section class="card"><h2 style="margin-top:0">Documents You Receive</h2>
+<ul>
+<li><b>Quotation / proforma invoice</b> — product, spec, quantity, price, payment terms, validity.</li>
+<li><b>Contract</b> — agreed spec, packing, delivery time, payment steps.</li>
+<li><b>Production photos / video</b> and inspection report if agreed.</li>
+<li><b>Commercial invoice + packing list</b> — weights, cartons, container number.</li>
+<li><b>Bill of lading (B/L)</b> — vessel, container, ports, arrival date.</li>
+<li><b>Certificate of origin / EUR.1</b> and food certificates (health, phytosanitary) where they apply.</li>
+</ul></section>
+
+<section class="card"><h2 style="margin-top:0">Need Help or a New Order?</h2>
+<p>Send us your Order ID and we tell you the current step, the next step, and send your documents.</p>
+<p><a class="btn" href="https://wa.me/966535579502?text=Hello%2C%20please%20tell%20me%20my%20order%20status.%20My%20Order%20ID%20is%3A%20" target="_blank" rel="noopener">WhatsApp +966 53 557 9502</a></p>
+<p><a class="btn alt" href="https://infohvac2005-blip.github.io/egypt-export/#rfq">Send New RFQ</a>
+<a class="btn light" href="https://infohvac2005-blip.github.io/egypt-export/">Egypt Products</a></p>
+<p>Email: <a href="mailto:info@diamond-horizon.com">info@diamond-horizon.com</a></p></section>
+</div>
+</main>
+
+<footer>Diamond Track Order · <a href="https://infohvac2005-blip.github.io/egypt-export/">Egypt Export</a> · <a href="https://infohvac2005-blip.github.io/diamond/">Diamond Hub</a> · WhatsApp <a href="https://wa.me/966535579502">+966 53 557 9502</a> · <a href="https://ko-fi.com/starslibrary">♥ Donate Us</a></footer>
+
+<script>
+var STEPS=[
+{n:"Enquiry Received",what:"You send us the product, grade or size, quantity, and your destination country and port. We check the product and reply to confirm we can provide it.",you:"Send product + quantity + destination port by WhatsApp, email, or the RFQ form.",docs:"Your enquiry reference / Order ID."},
+{n:"Quotation",what:"We send a clear priced offer: product spec, packing, quantity, FOB or CIF price, delivery time, payment terms, and how long the price is valid.",you:"Check the spec and price. Ask any question. Confirm in writing when you accept.",docs:"Quotation / proforma invoice."},
+{n:"Advance Payment",what:"After you accept, we sign the contract and you pay the agreed advance (or open the agreed LC). Production starts only after this step is confirmed.",you:"Pay the advance by the agreed method and send us the payment copy.",docs:"Signed contract, advance receipt."},
+{n:"Production & Packing",what:"Your product is produced and packed to the agreed spec and packing. We send photos or video, and inspection is done if agreed in the contract.",you:"Approve the sample / packing photos if we send them for approval.",docs:"Production photos, inspection report if agreed, packing list draft."},
+{n:"Shipping",what:"The container is loaded and shipped. We send the container number, vessel name, loading port, destination port, and expected arrival date.",you:"Prepare your customs broker and import documents in your country.",docs:"Bill of lading (B/L), commercial invoice, packing list, certificate of origin / EUR.1, food certificates where they apply."},
+{n:"Customs",what:"The shipment arrives at your port and customs clearance starts with your broker using the documents we sent. Duty and taxes in your country are paid by the importer.",you:"Give the documents to your customs broker and follow clearance with them.",docs:"Arrival notice from the shipping line, customs entry by your broker."},
+{n:"Delivery",what:"After customs release, the goods are delivered to your warehouse. Check quantity and condition on arrival and tell us the same day if anything is wrong.",you:"Check the goods, sign delivery, and send us your feedback.",docs:"Delivery note. Final payment step as agreed in the contract."}
+];
+var KEY="diamond-track-order";
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderTimeline(current){
+ document.getElementById("timeline").innerHTML=STEPS.map(function(s,i){
+  var cls=current===null?"":(i<current?"done":(i===current?"now":""));
+  var tag=current===null?("Step "+(i+1)+" of 7"):(i<current?"✓ Done":(i===current?"● You are here — Step "+(i+1)+" of 7":"Next — Step "+(i+1)+" of 7"));
+  return '<li class="step '+cls+'"><div class="num">'+(i<current&&current!==null?"✓":(i+1))+'</div><div class="box"><span class="tag">'+tag+'</span><h3>'+s.n+'</h3><p><b>What happens:</b> '+s.what+'</p><p><b>What you do:</b> '+s.you+'</p><p class="docs"><b>Documents:</b> '+s.docs+'</p></div></li>';
+ }).join("");
+ var pct=current===null?0:Math.round((current+1)/7*100);
+ document.getElementById("bar").style.width=pct+"%";
+ if(current!==null)document.getElementById("barText").innerHTML="<b>Progress: step "+(current+1)+" of 7 — "+STEPS[current].n+"</b> ("+pct+"%)";
+}
+function showOrder(o,label){
+ renderTimeline(o.step);
+ document.getElementById("result").innerHTML='<div class="note" style="margin-top:14px"><b>'+esc(label)+'</b><br>Order ID: <b>'+esc(o.id)+'</b>'+(o.product?"<br>Product: "+esc(o.product):"")+(o.date?"<br>Date saved: "+esc(o.date):"")+'<br>Current step: <b>'+(o.step+1)+' of 7 — '+STEPS[o.step].n+'</b><br>Next: '+(o.step<6?STEPS[o.step+1].n:"— order complete")+'<br><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/966535579502?text='+encodeURIComponent("Hello, please tell me the latest status of my order "+o.id)+'"">Ask Latest Status on WhatsApp</a></div>';
+ document.getElementById("timeline").scrollIntoView({behavior:"smooth"});
+}
+function lookup(){
+ var id=document.getElementById("oid").value.trim(),c=document.getElementById("ocontact").value.trim().toLowerCase();
+ if(!id||!c){document.getElementById("result").innerHTML='<p class="note" style="margin-top:14px">Please write your Order ID and your email or phone.</p>';return;}
+ var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+ if(saved&&saved.id.toLowerCase()===id.toLowerCase()&&saved.contact.toLowerCase()===c){showOrder(saved,"Your saved order on this device");}
+ else{document.getElementById("result").innerHTML='<p class="note" style="margin-top:14px">No saved order with this ID and contact <b>on this device</b>. This page does not connect to a live system. Send your Order ID <b>'+esc(id)+'</b> on WhatsApp and we reply with your current step and documents.<br><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/966535579502?text='+encodeURIComponent("Hello, please tell me the status of my order "+id)+'"">Ask on WhatsApp</a></p>';renderTimeline(null);}
+}
+function demo(){showOrder({id:"DEMO-001",product:"Example product — this is only an example, not a real order",step:3,date:""},"Example only — how tracking looks");}
+function saveOrder(){
+ var o={id:document.getElementById("sid").value.trim(),contact:document.getElementById("scontact").value.trim(),product:document.getElementById("sproduct").value.trim(),step:+document.getElementById("sstep").value,date:document.getElementById("sdate").value};
+ if(!o.id||!o.contact){document.getElementById("saveMsg").textContent="Please write Order ID and email or phone.";return;}
+ localStorage.setItem(KEY,JSON.stringify(o));
+ document.getElementById("saveMsg").textContent="Saved on this device ✓";
+ showOrder(o,"Your saved order on this device");
+}
+function clearOrder(){localStorage.removeItem(KEY);document.getElementById("saveMsg").textContent="Saved order removed from this device.";document.getElementById("result").innerHTML="";renderTimeline(null);document.getElementById("barText").innerHTML="<b>7 steps:</b> Enquiry → Quotation → Advance → Production → Shipping → Customs → Delivery";}
+function sharePage(){if(navigator.share)navigator.share({title:document.title,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert("Link copied");}}
+document.getElementById("sstep").innerHTML=STEPS.map(function(s,i){return '<option value="'+i+'">Step '+(i+1)+" — "+s.n+"</option>"}).join("");
+renderTimeline(null);
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){document.getElementById("oid").value=s.id;document.getElementById("ocontact").value=s.contact;}}catch(e){}
+</script></body></html>
