@@ -13,7 +13,6 @@
 - [كاميرات المراقبة والتحكم في الدخول: دليل عملي | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/cctv-access-control-guide.html): اختر الكاميرات حسب المكان والإضاءة والتخزين، واربطها بالتحكم في الدخول والإنتركم والإنذار.
 - [كيف تختار مقاس المكيف المناسب للغرفة في السعودية؟ | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/choose-ac-size-saudi.html): المقاس يعتمد على المساحة والعزل واتجاه الشمس وعدد الأشخاص والأجهزة، وليس المساحة وحدها.
 - [إضاءة DALI الذكية: ما هي ومتى تستحق التركيب؟ | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/dali-smart-lighting.html): DALI يسمح بالتحكم في كل وحدة إضاءة ومجموعة ومشهد، ويحتاج تصميم وبرمجة واختبار صحيح.
-- [طلبات المصانع والتوريد: من الفكرة إلى الشحن | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/factory-orders-sourcing.html): أرسل المنتج والمواصفة والكمية والمدينة، ثم يتم البحث عن مصانع وطلب عروض ومقارنة قبل أي التزام.
 - [غرفة مضخات الحريق: قائمة فحص للتشغيل والصيانة | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/fire-pump-room-checklist.html): فحص غرفة مضخات الحريق: المضخة الرئيسية والجوكي والديزل، الضغوط، الصمامات، الخزان، والاختبار الأسبوعي والسنوي.
 - [أنظمة مكافحة الحريق: مضخات ورشاشات وإنذار وFM200 | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/firefighting-system-guide.html): النظام المتكامل يجمع مصدر مياه ومضخات ورشاشات وهيدرنت وإنذار وطفايات واختبار وصيانة دورية.
 - [حساب حمل التكييف HVAC: الأساسيات قبل اختيار المكيف | هورايزون Horizon](https://infohvac2005-blip.github.io/blog/hvac-load-calculation-basics.html): كيف يُحسب حمل التبريد للغرفة أو الفيلا: المساحة والعزل والزجاج والاتجاه والأشخاص والأجهزة، ولماذا التخمين يكلفك كهرباء وراحة.
@@ -93,8 +92,6 @@
 - [الرجل الذي سقى الكلب: رحمة تفتح باب الجنة | قصص إسلامية 23 | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/islamic-story-23-rajul-saqa-al-kalb.html): رجل رأى كلبا يلهث من العطش فسقاه، فشكر الله له وغفر له، فالرحمة بالخلق باب لرحمة الخالق. قصة إسلامية مصورة بالعربية مع العبرة والدعاء. سقى ا
 - [أصحاب الأخدود: الثبات على الإيمان | قصص إسلامية 24 | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/islamic-story-24-ashab-al-ukhdud.html): مؤمنون ثبتوا على إيمانهم أمام ملك ظالم، فخلد الله ذكرهم في سورة البروج عبرة للصابرين. قصة إسلامية مصورة بالعربية مع العبرة والدعاء. أصحاب ال
 - [قصة إسلامية عن الأمانة: كيس التمر والميزان | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/islamic-story-honesty.html): قصة أصلية للترفيه والعبرة عن بائع اختار الصدق في الميزان، فبارك الله له في رزقه وثقة الناس.
-- [تعلّم الذكاء الاصطناعي من الصفر | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/learn-ai-from-zero.html): خطة عملية لتعلم أدوات الذكاء الاصطناعي من الصفر في 30 يوما
-- [تعلم الإنجليزية للعمل: أهم الجمل للمقابلة والموقع | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/learn-english-for-work.html): جمل إنجليزية عملية للمهندسين والفنيين في العمل والمقابلات
 - [كيف تنظم يومك وتصبح أقوى؟ عادات الرجل الناجح | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/organize-your-day-strong.html): صلاة، عمل، رياضة، عائلة: يوم منظم متوازن خطوة بخطوة
 - [كيف تبدأ قناة محتوى من الصفر وتصل للناس؟ | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/start-from-zero-content-channel.html): محتوى صادق مفيد يبني جمهورا ببطء وثبات
 - [كيف تبدأ عادة صحية من الصفر وتثبت عليها؟ | هورايزون الحياة](https://infohvac2005-blip.github.io/life/articles/start-from-zero-healthy-habit.html): تغيير صغير واحد يغير حياتك
@@ -151,7 +148,6 @@
 - [كاميرا أطفال رقمية | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/kids-camera.html): كاميرا بسيطة بغطاء مقاوم للصدمات لالتقاط صور الطبيعة والعائلة بإذنهم.
 - [درون صغير للأطفال | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/kids-drone.html): طائرة صغيرة للتصوير أو الطيران الترفيهي في أماكن مسموحة، لعمر أكبر وإشراف كامل.
 - [لوح رسم LCD للأطفال | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/lcd-tablet.html): لوح خفيف للرسم والكتابة والمسح بزر واحد، بدون ورق وحبر.
-- [تابلت تعليمي ناطق للأطفال | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/learning-tablet.html): لوح تعليمي بأزرار أو شاشة بسيطة للحروف والأرقام والأصوات والقصص.
 - [سيارة تحكم عن بعد ذكية | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/rc-car.html): سيارة ريموت أو تحكم بالإيماءات للقيادة والمناورة وتعلم الاتجاهات.
 - [روبوت لعب ذكي للأطفال | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/robot-toy.html): روبوت يتحرك ويتكلم ويستجيب للأوامر أو اللمس حسب الموديل، ويعلّم الطفل السبب والنتيجة والبرمجة البسيطة.
 - [ساعة أطفال ذكية | نجوم صغيرة Little Stars](https://infohvac2005-blip.github.io/little-stars/smart-toys/smart-watch.html): ساعة للاتصال المحدود وتحديد الموقع والتنبيهات حسب الموديل والشريحة، مع تحكم الأهل.
@@ -164,8 +160,6 @@
 
 ## Contact rules / قواعد التواصل
 - Horizon engineering services: WhatsApp https://wa.me/966535579502 (Saudi Arabia, all regions).
-- Little Stars / Ceazer resell products: order from the direct source link on the card only. No WhatsApp for resell. Payment and delivery are from the source store.
-- Prices/stock: check at source; do not quote screenshot prices as current.
 - Languages: Arabic primary, English summaries. المحتوى بالعربية أولاً مع ملخص إنجليزي.
 
 ## تركيبات MEP | MEP Installation
@@ -187,7 +181,6 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - [تركيب BMS وكنترول | BMS & Controls Installation](https://infohvac2005-blip.github.io/mep-installation/bms-controls.html): تركيب حساسات وكنترولر وDDC وربط معدات MEP بمنصة إدارة مبنى.
 - [تركيب غازات طبية | Medical Gas Installation](https://infohvac2005-blip.github.io/mep-installation/medical-gas.html): تركيب شبكة غازات طبية: أكسجين، هواء طبي، شفط، منافذ وإنذار.
 - [عزل وكلادنج مواسير ودكت | Insulation & Cladding](https://infohvac2005-blip.github.io/mep-installation/insulation-cladding.html): عزل حراري للدكت والمواسير مع كلادنج ألمنيوم وحماية من التكثيف.
-- [اختبار وتشغيل و TAB | Testing, Commissioning & TAB](https://infohvac2005-blip.github.io/mep-installation/testing-commissioning-tab.html): اختبار وتوازن هواء وماء وتشغيل تجريبي وتسليم تقارير قياس.
 
 ## بطاقات الحب | Love Cards
 - [بطاقات الحب](https://infohvac2005-blip.github.io/cards/): 45 animated greeting/birthday/love/wedding/baby/success/Friday/Ramadan/Eid cards, personalize, PNG/GIF download, social share and mail, original tap-to-play music in 8 moods with volume/loop.
@@ -324,13 +317,10 @@ MEP installation only: HVAC, duct, piping, plumbing, firefighting, electrical, B
 - [All Sites index](https://infohvac2005-blip.github.io/sites/): Every site linked in one organised index.
 - [Stars Library — Diamond](https://infohvac2005-blip.github.io/library/): English books, story books, colouring books and planners.
 - [New Books](https://infohvac2005-blip.github.io/library/new-books-2026-12-30/): Home Organisation Planner, Islamic Geometric Colouring Book, The Lantern Keeper's Apprentice.
-- [New Books 31 Dec 2026](https://infohvac2005-blip.github.io/library/new-books-2026-12-31/): Daily Gratitude Journal, Learn English: Everyday Phrases, The Clockmaker's Daughter — Stars Library — Diamond.
 - [Arts for Everyone](https://infohvac2005-blip.github.io/library/arts-book/): Beginner art book in English, buy on Ko-fi.
 - [Story Books](https://infohvac2005-blip.github.io/library/stories/): Six original English story books to read.
 - [Stars Films — Diamond](https://infohvac2005-blip.github.io/films/): Original short films and book series.
 - [Videos](https://infohvac2005-blip.github.io/videos/): Video catalogue.
-- [Digital Store](https://infohvac2005-blip.github.io/digital-store/): Digital books and learning products.
-- [Products](https://infohvac2005-blip.github.io/resell/): Product catalogue with direct source links.
 - [Ko-fi Shop](https://ko-fi.com/starslibrary): Buy English books by digital download.
 - [YouTube](https://www.youtube.com/@HorizonContractingSA): Films, stories and engineering videos.
 
