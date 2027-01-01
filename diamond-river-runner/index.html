@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond River Runner — Free Game | Diamond</title>
+<meta name="description" content="Diamond River Runner: free original web game. Steer the boat, collect coins and diamonds, avoid rocks, clear levels and beat the leaderboard on your device.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/diamond-river-runner/">
+<meta property="og:title" content="Diamond River Runner — Free Game">
+<meta property="og:description" content="Steer, collect coins and diamonds, avoid rocks, clear levels. Play free in your browser.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f3f9fd;color:#123a5c}
+header{background:#fff;border-bottom:3px solid #0078d4;padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;color:#0078d4}.btn{display:inline-block;background:#0078d4;color:#fff!important;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:16px}
+.btn.light{background:#e5f1fb;color:#0078d4!important}.btn.gold{background:#f2a900}
+main{max-width:980px;margin:auto;padding:18px 4vw 40px}
+.hero{background:linear-gradient(120deg,#dff2ff,#fff 55%,#fff3d6);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,120,212,.15)}
+h1{margin:0;font-size:clamp(34px,6vw,58px);color:#0078d4}.sub{font-size:19px;line-height:1.5}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.chip{background:#fff;border:2px solid #bfe0f7;border-radius:14px;padding:8px 14px;font-weight:800}
+canvas{width:100%;height:auto;display:block;background:linear-gradient(180deg,#bfe8ff,#7ec8f2 60%,#4aa3df);border-radius:20px;border:3px solid #0078d4;touch-action:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.controls button{flex:1;min-width:110px;padding:16px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(0,60,110,.08)}
+ol{line-height:1.7}input{padding:10px;border:2px solid #bfe0f7;border-radius:10px;font-size:16px;width:60%}
+footer{text-align:center;padding:24px;color:#4a6b84}
+</style></head><body>
+<header><div class="logo">◆ DIAMOND</div><nav>
+<a class="btn light" href="../diamond/">Diamond</a> <a class="btn light" href="../game/">Goldmaner</a>
+<a class="btn gold" href="https://ko-fi.com/starslibrary">♥ Donate Us</a>
+<button class="btn" onclick="shareGame()">Share</button></nav></header>
+<main>
+<section class="hero"><h1>🚤 Diamond River Runner</h1>
+<p class="sub">Steer the boat on the river. Collect <b>coins 🪙</b> and <b>diamonds ◆</b>, avoid the <b>rocks 🪨</b>. Reach the coin target to clear the level — each level is faster. Free, no download.</p>
+<div class="hud"><span class="chip">Level <span id="level">1</span></span><span class="chip">Score <span id="score">0</span></span>
+<span class="chip">🪙 <span id="coins">0</span>/<span id="target">15</span></span><span class="chip">◆ <span id="gems">0</span></span>
+<span class="chip">❤️ <span id="lives">3</span></span><span class="chip">Best <span id="best">0</span></span></div>
+<canvas id="game" width="900" height="520" aria-label="Diamond River Runner game"></canvas>
+<div class="controls">
+<button class="btn" id="startBtn">▶ Start</button>
+<button class="btn light" id="leftBtn">◀ Left</button>
+<button class="btn light" id="rightBtn">Right ▶</button>
+<button class="btn light" id="pauseBtn">⏸ Pause</button></div>
+<p>Keys: ← → or A / D to steer, Space to start/pause. On phone: tap Left / Right or drag on the river.</p>
+</section>
+<div class="grid">
+<section class="card"><h2>🏆 Leaderboard (this device)</h2>
+<p><input id="playerName" placeholder="Your name" maxlength="20"> <button class="btn" onclick="saveScore()">Save score</button></p>
+<ol id="board"></ol><p>Scores are saved only on this device.</p></section>
+<section class="card"><h2>How to play</h2><ol>
+<li>Press Start. The boat moves up the river.</li><li>Steer left and right to collect coins (+10) and diamonds (+50).</li>
+<li>Avoid rocks — each rock costs one life.</li><li>Collect the coin target to reach the next level. Speed rises every level.</li>
+<li>Save your score and share the game with friends.</li></ol>
+<p><a class="btn" href="../track-order/">Track Order</a> <a class="btn light" href="../china-bulk/">China Bulk</a> <a class="btn light" href="../egypt-export/">Egypt Export</a></p></section>
+</div></main>
+<footer>◆ Diamond — Games • Books • Films • Apps<br><a href="https://ko-fi.com/starslibrary">Donate Us</a></footer>
+<script>
+const c=document.getElementById('game'),x=c.getContext('2d');
+let boat={x:450,y:430,w:64,h:84},items=[],keys={},playing=false,paused=false,frame=0;
+let level=1,score=0,coins=0,gems=0,lives=3,target=15,speed=3,spawn=0;
+const $=id=>document.getElementById(id);
+$('best').textContent=localStorage.getItem('drr_best')||0;
+function hud(){$('level').textContent=level;$('score').textContent=score;$('coins').textContent=coins;$('target').textContent=target;$('gems').textContent=gems;$('lives').textContent=lives;}
+function reset(){level=1;score=0;coins=0;gems=0;lives=3;target=15;speed=3;items=[];boat.x=450;hud();}
+function start(){if(!playing){reset();playing=true;paused=false;$('startBtn').textContent='↻ Restart';loop();}else{reset();paused=false;}}
+function addItem(){const r=Math.random();const type=r<.62?'coin':(r<.82?'gem':'rock');
+items.push({type,x:60+Math.random()*780,y:-40,r:type==='rock'?30:20});}
+function drawBoat(){x.save();x.translate(boat.x,boat.y);
+x.fillStyle='#fff';x.beginPath();x.moveTo(0,-46);x.lineTo(32,34);x.lineTo(18,46);x.lineTo(-18,46);x.lineTo(-32,34);x.closePath();x.fill();
+x.strokeStyle='#0078d4';x.lineWidth=5;x.stroke();x.fillStyle='#0078d4';x.fillRect(-16,-18,32,30);
+x.fillStyle='#f2a900';x.font='bold 26px Arial';x.textAlign='center';x.fillText('◆',0,8);x.restore();}
+function draw(){x.clearRect(0,0,900,520);
+x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<8;i++){let y=((frame*2+i*80)%560)-40;x.fillRect(120+(i%3)*300,y,90,8);}
+x.fillStyle='#8fd18b';x.fillRect(0,0,36,520);x.fillRect(864,0,36,520);
+items.forEach(it=>{if(it.type==='coin'){x.fillStyle='#f2a900';x.beginPath();x.arc(it.x,it.y,18,0,7);x.fill();x.fillStyle='#fff';x.font='bold 18px Arial';x.textAlign='center';x.fillText('¢',it.x,it.y+6);}
+else if(it.type==='gem'){x.fillStyle='#19b6d6';x.beginPath();x.moveTo(it.x,it.y-22);x.lineTo(it.x+18,it.y);x.lineTo(it.x,it.y+24);x.lineTo(it.x-18,it.y);x.closePath();x.fill();}
+else{x.fillStyle='#6b7a86';x.beginPath();x.arc(it.x,it.y,30,0,7);x.fill();x.fillStyle='#8fa0ad';x.beginPath();x.arc(it.x-8,it.y-8,16,0,7);x.fill();}});
+drawBoat();
+if(!playing){x.fillStyle='rgba(255,255,255,.88)';x.fillRect(230,190,440,130);x.fillStyle='#0078d4';x.font='bold 38px Arial';x.textAlign='center';x.fillText('Press ▶ Start',450,250);x.font='20px Arial';x.fillText('Collect coins ◆ Avoid rocks',450,290);}
+if(paused&&playing){x.fillStyle='#0078d4';x.font='bold 42px Arial';x.textAlign='center';x.fillText('Paused',450,260);}}
+function loop(){if(!playing)return;if(!paused){frame++;
+if(keys.left)boat.x-=7;if(keys.right)boat.x+=7;boat.x=Math.max(70,Math.min(830,boat.x));
+if(++spawn>Math.max(22,48-level*3)){spawn=0;addItem();}
+items=items.filter(it=>{it.y+=speed+2;
+const hit=Math.abs(it.x-boat.x)<46&&Math.abs(it.y-boat.y)<58;
+if(hit){if(it.type==='coin'){coins++;score+=10;}else if(it.type==='gem'){gems++;score+=50;}else{lives--;score=Math.max(0,score-30);}hud();return false;}
+return it.y<570;});
+if(coins>=target){level++;coins=0;target=15+level*5;speed+=.7;lives=Math.min(5,lives+1);score+=100;hud();}
+if(lives<=0){playing=false;$('startBtn').textContent='▶ Play again';
+if(score>(+$('best').textContent)){localStorage.setItem('drr_best',score);$('best').textContent=score;}
+setTimeout(()=>alert('Game over! Score '+score+' — Level '+level+'. Save your score below.'),50);}}
+draw();requestAnimationFrame(loop);}
+draw();hud();
+$('startBtn').onclick=start;
+$('pauseBtn').onclick=()=>{paused=!paused;};
+function hold(id,key){const b=$(id);const on=e=>{e.preventDefault();keys[key]=true;};const off=()=>keys[key]=false;
+b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);}
+hold('leftBtn','left');hold('rightBtn','right');
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;
+if(e.key===' '){e.preventDefault();playing?paused=!paused:start();}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false;});
+c.addEventListener('pointermove',e=>{if(e.buttons){const r=c.getBoundingClientRect();boat.x=(e.clientX-r.left)/r.width*900;}});
+function board(){return JSON.parse(localStorage.getItem('drr_board')||'[]');}
+function renderBoard(){$('board').innerHTML=board().map(s=>'<li><b>'+s.name.replace(/</g,'&lt;')+'</b> — '+s.score+' pts, level '+s.level+', ◆'+s.gems+'</li>').join('')||'<li>No scores yet — be first!</li>';}
+function saveScore(){const name=($('playerName').value||'Player').trim()||'Player';const b=board();
+b.push({name,score,level,gems});b.sort((a,b2)=>b2.score-a.score);localStorage.setItem('drr_board',JSON.stringify(b.slice(0,10)));renderBoard();}
+renderBoard();
+function shareGame(){const d={title:'Diamond River Runner',text:'Play Diamond River Runner free — collect coins and diamonds, avoid rocks!',url:location.href};
+if(navigator.share)navigator.share(d);else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied: '+location.href);}}
+</script></body></html>
