@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Block Puzzle — Free Game | Diamond</title>
+<meta name="description" content="Diamond Block Puzzle: free original block puzzle game. Place shapes, clear lines, earn coins, level up and beat the leaderboard on your device.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/diamond-block-puzzle/">
+<meta property="og:title" content="Diamond Block Puzzle — Free Game"><meta property="og:description" content="Place shapes, clear lines, earn coins. Play free in your browser.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f3f9fd;color:#123a5c}
+header{background:#fff;border-bottom:3px solid #0078d4;padding:12px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;color:#0078d4}.btn{display:inline-block;background:#0078d4;color:#fff!important;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:16px}
+.btn.light{background:#e5f1fb;color:#0078d4!important}.btn.gold{background:#f2a900}
+main{max-width:900px;margin:auto;padding:18px 4vw 40px}.hero{background:linear-gradient(120deg,#dff2ff,#fff 55%,#fff3d6);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,120,212,.15)}
+h1{margin:0;font-size:clamp(34px,6vw,56px);color:#0078d4}.hud{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{background:#fff;border:2px solid #bfe0f7;border-radius:14px;padding:8px 14px;font-weight:800}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:520px;margin:auto}
+.cell{aspect-ratio:1;background:#e5f1fb;border-radius:8px;cursor:pointer}.cell.full{background:#0078d4}.cell.gold{background:#f2a900}.cell.teal{background:#15917b}.cell.coral{background:#f2764f}
+#tray{display:flex;gap:14px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.shape{background:#fff;border:3px solid #bfe0f7;border-radius:14px;padding:10px;cursor:pointer}.shape.sel{border-color:#f2a900;background:#fff8e6}.shape.used{opacity:.25;pointer-events:none}
+.mini{display:grid;gap:3px}.mini i{width:22px;height:22px;border-radius:5px;background:transparent}.mini i.on{background:#0078d4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}.card{background:#fff;border-radius:18px;padding:18px}
+input{padding:10px;border:2px solid #bfe0f7;border-radius:10px;font-size:16px;width:58%}footer{text-align:center;padding:24px}</style></head><body>
+<header><div class="logo">◆ DIAMOND</div><nav><a class="btn light" href="../diamond-river-runner/">River Runner</a>
+<a class="btn gold" href="https://ko-fi.com/starslibrary">♥ Donate Us</a><button class="btn" onclick="shareGame()">Share</button></nav></header>
+<main><section class="hero"><h1>🧩 Diamond Block Puzzle</h1>
+<p>Tap a shape, then tap the board to place it. Fill a full row or column to clear it and earn coins. Free, no download.</p>
+<div class="hud"><span class="chip">Level <span id="level">1</span></span><span class="chip">Score <span id="score">0</span></span>
+<span class="chip">🪙 <span id="coins">0</span></span><span class="chip">Lines <span id="lines">0</span></span><span class="chip">Best <span id="best">0</span></span></div>
+<div id="board"></div><div id="tray"></div>
+<p style="text-align:center"><button class="btn" onclick="reset()">↻ New game</button></p></section>
+<div class="grid"><section class="card"><h2>🏆 Leaderboard (this device)</h2>
+<p><input id="playerName" placeholder="Your name" maxlength="20"> <button class="btn" onclick="saveScore()">Save score</button></p>
+<ol id="boardList"></ol><p>Scores saved only on this device.</p></section>
+<section class="card"><h2>How to play</h2><ol><li>Choose one of 3 shapes.</li><li>Tap a board square — the shape's top-left goes there.</li>
+<li>Clear rows/columns: +80 points and coins per line.</li><li>Every 500 points = next level.</li><li>Game ends when no shape fits.</li></ol>
+<p><a class="btn" href="../diamond/">Diamond</a> <a class="btn light" href="../game/">Goldmaner</a></p></section></div></main>
+<footer>◆ Diamond — Games • Books • Films • Apps<br><a href="https://ko-fi.com/starslibrary">Donate Us</a></footer>
+<script>
+const SHAPES=[[[1]],[[1,1]],[[1],[1]],[[1,1,1]],[[1],[1],[1]],[[1,1],[1,1]],[[1,1,1],[0,1,0]],[[1,0],[1,0],[1,1]],[[0,1],[0,1],[1,1]],[[1,1,1,1]],[[1],[1],[1],[1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]],[[1,1],[1,0]],[[1,1],[0,1]]];
+const COLORS=['full','gold','teal','coral'];let grid,shapes,sel=0,score,coins,lines;
+const $=id=>document.getElementById(id);$('best').textContent=localStorage.getItem('dbp_best')||0;
+function newShapes(){shapes=[0,1,2].map(()=>({s:SHAPES[Math.floor(Math.random()*SHAPES.length)],c:COLORS[Math.floor(Math.random()*4)],used:false}));sel=0;}
+function reset(){grid=Array.from({length:8},()=>Array(8).fill(''));score=0;coins=0;lines=0;newShapes();render();}
+function fits(s,r,c){return s.every((row,i)=>row.every((v,j)=>!v||(r+i<8&&c+j<8&&!grid[r+i][c+j])));}
+function anyFit(){return shapes.some(sh=>!sh.used&&grid.some((row,r)=>row.some((_,c)=>fits(sh.s,r,c))));}
+function render(){$('score').textContent=score;$('coins').textContent=coins;$('lines').textContent=lines;$('level').textContent=1+Math.floor(score/500);
+$('board').innerHTML=grid.map((row,r)=>row.map((v,c)=>'<div class="cell '+v+'" onclick="place('+r+','+c+')"></div>').join('')).join('');
+$('tray').innerHTML=shapes.map((sh,i)=>'<div class="shape '+(i===sel?'sel':'')+(sh.used?' used':'')+'" onclick="sel='+i+';render()"><div class="mini" style="grid-template-columns:repeat('+sh.s[0].length+',22px)">'+sh.s.flat().map(v=>'<i class="'+(v?'on':'')+'"></i>').join('')+'</div></div>').join('');}
+function place(r,c){const sh=shapes[sel];if(!sh||sh.used)return;if(!fits(sh.s,r,c)){alert('Shape does not fit there. Try another square.');return;}
+let placed=0;sh.s.forEach((row,i)=>row.forEach((v,j)=>{if(v){grid[r+i][c+j]=sh.c;placed++;}}));sh.used=true;score+=placed*10;
+let cleared=0;const fullRows=[],fullCols=[];
+grid.forEach((row,i)=>{if(row.every(v=>v))fullRows.push(i);});
+for(let j=0;j<8;j++)if(grid.every(row=>row[j]))fullCols.push(j);
+fullRows.forEach(i=>grid[i]=Array(8).fill(''));fullCols.forEach(j=>grid.forEach(row=>row[j]=''));
+cleared=fullRows.length+fullCols.length;if(cleared){lines+=cleared;coins+=cleared*10;score+=cleared*80;}
+if(shapes.every(s=>s.used))newShapes();else sel=shapes.findIndex(s=>!s.used);
+if(score>(+$('best').textContent)){localStorage.setItem('dbp_best',score);$('best').textContent=score;}
+render();if(!anyFit())setTimeout(()=>alert('Game over! Score '+score+', coins '+coins+'. Save your score below.'),60);}
+function board(){return JSON.parse(localStorage.getItem('dbp_board')||'[]');}
+function renderBoard(){$('boardList').innerHTML=board().map(s=>'<li><b>'+s.name.replace(/</g,'&lt;')+'</b> — '+s.score+' pts, 🪙'+s.coins+'</li>').join('')||'<li>No scores yet — be first!</li>';}
+function saveScore(){const name=($('playerName').value||'Player').trim()||'Player';const b=board();b.push({name,score,coins});
+b.sort((a,b2)=>b2.score-a.score);localStorage.setItem('dbp_board',JSON.stringify(b.slice(0,10)));renderBoard();}
+function shareGame(){const d={title:'Diamond Block Puzzle',text:'Play Diamond Block Puzzle free — place shapes, clear lines, earn coins!',url:location.href};
+if(navigator.share)navigator.share(d);else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied: '+location.href);}}
+reset();renderBoard();
+</script></body></html>
