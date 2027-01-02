@@ -65,4 +65,5 @@ Sitemap: https://infohvac2005-blip.github.io/little-stars/sitemap.xml
 Sitemap: https://infohvac2005-blip.github.io/mep-installation/sitemap.xml
 Sitemap: https://infohvac2005-blip.github.io/cards/sitemap.xml
 Sitemap: https://infohvac2005-blip.github.io/sitemap-sites.xml
+Sitemap: https://infohvac2005-blip.github.io/sitemap-transport.xml
 # AI guide: https://infohvac2005-blip.github.io/llms.txt
