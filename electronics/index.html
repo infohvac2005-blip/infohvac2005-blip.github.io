@@ -59,4 +59,4 @@ function led(){let r=(+lv.value-+lf.value)/(+li.value/1000);lres.textContent='Re
 function divv(){dres.textContent='Output = '+(+dv.value*+d2.value/(+d1.value + +d2.value)).toFixed(2)+' V'}
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});install.onclick=()=>deferred?deferred.prompt():alert('Use browser menu: Add to Home screen');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>
