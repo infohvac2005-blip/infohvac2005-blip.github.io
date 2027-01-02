@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart IQ Test — Free Brain Test | Diamond</title>
+<meta name="description" content="Smart IQ Test: 20 fun logic, number and pattern questions with timer and score. See your brain level and share your result. Free, no download.">
+<link rel="canonical" href="https://infohvac2005-blip.github.io/smart-iq-test/">
+<meta property="og:title" content="Smart IQ Test — Free Brain Test"><meta property="og:description" content="20 questions. How smart is your brain? Test free and share your score!">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5485991429453001" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f3f9fd;color:#123a5c}
+header{background:#fff;border-bottom:3px solid #0078d4;padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;color:#0078d4}.btn{display:inline-block;background:#0078d4;color:#fff!important;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-size:16px}
+.btn.light{background:#e5f1fb;color:#0078d4!important}.btn.gold{background:#f2a900}
+main{max-width:820px;margin:auto;padding:18px 4vw 40px}.hero{background:linear-gradient(120deg,#dff2ff,#fff 55%,#fff3d6);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(0,120,212,.15)}
+h1{margin:0;font-size:clamp(32px,6vw,54px);color:#0078d4}.sub{font-size:18px;line-height:1.5}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.chip{background:#fff;border:2px solid #bfe0f7;border-radius:14px;padding:8px 14px;font-weight:800}
+#bar{height:14px;background:#e5f1fb;border-radius:99px;overflow:hidden}#fill{height:100%;width:0;background:#0078d4;transition:width .3s}
+#q{font-size:clamp(20px,4vw,27px);font-weight:900;margin:20px 0;line-height:1.4}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:3px solid #bfe0f7;border-radius:16px;padding:16px;font-size:19px;font-weight:800;cursor:pointer;text-align:left;color:#123a5c}
+.opt:hover{border-color:#0078d4}.opt.right{background:#dcfce7;border-color:#22c55e}.opt.wrong{background:#ffe4e6;border-color:#e85d75}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+#result{text-align:center}.big{font-size:64px;font-weight:900;color:#0078d4}
+.card{background:#fff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 6px 20px rgba(0,120,212,.1)}
+footer{text-align:center;padding:20px;color:#567}</style></head><body>
+<header><div class="logo">💎 Diamond</div><nav><a class="btn gold" href="https://ko-fi.com/starslibrary" target="_blank" rel="noopener">♥ Donate Us</a> <button class="btn light" onclick="shareResult()">Share</button> <a class="btn light" href="../diamond-puzzle/">🧩 Puzzle</a></nav></header>
+<main><section class="hero"><h1>🧠 Smart IQ Test</h1>
+<p class="sub">20 questions: numbers, patterns, logic and words. Answer fast for bonus points. See your brain level at the end — then challenge your friends!</p>
+<div class="hud"><span class="chip">❓ Question: <span id="qn">0/20</span></span><span class="chip">⏱ Time: <span id="time">0:00</span></span><span class="chip">⭐ Score: <span id="score">0</span></span><span class="chip">🏆 Best: <span id="best">—</span></span></div>
+<div id="bar"><div id="fill"></div></div>
+<div id="quiz"><div id="q">Ready? Press Start. You have 30 seconds for each question.</div><div class="opts" id="opts"></div>
+<div class="controls"><button class="btn" id="startBtn" onclick="start()">▶ Start Test</button></div></div>
+<div id="result" style="display:none"></div>
+<div class="controls"><a class="btn" href="../diamond-puzzle/">🧩 Play Diamond Puzzle</a><a class="btn light" href="../diamond-block-puzzle/">Block Puzzle</a><a class="btn light" href="../diamond-river-runner/">River Runner</a></div>
+</section>
+<section class="card"><h2>About this test</h2><p>A fun brain-training test by Diamond — logic, sequences and patterns like real IQ tests. Your score here is for fun and practice, not a medical or official IQ measurement. Best score is saved on this device.</p></section>
+</main><footer>Smart IQ Test — original free brain test by Diamond. <a href="https://ko-fi.com/starslibrary">Donate Us</a></footer>
+<script>
+const QS=[
+["What number comes next? 2, 4, 8, 16, ?",["20","24","32","64"],2],
+["Which word does not belong?",["Apple","Banana","Carrot","Mango"],2],
+["If 5 cats catch 5 mice in 5 minutes, how long do 100 cats need for 100 mice?",["5 minutes","20 minutes","100 minutes","1 minute"],0],
+["What number comes next? 1, 1, 2, 3, 5, 8, ?",["10","11","13","15"],2],
+["A book costs $10 plus half its price. What is the price?",["$15","$20","$25","$30"],1],
+["Which shape has 5 sides?",["Hexagon","Pentagon","Octagon","Square"],1],
+["What comes next? A, C, F, J, ?",["N","O","P","Q"],1],
+["If yesterday was Friday, what day is tomorrow?",["Saturday","Sunday","Monday","Thursday"],1],
+["3, 6, 11, 18, 27, ? (add 3, 5, 7, 9…)",["36","38","40","35"],1],
+["Which is heavier: 1 kg of steel or 1 kg of feathers?",["Steel","Feathers","Same weight","Cannot know"],2],
+["What is 15% of 200?",["20","25","30","35"],2],
+["Water is to ice as milk is to…",["Cow","Cheese","Glass","White"],1],
+["How many months have 28 days?",["1","2","6","All 12"],3],
+["Next: 100, 90, 81, 73, 66, ?",["60","59","58","61"],0],
+["If a train travels 60 km in 45 minutes, its speed is…",["60 km/h","75 km/h","80 km/h","90 km/h"],2],
+["Which number is the odd one out?",["9","16","25","30"],3],
+["A father has 4 sons. Each son has one sister. How many children?",["5","8","9","4"],0],
+["What comes next? 🔺 🔻 🔺 🔻 ?",["🔺","🔻","⬛","⭕"],0],
+["Divide 30 by half, then add 10. Result?",["25","40","70","20"],2],
+["Which word can follow SUN, MOON and STAR?",["Day","Light","Sky","Night"],1]];
+let i=0,score=0,sec=0,timer=null,qTimer=null,left=30,locked=false,finalText='';
+const $=id=>document.getElementById(id);
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function start(){i=0;score=0;sec=0;$('result').style.display='none';$('quiz').style.display='block';$('startBtn').style.display='none';
+clearInterval(timer);timer=setInterval(()=>{sec++;$('time').textContent=fmt(sec)},1000);show();}
+function show(){locked=false;left=30;$('qn').textContent=(i+1)+'/20';$('score').textContent=score;
+$('fill').style.width=(i/20*100)+'%';$('q').textContent=(i+1)+'. '+QS[i][0];
+const o=$('opts');o.innerHTML='';QS[i][1].forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[j]+') '+t;b.onclick=()=>answer(j,b);o.appendChild(b);});
+clearInterval(qTimer);qTimer=setInterval(()=>{left--;if(left<=0){clearInterval(qTimer);answer(-1,null);}},1000);}
+function answer(j,btn){if(locked)return;locked=true;clearInterval(qTimer);const right=QS[i][2];
+[...$('opts').children].forEach((b,k)=>{if(k==right)b.classList.add('right');else if(k==j)b.classList.add('wrong');});
+if(j==right)score+=100+left*2;$('score').textContent=score;
+setTimeout(()=>{i++;if(i<20)show();else finish();},900);}
+function finish(){clearInterval(timer);$('quiz').style.display='none';$('fill').style.width='100%';$('qn').textContent='20/20';
+const pct=Math.round(score/(20*160)*100);const iq=70+Math.round(pct*0.65);
+const level=iq>=125?'🏆 Genius Brain':iq>=110?'🌟 Very Smart':iq>=95?'💡 Smart':iq>=85?'🌱 Growing Brain':'💪 Keep Training';
+if(!localStorage.iqBest||score>+localStorage.iqBest)localStorage.iqBest=score;$('best').textContent=localStorage.iqBest;
+finalText='🧠 Smart IQ Test — my score '+score+' (IQ '+iq+', '+level+') in '+fmt(sec)+'! Can you beat me? https://infohvac2005-blip.github.io/smart-iq-test/';
+const r=$('result');r.style.display='block';
+r.innerHTML='<div class="big">'+iq+'</div><h2>'+level+'</h2><p>Score <b>'+score+'</b> · Time <b>'+fmt(sec)+'</b> · Best <b>'+localStorage.iqBest+'</b></p><div class="controls"><button class="btn gold" onclick="shareResult()">📤 Share my result</button><button class="btn" onclick="start()">🔄 Play again</button></div>';}
+function shareResult(){const text=finalText||'🧠 Smart IQ Test — 20 questions, how smart is your brain? https://infohvac2005-blip.github.io/smart-iq-test/';
+if(navigator.share)navigator.share({title:'Smart IQ Test',text});else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Result copied — paste and share!');}}
+$('best').textContent=localStorage.iqBest||'—';
+</script></body></html>
