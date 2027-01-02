@@ -90,4 +90,4 @@ function download(c,n){let a=document.createElement('a');a.href=c.toDataURL();a.
 function exportPNG(){download(vc,'architecture-3d.png')}
 function exportJSON(){let b=new Blob([JSON.stringify({area:area(),rooms},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='architecture-plan.json';a.click()}
 loadPreset();
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>

@@ -212,4 +212,4 @@ document.getElementById('shareBtn').addEventListener('click',async()=>{const d={
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('installBtn').hidden=false});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>
