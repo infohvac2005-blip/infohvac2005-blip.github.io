@@ -126,4 +126,4 @@ function calcContainer(){const t=+document.getElementById('ct').value,l=+documen
 function sendRFQ(how){const t='Egypt Export RFQ%0ACompany: '+encodeURIComponent(rname.value)+'%0ADestination: '+encodeURIComponent(rcountry.value)+'%0AProduct: '+encodeURIComponent(rproduct.value)+'%0AQuantity: '+encodeURIComponent(rqty.value)+'%0ADetails: '+encodeURIComponent(rmsg.value);
 if(how=='wa')window.open('https://wa.me/966535579502?text='+t,'_blank');else location.href='mailto:info@diamond-horizon.com?subject=Egypt%20Export%20RFQ%20-%20'+encodeURIComponent(rproduct.value)+'&body='+t;}
 function sharePage(){if(navigator.share)navigator.share({title:document.title,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied');}}
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>

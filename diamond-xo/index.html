@@ -73,4 +73,4 @@ function resetScore(){S={x:0,o:0,d:0,coins:0,streak:0};save();newGame()}
 function shareGame(){let t=`❌ XO ⭕ My score: ${S.x} wins, ${S.coins} coins! Play free: https://infohvac2005-blip.github.io/diamond-xo/`;
  if(navigator.share)navigator.share({title:'XO',text:t,url:'https://infohvac2005-blip.github.io/diamond-xo/'});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Score copied! Share it 🎉')}}
 save();draw();
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>

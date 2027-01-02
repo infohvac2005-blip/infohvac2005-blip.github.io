@@ -61,4 +61,4 @@ $('msg').textContent='🎉 You win! '+score+' · +'+earn+' coins';render();}}
 function shareGame(){const text='🧩 Diamond Puzzle — I finished '+$('lvl').textContent+' in '+fmt(sec)+' with '+moves+' moves! Play free: https://infohvac2005-blip.github.io/diamond-puzzle/';
 if(navigator.share)navigator.share({title:'Diamond Puzzle',text});else{navigator.clipboard&&navigator.clipboard.writeText(text);$('msg').textContent='Score copied — paste and share!';}}
 start(3);
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>
