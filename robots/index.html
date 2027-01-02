@@ -41,4 +41,4 @@
 function filterCards(){let q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.text.toLowerCase().includes(q)?'':'none')}
 function calc(){let t=m.value*9.81*r.value,h=(mah.value/load.value*0.8).toFixed(1),o=(rpm.value/ratio.value).toFixed(0);pout.textContent=`Robot payload needed ≈ ${((+part.value+ +grip.value)*(1+margin.value/100)).toFixed(1)} kg · Reach needed ${reach.value} mm — choose robot payload and reach above these numbers`;out.textContent=`Torque ≈ ${t.toFixed(2)} N·m · Battery ≈ ${h} hours · Output speed ≈ ${o} RPM`}
 function shareSite(){navigator.share?navigator.share({title:'Diamond Robots',url:location.href}):navigator.clipboard.writeText(location.href)}
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>

@@ -68,4 +68,4 @@ function sharePage(){if(navigator.share)navigator.share({title:document.title,ur
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 installBtn.onclick=()=>deferred?deferred.prompt():alert('Use browser menu: Add to Home screen');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>
