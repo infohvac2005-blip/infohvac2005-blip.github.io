@@ -85,4 +85,4 @@ r.innerHTML='<div class="big">'+iq+'</div><h2>'+level+'</h2><p>Score <b>'+score+
 function shareResult(){const text=finalText||'🧠 Smart IQ Test — 20 questions, how smart is your brain? https://infohvac2005-blip.github.io/smart-iq-test/';
 if(navigator.share)navigator.share({title:'Smart IQ Test',text});else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Result copied — paste and share!');}}
 $('best').textContent=localStorage.iqBest||'—';
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>

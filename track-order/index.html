@@ -146,4 +146,4 @@ function sharePage(){if(navigator.share)navigator.share({title:document.title,ur
 document.getElementById("sstep").innerHTML=STEPS.map(function(s,i){return '<option value="'+i+'">Step '+(i+1)+" — "+s.n+"</option>"}).join("");
 renderTimeline(null);
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){document.getElementById("oid").value=s.id;document.getElementById("ocontact").value=s.contact;}}catch(e){}
-</script></body></html>
+</script><script src="/assets/visitor-counter.js" defer></script></body></html>
